@@ -173,6 +173,23 @@
       background: rgba(140, 3, 3, 0.22);
     }
 
+    .attr-frame-card {
+      transition: transform 0.25s ease, filter 0.3s ease;
+      cursor: pointer;
+    }
+    .attr-frame-card.gold-glow-active {
+      transform: translateY(-2px) scale(1.03);
+      filter: drop-shadow(0 0 12px rgba(212, 168, 79, 0.78)) drop-shadow(0 0 24px rgba(245, 211, 125, 0.38));
+    }
+    .attr-frame-card.gold-glow-active img {
+      filter: brightness(1.18) sepia(0.28) saturate(1.35);
+    }
+    .attr-frame-card.gold-glow-active button,
+    .attr-frame-card.gold-glow-active input {
+      color: #f6e2b3;
+      text-shadow: 0 0 10px rgba(212, 168, 79, 0.65), 0 1px 2px rgba(0, 0, 0, 0.9);
+    }
+
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: #010101; }
     ::-webkit-scrollbar-thumb { background: #5A270F; border-radius: 999px; border: 1px solid rgba(214, 223, 223, 0.22); }
@@ -417,23 +434,6 @@
         </div>
 
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 ml-auto">
-          <div class="tomo-tray rounded-xl px-2.5 py-1.5 flex flex-col gap-1 shrink-0">
-            <div class="flex items-center justify-between gap-1 sm:gap-2">
-              <button onclick="app.rollFreeDie(4)" class="group flex flex-col items-center px-1.5 py-0.5 rounded-lg hover:bg-white/10 active:scale-95 transition cursor-pointer" title="Rolar d4"><svg viewBox="0 0 24 24" class="w-5 h-5 text-[#D6DFDF]" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12,3 21,19 3,19" fill="rgba(140,3,3,0.3)"/><line x1="12" y1="3" x2="12" y2="19" stroke-opacity="0.55"/></svg><span class="text-[10px] font-mono-num text-[#D6DFDF] leading-tight mt-0.5">d4</span></button>
-              <button onclick="app.rollFreeDie(6)" class="group flex flex-col items-center px-1.5 py-0.5 rounded-lg hover:bg-white/10 active:scale-95 transition cursor-pointer" title="Rolar d6"><svg viewBox="0 0 24 24" class="w-5 h-5 text-[#D6DFDF]" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12,2.5 20,7 20,17 12,21.5 4,17 4,7" fill="rgba(140,3,3,0.3)"/></svg><span class="text-[10px] font-mono-num text-[#D6DFDF] leading-tight mt-0.5">d6</span></button>
-              <button onclick="app.rollFreeDie(8)" class="group flex flex-col items-center px-1.5 py-0.5 rounded-lg hover:bg-white/10 active:scale-95 transition cursor-pointer" title="Rolar d8"><svg viewBox="0 0 24 24" class="w-5 h-5 text-[#D6DFDF]" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12,2 21,12 12,22 3,12" fill="rgba(140,3,3,0.3)"/></svg><span class="text-[10px] font-mono-num text-[#D6DFDF] leading-tight mt-0.5">d8</span></button>
-              <button onclick="app.rollFreeDie(10)" class="group flex flex-col items-center px-1.5 py-0.5 rounded-lg hover:bg-white/10 active:scale-95 transition cursor-pointer" title="Rolar d10"><svg viewBox="0 0 24 24" class="w-5 h-5 text-[#D6DFDF]" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12,2 21,10 12,22 3,10" fill="rgba(140,3,3,0.3)"/></svg><span class="text-[10px] font-mono-num text-[#D6DFDF] leading-tight mt-0.5">d10</span></button>
-              <button onclick="app.rollFreeDie(12)" class="group flex flex-col items-center px-1.5 py-0.5 rounded-lg hover:bg-white/10 active:scale-95 transition cursor-pointer" title="Rolar d12"><svg viewBox="0 0 24 24" class="w-5 h-5 text-[#D6DFDF]" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12,2 19,5 22,12 18,19 12,22 6,19 2,12 5,5" fill="rgba(140,3,3,0.3)"/></svg><span class="text-[10px] font-mono-num text-[#D6DFDF] leading-tight mt-0.5">d12</span></button>
-              <button onclick="app.rollFreeDie(20)" class="group flex flex-col items-center px-1.5 py-0.5 rounded-lg hover:bg-white/10 active:scale-95 transition cursor-pointer" title="Rolar d20"><svg viewBox="0 0 24 24" class="w-5 h-5 text-[#D6DFDF]" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="rgba(140,3,3,0.65)"/><polygon points="12,6.5 17,15.5 7,15.5" stroke-opacity="0.8"/></svg><span class="text-[10px] font-mono-num font-bold text-[#D6DFDF] leading-tight mt-0.5">d20</span></button>
-              <button onclick="app.rollFreeDie(100)" class="group flex flex-col items-center px-1.5 py-0.5 rounded-lg hover:bg-white/10 active:scale-95 transition cursor-pointer" title="Rolar d100"><svg viewBox="0 0 24 24" class="w-5 h-5 text-[#D6DFDF]" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12,2 20,10 12,22 4,10" fill="rgba(140,3,3,0.25)"/></svg><span class="text-[10px] font-mono-num text-[#D6DFDF] leading-tight mt-0.5">d100</span></button>
-            </div>
-            <div class="grid grid-cols-3 gap-1 pt-1 border-t border-[#D6DFDF]/15">
-              <button id="modeDisBtn" onclick="app.setRollMode('dis')" class="h-6 px-2 rounded-md text-[10px] font-semibold tracking-wide text-[#D6DFDF]/75 hover:text-white transition cursor-pointer">Desvantagem</button>
-              <button id="modeNormBtn" onclick="app.setRollMode('norm')" class="h-6 px-2 rounded-md text-[10px] font-semibold tracking-wide bg-[#5A270F] text-[#D6DFDF] border border-[#D6DFDF]/30 transition cursor-pointer">Normal</button>
-              <button id="modeAdvBtn" onclick="app.setRollMode('adv')" class="h-6 px-2 rounded-md text-[10px] font-semibold tracking-wide text-[#D6DFDF]/75 hover:text-white transition cursor-pointer">Vantagem</button>
-            </div>
-          </div>
-
           <button onclick="app.toggleBgMusic()" data-music-btn class="h-10 px-2.5 rounded-lg hover:bg-white/5 flex items-center gap-2 transition cursor-pointer shrink-0" title="Ligar/Desligar Música">
             <span data-music-icon class="text-[#D6DFDF] text-base">🔊</span>
           </button>
@@ -1267,6 +1267,7 @@
         this.currentSubTab = this.savedUiState.subTab || 'combat';
         this.rollMode = this.savedUiState.rollMode || 'norm';
         this.rollHistory = []; this.activeDndPickerType = null;
+        this.selectedAttributeKey = null;
         this.isMusicEnabled = this.savedUiState.isMusicEnabled !== undefined ? this.savedUiState.isMusicEnabled : true;
         this.unsubRoomImage = null; this.unsubRoomState = null; this.unsubRoomAnimatedCast = null;
         this.saveTimeout = null; this.pendingDirtyCharId = null;
@@ -1296,6 +1297,13 @@
       getProfBonus(char) {
         const lvl = Math.max(1, Math.min(20, Number(char?.level) || 1));
         return Math.ceil(lvl / 4) + 1;
+      }
+
+      selectAttributeFrame(attrKey) {
+        this.selectedAttributeKey = this.selectedAttributeKey === attrKey ? null : attrKey;
+        document.querySelectorAll('.attr-frame-card').forEach(el => {
+          el.classList.toggle('gold-glow-active', el.dataset.attrKey === this.selectedAttributeKey);
+        });
       }
 
       renderSidebarChapterCard(active, linked) {
@@ -2932,231 +2940,238 @@
         const percProf = Number(c.skills?.perception) || 0;
         const strScore = this.getAttrScore(c, 'str');
         const wt = (c.inventory || []).reduce((s, i) => s + ((Number(i.qty) || 0) * (Number(i.weight) || 0)), 0);
-        document.getElementById('passivePerceptionDisplay').textContent = 10 + wisMod + percProf;
         document.getElementById('profBonusDisplay').textContent = this.formatMod(prof);
+        document.getElementById('passivePerceptionDisplay').textContent = 10 + wisMod + percProf;
         document.getElementById('carryWeightDisplay').textContent = `${wt.toFixed(1)} / ${(strScore * 7.5).toFixed(0)} kg`;
       }
       renderInspiration() {
         const c = this.getActiveChar(); if (!c) return;
-        document.getElementById('inspirationIcon').textContent = c.inspiration ? '★' : '☆';
-        document.getElementById('inspirationBtn').classList.toggle('bg-[#8C0303]/80', !!c.inspiration);
-        document.getElementById('inspirationBtn').classList.toggle('border-[#d4a84f]', !!c.inspiration);
+        const icon = document.getElementById('inspirationIcon');
+        const btn = document.getElementById('inspirationBtn');
+        if (icon) icon.textContent = c.inspiration ? '★' : '☆';
+        if (btn) btn.className = c.inspiration
+          ? "h-9 px-3.5 rounded-lg border border-[#d4a84f] bg-[#5A270F]/80 flex items-center gap-1.5 transition active:scale-95 cursor-pointer shrink-0 shadow-[0_0_12px_rgba(212,168,79,0.4)]"
+          : "h-9 px-3.5 rounded-lg border border-[#D6DFDF]/35 parchment-inset flex items-center gap-1.5 transition active:scale-95 cursor-pointer shrink-0";
       }
       renderDeathSaves() {
         const c = this.getActiveChar(); if (!c) return;
-        const mk = (t, col) => [1,2,3].map(i => `<button onclick="app.toggleDeathSave('${t}',${i})" class="w-2.5 h-2.5 rounded-full border cursor-pointer ${(c.deathSaves?.[t]||0) >= i ? col : 'border-[#D6DFDF]/40 bg-transparent'}"></button>`).join('');
-        document.getElementById('deathSuccessBoxes').innerHTML = mk('successes', 'bg-emerald-400 border-emerald-300');
+        const ed = this.canEditChar(c);
+        const mk = (t, cl) => [1,2,3].map(i => `<button type="button" ${ed ? `onclick="app.toggleDeathSave('${t}',${i})"` : 'disabled'} class="w-3 h-3 rounded-full border cursor-pointer transition ${(c.deathSaves?.[t] || 0) >= i ? cl : 'border-[#D6DFDF]/40 bg-transparent'}"></button>`).join('');
+        document.getElementById('deathSuccessBoxes').innerHTML = mk('successes', 'bg-emerald-500 border-emerald-400');
         document.getElementById('deathFailBoxes').innerHTML = mk('failures', 'bg-red-500 border-red-400');
       }
 
-      /* ATRIBUTOS PRINCIPAIS: MOLDURA PNG DIRETA SEM CONTAINER/FUNDO/BORDA */
       renderAttributes() {
         const c = this.getActiveChar(); if (!c) return;
-        const can = this.canEditChar(c);
+        const ed = this.canEditChar(c);
         const grid = document.getElementById('attributesGrid');
         if (!grid) return;
 
         grid.innerHTML = ATTRIBUTES_META.map(a => {
           const score = this.getAttrScore(c, a.key);
+          const mod = this.getAttrMod(c, a.key);
+          const isSelected = this.selectedAttributeKey === a.key;
           return `
-            <div class="relative aspect-square overflow-hidden flex flex-col items-center justify-center p-2 group">
-              <img src="./moldura.png" alt="Moldura" class="absolute inset-0 w-full h-full object-contain pointer-events-none select-none opacity-95" />
-              <div class="relative z-10 flex flex-col items-center justify-center text-center w-full">
-                <button type="button" onclick="app.rollD20('Teste de ${a.label}', app.getAttrMod(app.getActiveChar(),'${a.key}'))"
-                  class="font-heading text-xs sm:text-sm font-bold tracking-[0.14em] text-[#D6DFDF] hover:text-white transition cursor-pointer leading-none mb-2 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+            <div onclick="app.selectAttributeFrame('${a.key}')" data-attr-key="${a.key}" class="attr-frame-card ${isSelected ? 'gold-glow-active' : ''} relative flex items-center justify-center w-full max-w-[116px] aspect-square mx-auto select-none group">
+              <img src="Moldura1.png" alt="Moldura ${a.short}" class="absolute inset-0 w-full h-full object-contain pointer-events-none select-none transition-all duration-300" />
+              <div class="relative z-10 w-full h-full flex flex-col items-center justify-center text-center pt-1">
+                <button type="button" onclick="event.stopPropagation(); app.selectAttributeFrame('${a.key}'); app.rollD20('Teste de ${a.label}', ${mod})" class="text-[9px] sm:text-[10px] font-heading font-bold uppercase tracking-widest text-[#D6DFDF] hover:text-white leading-none cursor-pointer drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                   ${a.short}
                 </button>
-                <input type="number" ${can ? '' : 'disabled'} value="${score}"
-                  oninput="app.updateAttribute('${a.key}', this.value)"
-                  class="w-14 text-center font-mono-num text-xl sm:text-2xl font-bold text-[#D6DFDF] bg-transparent outline-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]" />
+                <button type="button" onclick="event.stopPropagation(); app.selectAttributeFrame('${a.key}'); app.rollD20('Teste de ${a.label}', ${mod})" class="font-mono-num text-xl sm:text-2xl font-bold text-[#D6DFDF] hover:text-white leading-tight mt-0.5 cursor-pointer drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+                  ${this.formatMod(mod)}
+                </button>
+                <input type="number" min="1" max="30" value="${score}" ${ed ? `onclick="event.stopPropagation(); app.selectAttributeFrame('${a.key}')" oninput="app.updateAttribute('${a.key}', this.value)"` : 'disabled'} class="w-8 h-5 mt-1 text-center font-mono-num text-[11px] font-bold text-[#D6DFDF] bg-transparent outline-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]" />
               </div>
-            </div>
-          `;
+            </div>`;
         }).join('');
       }
 
       renderSavingThrows() {
         const c = this.getActiveChar(); if (!c) return;
-        const can = this.canEditChar(c);
         const prof = this.getProfBonus(c);
+        const ed = this.canEditChar(c);
         document.getElementById('savingThrowsList').innerHTML = ATTRIBUTES_META.map(a => {
-          const isProf = !!c.savingThrows?.[a.key];
-          const mod = this.getAttrMod(c, a.key) + (isProf ? prof : 0);
-          return `
-            <div class="flex items-center justify-between text-xs py-1 px-1.5 rounded hover:bg-white/5">
-              <div class="flex items-center gap-2 min-w-0">
-                <input type="checkbox" ${isProf ? 'checked' : ''} ${can ? '' : 'disabled'} onchange="app.toggleSaveProf('${a.key}')" class="w-3.5 h-3.5 accent-[#8C0303] cursor-pointer" />
-                <button type="button" onclick="app.rollD20('Resistência de ${a.label}', ${mod})" class="text-[#D6DFDF] hover:text-white font-semibold cursor-pointer truncate">${a.label}</button>
-              </div>
-              <span class="font-mono-num font-bold ${isProf ? 'text-[#d94a4a]' : 'text-[#D6DFDF]/80'}">${this.formatMod(mod)}</span>
-            </div>`;
+          const isP = !!c.savingThrows?.[a.key];
+          const tot = this.getAttrMod(c, a.key) + (isP ? prof : 0);
+          return `<div class="flex items-center justify-between gap-2 text-xs py-1 px-2 rounded hover:bg-white/5"><div class="flex items-center gap-2"><input type="checkbox" ${isP ? 'checked' : ''} ${ed ? `onchange="app.toggleSaveProf('${a.key}')"` : 'disabled'} class="w-3.5 h-3.5 accent-[#8C0303] cursor-pointer"/><button onclick="app.rollD20('Resistência ${a.short}', ${tot})" class="text-[#D6DFDF] hover:text-white font-semibold cursor-pointer">${a.label}</button></div><span class="font-mono-num font-bold text-[#D6DFDF]">${this.formatMod(tot)}</span></div>`;
         }).join('');
       }
-
       renderSkills() {
         const c = this.getActiveChar(); if (!c) return;
-        const can = this.canEditChar(c);
-        document.getElementById('skillsList').innerHTML = SKILLS_META.map(s => {
-          const customProf = Number(c.skills?.[s.key]) || 0;
-          const total = this.getAttrMod(c, s.attr) + customProf;
-          return `
-            <div class="flex items-center justify-between gap-1.5 text-xs py-1 px-1.5 rounded hover:bg-white/5">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <select ${can ? '' : 'disabled'} onchange="app.updateSkillProf('${s.key}', this.value)" class="h-6 px-1 rounded parchment-inset text-[10px] font-mono-num font-bold text-[#D6DFDF] outline-none cursor-pointer">
-                  ${SKILL_PROF_OPTIONS.map(opt => `<option value="${opt}" ${customProf === opt ? 'selected' : ''}>${opt === 0 ? '0' : `+${opt}`}</option>`).join('')}
-                </select>
-                <button type="button" onclick="app.rollD20('Perícia: ${s.label}', ${total})" class="text-[#D6DFDF] hover:text-white font-semibold truncate cursor-pointer text-left">${s.label}</button>
-              </div>
-              <span class="font-mono-num font-bold shrink-0 ${customProf > 0 ? 'text-[#d94a4a]' : 'text-[#D6DFDF]/80'}">${this.formatMod(total)}</span>
-            </div>`;
+        const ed = this.canEditChar(c);
+        document.getElementById('skillsList').innerHTML = SKILLS_META.map(sk => {
+          const sb = Number(c.skills?.[sk.key]) || 0;
+          const tot = this.getAttrMod(c, sk.attr) + sb;
+          return `<div class="flex items-center justify-between gap-1 text-xs py-0.5 px-1.5 rounded hover:bg-white/5"><div class="flex items-center gap-1.5 min-w-0"><select ${ed ? `onchange="app.updateSkillProf('${sk.key}',this.value)"` : 'disabled'} class="h-6 rounded parchment-inset text-[10px] font-mono-num font-bold px-0.5 outline-none text-[#D6DFDF]">${SKILL_PROF_OPTIONS.map(v => `<option value="${v}" ${sb===v?'selected':''}>${v===0?'0':'+'+v}</option>`).join('')}</select><button onclick="app.rollD20('${sk.label}', ${tot})" class="truncate text-[#D6DFDF] hover:text-white cursor-pointer">${sk.label}</button></div><span class="font-mono-num font-bold text-[#D6DFDF] shrink-0">${this.formatMod(tot)}</span></div>`;
         }).join('');
       }
-
       renderAttacks() {
         const c = this.getActiveChar(); if (!c) return;
-        const can = this.canEditChar(c);
         const prof = this.getProfBonus(c);
-        document.getElementById('attacksList').innerHTML = (c.attacks || []).map((atk, i) => {
-          const ab = atk.ability || 'str';
-          const hitBonus = this.getAttrMod(c, ab) + prof;
+        const ed = this.canEditChar(c);
+        document.getElementById('attacksList').innerHTML = (c.attacks || []).map((a, i) => {
+          const mod = this.getAttrMod(c, a.ability || 'str') + prof;
           return `
-            <div class="parchment-inset rounded-xl px-3 py-2 flex flex-wrap sm:flex-nowrap items-center gap-2 text-xs">
-              <input type="text" ${can ? '' : 'disabled'} value="${atk.name || ''}" oninput="app.updateAttack(${i},'name',this.value)" class="flex-1 min-w-[140px] bg-transparent font-bold text-[#D6DFDF] outline-none" />
-              <select ${can ? '' : 'disabled'} onchange="app.updateAttack(${i},'ability',this.value)" class="h-7 px-1.5 rounded bg-[#010101]/70 border border-[#D6DFDF]/15 text-[11px] font-mono-num text-[#D6DFDF] outline-none">
-                ${ATTRIBUTES_META.map(a => `<option value="${a.key}" ${ab === a.key ? 'selected' : ''}>${a.short}</option>`).join('')}
-              </select>
-              <button type="button" onclick="app.rollD20('Ataque: ${(atk.name||'').replace(/'/g,"\\'")}', ${hitBonus})" class="h-7 px-2.5 rounded-lg bg-[#5A270F]/80 hover:bg-[#8C0303] text-[#D6DFDF] font-mono-num font-bold cursor-pointer">🎲 ${this.formatMod(hitBonus)}</button>
-              <input type="text" ${can ? '' : 'disabled'} value="${atk.damage || ''}" oninput="app.updateAttack(${i},'damage',this.value)" class="w-16 text-center bg-[#010101]/60 border border-[#D6DFDF]/15 rounded h-7 font-mono-num text-[#D6DFDF] outline-none" />
-              <button type="button" onclick="app.rollDamage('${(atk.name||'').replace(/'/g,"\\'")}','${(atk.damage||'1d6').replace(/'/g,"\\'")}')" class="h-7 px-2.5 rounded-lg parchment-page hover:brightness-125 text-[#d94a4a] font-mono-num font-bold cursor-pointer">Dano</button>
-              ${can ? `<button type="button" onclick="app.removeAttack(${i})" class="w-7 h-7 rounded hover:bg-[#8C0303]/70 text-[#D6DFDF]/70 hover:text-white cursor-pointer">✕</button>` : ''}
+            <div class="parchment-inset px-3 py-2 rounded-lg flex flex-wrap sm:flex-nowrap items-center gap-2 text-xs">
+              <span class="text-[#d4a84f] shrink-0">⚔️</span>
+              <input value="${a.name || ''}" ${ed ? `onchange="app.updateAttack(${i},'name',this.value)"` : 'disabled'} class="font-semibold text-[#D6DFDF] bg-transparent outline-none flex-1 min-w-[120px]"/>
+              <span class="font-mono-num font-bold text-emerald-400 shrink-0">${this.formatMod(mod)}</span>
+              <span class="text-[#D6DFDF]/40">•</span>
+              <input value="${a.damage || ''}" ${ed ? `onchange="app.updateAttack(${i},'damage',this.value)"` : 'disabled'} class="w-16 text-center font-mono-num text-[#D6DFDF] bg-transparent outline-none shrink-0"/>
+              <input value="${a.type || ''}" ${ed ? `onchange="app.updateAttack(${i},'type',this.value)"` : 'disabled'} class="w-20 text-[#D6DFDF]/75 bg-transparent outline-none hidden sm:block shrink-0"/>
+              <div class="flex items-center gap-1 shrink-0 ml-auto">
+                <button onclick="app.rollD20('Ataque: ${(a.name || '').replace(/'/g, "\\'")}', ${mod})" class="h-7 px-2.5 rounded bg-[#5A270F]/80 hover:bg-[#8C0303] text-[#D6DFDF] text-[10px] font-heading font-bold cursor-pointer">Acerto</button>
+                <button onclick="app.rollDamage('${(a.name || '').replace(/'/g, "\\'")}', '${(a.damage || '').replace(/'/g, "\\'")}')" class="h-7 px-2.5 rounded bg-[#8C0303]/80 hover:bg-[#8C0303] text-[#D6DFDF] text-[10px] font-heading font-bold cursor-pointer">Dano</button>
+                ${ed ? `<button onclick="app.removeAttack(${i})" class="h-7 w-7 rounded hover:bg-red-900/50 text-[#D6DFDF]/60 hover:text-red-400 text-xs cursor-pointer">✕</button>` : ''}
+              </div>
             </div>`;
-        }).join('') || `<p class="text-xs text-[#D6DFDF]/65 italic py-2">Nenhum ataque cadastrado.</p>`;
+        }).join('') || `<p class="text-xs text-[#D6DFDF]/60 italic py-2">Nenhum ataque cadastrado.</p>`;
       }
-
       renderFeatures() {
         const c = this.getActiveChar(); if (!c) return;
-        const can = this.canEditChar(c);
+        const ed = this.canEditChar(c);
         document.getElementById('featuresList').innerHTML = (c.features || []).map((f, i) => `
-          <div class="parchment-inset rounded-xl p-3 space-y-1.5 text-xs">
+          <div class="parchment-inset px-3 py-2.5 rounded-lg space-y-1">
             <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 flex-1 min-w-0">
-                <input type="text" ${can ? '' : 'disabled'} value="${f.name || ''}" oninput="app.updateFeature(${i},'name',this.value)" class="font-bold text-[#D6DFDF] bg-transparent outline-none flex-1 min-w-0" />
-                <input type="text" ${can ? '' : 'disabled'} value="${f.source || ''}" oninput="app.updateFeature(${i},'source',this.value)" class="text-[10px] font-heading uppercase text-[#d4a84f] bg-transparent outline-none text-right w-32" />
+              <div class="flex items-center gap-2 min-w-0 flex-1">
+                <span class="text-[#d4a84f] text-xs shrink-0">✦</span>
+                <input value="${f.name || ''}" ${ed ? `onchange="app.updateFeature(${i},'name',this.value)"` : 'disabled'} class="font-bold text-xs text-[#D6DFDF] bg-transparent outline-none flex-1 min-w-0"/>
+                <input value="${f.source || ''}" ${ed ? `onchange="app.updateFeature(${i},'source',this.value)"` : 'disabled'} class="text-[11px] text-[#D6DFDF]/65 text-right bg-transparent outline-none w-32 hidden sm:block"/>
               </div>
-              ${can ? `<button type="button" onclick="app.removeFeature(${i})" class="w-6 h-6 rounded hover:bg-[#8C0303]/70 text-[#D6DFDF]/60 hover:text-white cursor-pointer">✕</button>` : ''}
+              ${ed ? `<button onclick="app.removeFeature(${i})" class="text-[#D6DFDF]/50 hover:text-red-400 text-xs cursor-pointer shrink-0">✕</button>` : ''}
             </div>
-            <textarea rows="2" ${can ? '' : 'disabled'} oninput="app.updateFeature(${i},'desc',this.value)" class="w-full bg-transparent text-[#D6DFDF]/80 outline-none leading-snug resize-none">${f.desc || ''}</textarea>
-          </div>`).join('') || `<p class="text-xs text-[#D6DFDF]/65 italic py-2">Nenhuma característica cadastrada.</p>`;
+            <textarea rows="2" ${ed ? `onchange="app.updateFeature(${i},'desc',this.value)"` : 'disabled'} class="w-full text-xs text-[#D6DFDF]/80 bg-transparent outline-none leading-relaxed pl-5">${f.desc || ''}</textarea>
+          </div>`).join('') || `<p class="text-xs text-[#D6DFDF]/60 italic py-2">Nenhuma característica cadastrada.</p>`;
       }
-
       renderSpellHeader() {
         const c = this.getActiveChar(); if (!c) return;
+        const prof = this.getProfBonus(c);
         const ab = c.spellcasting?.ability || 'int';
         const mod = this.getAttrMod(c, ab);
-        const prof = this.getProfBonus(c);
         document.getElementById('spellAbilitySelect').value = ab;
         document.getElementById('spellSaveDcDisplay').textContent = 8 + prof + mod;
         document.getElementById('spellAttackDisplay').textContent = this.formatMod(prof + mod);
       }
-
       renderSpellSlots() {
         const c = this.getActiveChar(); if (!c) return;
-        const can = this.canEditChar(c);
+        const ed = this.canEditChar(c);
         document.getElementById('spellSlotsGrid').innerHTML = [1,2,3,4,5,6,7,8,9].map(l => {
           const s = c.spellcasting?.slots?.[l] || { total: 0, used: 0 };
-          return `
-            <div class="parchment-inset p-2 rounded-lg text-center space-y-1">
-              <div class="text-[10px] font-heading font-bold text-[#d4a84f]">Nível ${l}</div>
-              <div class="flex items-center justify-center gap-1 text-[11px] font-mono-num">
-                <span>Tot</span>
-                <input type="number" min="0" max="9" ${can ? '' : 'disabled'} value="${s.total}" onchange="app.updateSpellSlot(${l},'total',this.value)" class="w-6 text-center bg-black/40 rounded text-[#D6DFDF] outline-none" />
-              </div>
-              <div class="flex flex-wrap justify-center gap-1 pt-0.5">
-                ${Array.from({ length: s.total }, (_, idx) => `<button type="button" onclick="app.toggleSpellSlotDot(${l},${idx+1})" class="w-2.5 h-2.5 rounded-full border cursor-pointer ${s.used >= idx+1 ? 'bg-[#8C0303] border-[#D6DFDF]' : 'border-[#D6DFDF]/40 bg-transparent'}"></button>`).join('')}
-              </div>
-            </div>`;
+          return `<div class="parchment-inset p-2 rounded-lg text-center"><span class="text-[10px] font-heading font-bold text-[#D6DFDF]/80">Círculo ${l}</span><div class="flex justify-center items-center gap-1 mt-1"><input type="number" min="0" max="9" value="${s.total}" ${ed ? `onchange="app.updateSpellSlot(${l},'total',this.value)"` : 'disabled'} class="w-7 text-center text-xs font-mono-num font-bold parchment-page rounded outline-none"/></div><div class="flex flex-wrap justify-center gap-1 mt-1.5">${Array.from({length: s.total}, (_, i) => `<button ${ed ? `onclick="app.toggleSpellSlotDot(${l},${i+1})"` : 'disabled'} class="w-2.5 h-2.5 rounded-full cursor-pointer ${i < s.used ? 'bg-[#8C0303]' : 'bg-[#D6DFDF]/40'}"></button>`).join('')}</div></div>`;
         }).join('');
       }
-
       renderSpells() {
         const c = this.getActiveChar(); if (!c) return;
-        const can = this.canEditChar(c);
-        document.getElementById('spellsList').innerHTML = (c.spellcasting?.spells || []).map((sp, i) => `
-          <div class="parchment-inset rounded-xl p-3 space-y-1.5 text-xs">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <input type="text" ${can ? '' : 'disabled'} value="${sp.name || ''}" oninput="app.updateSpell(${i},'name',this.value)" class="font-bold text-[#D6DFDF] bg-transparent outline-none flex-1 min-w-[140px]" />
-              <div class="flex items-center gap-1.5">
-                <span class="text-[10px] text-[#D6DFDF]/70">Círculo</span>
-                <input type="number" min="0" max="9" ${can ? '' : 'disabled'} value="${sp.level ?? 1}" oninput="app.updateSpell(${i},'level',parseInt(this.value)||0)" class="w-8 text-center bg-black/40 rounded font-mono-num text-[#D6DFDF] outline-none" />
-                <input type="text" ${can ? '' : 'disabled'} value="${sp.school || ''}" oninput="app.updateSpell(${i},'school',this.value)" class="w-24 bg-black/40 rounded px-1.5 text-[11px] text-[#D6DFDF] outline-none" />
-                ${can ? `<button type="button" onclick="app.removeSpell(${i})" class="w-6 h-6 rounded hover:bg-[#8C0303]/70 text-[#D6DFDF]/60 hover:text-white cursor-pointer">✕</button>` : ''}
+        const ed = this.canEditChar(c);
+        document.getElementById('spellsList').innerHTML = (c.spellcasting?.spells || []).map((s, i) => `
+          <div class="parchment-inset p-3 rounded-lg space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-1 min-w-0">
+                <input type="checkbox" ${s.prepared ? 'checked' : ''} ${ed ? `onchange="app.updateSpell(${i},'prepared',this.checked)"` : 'disabled'} class="accent-[#8C0303]" title="Preparada"/>
+                <input value="${s.name || ''}" ${ed ? `onchange="app.updateSpell(${i},'name',this.value)"` : 'disabled'} class="font-bold text-sm bg-transparent outline-none flex-1 text-[#D6DFDF]"/>
               </div>
+              <input value="${s.school || ''}" ${ed ? `onchange="app.updateSpell(${i},'school',this.value)"` : 'disabled'} class="text-[11px] text-[#D6DFDF]/70 bg-transparent outline-none w-24 text-right hidden sm:block"/>
+              <input type="number" min="0" max="9" value="${s.level ?? 0}" ${ed ? `onchange="app.updateSpell(${i},'level',parseInt(this.value)||0)"` : 'disabled'} class="w-8 text-center text-xs font-mono-num parchment-page rounded outline-none" title="Círculo"/>
+              ${ed ? `<button onclick="app.removeSpell(${i})" class="text-xs text-[#D6DFDF]/60 hover:text-red-400 cursor-pointer">✕</button>` : ''}
             </div>
-            <textarea rows="2" ${can ? '' : 'disabled'} oninput="app.updateSpell(${i},'desc',this.value)" class="w-full bg-transparent text-[#D6DFDF]/80 outline-none resize-none">${sp.desc || ''}</textarea>
-          </div>`).join('') || `<p class="text-xs text-[#D6DFDF]/65 italic py-2">Nenhuma magia cadastrada.</p>`;
+            <textarea rows="2" ${ed ? `onchange="app.updateSpell(${i},'desc',this.value)"` : 'disabled'} class="w-full text-xs text-[#D6DFDF]/80 bg-transparent outline-none">${s.desc || ''}</textarea>
+          </div>`).join('');
       }
-
       renderInventory() {
         const c = this.getActiveChar(); if (!c) return;
-        const can = this.canEditChar(c);
-        ['cp','sp','ep','gp','pp'].forEach(k => {
-          const el = document.getElementById(`coin-${k}`);
-          if (el) { el.value = c.coins?.[k] ?? 0; el.disabled = !can; }
-        });
-        document.getElementById('inventoryList').innerHTML = (c.inventory || []).map((item, i) => `
-          <div class="parchment-inset rounded-xl px-3 py-2 flex flex-wrap sm:flex-nowrap items-center gap-2 text-xs">
-            <input type="text" ${can ? '' : 'disabled'} value="${item.name || ''}" oninput="app.updateItem(${i},'name',this.value)" class="flex-1 min-w-[140px] bg-transparent font-semibold text-[#D6DFDF] outline-none" />
-            <div class="flex items-center gap-1"><span class="text-[10px] text-[#D6DFDF]/65">Qtd</span><input type="number" min="0" ${can ? '' : 'disabled'} value="${item.qty ?? 1}" oninput="app.updateItem(${i},'qty',parseInt(this.value)||0)" class="w-10 text-center bg-black/40 rounded font-mono-num text-[#D6DFDF] outline-none" /></div>
-            <div class="flex items-center gap-1"><span class="text-[10px] text-[#D6DFDF]/65">kg</span><input type="number" step="0.1" min="0" ${can ? '' : 'disabled'} value="${item.weight ?? 0}" oninput="app.updateItem(${i},'weight',parseFloat(this.value)||0)" class="w-12 text-center bg-black/40 rounded font-mono-num text-[#D6DFDF] outline-none" /></div>
-            <label class="inline-flex items-center gap-1 text-[10px] cursor-pointer"><input type="checkbox" ${item.equipped ? 'checked' : ''} ${can ? '' : 'disabled'} onchange="app.updateItem(${i},'equipped',this.checked)" class="accent-[#d4a84f]" />Equip.</label>
-            <label class="inline-flex items-center gap-1 text-[10px] cursor-pointer"><input type="checkbox" ${item.attuned ? 'checked' : ''} ${can ? '' : 'disabled'} onchange="app.updateItem(${i},'attuned',this.checked)" class="accent-[#8C0303]" />Sint.</label>
-            ${can ? `<button type="button" onclick="app.removeItem(${i})" class="w-6 h-6 rounded hover:bg-[#8C0303]/70 text-[#D6DFDF]/60 hover:text-white cursor-pointer">✕</button>` : ''}
-          </div>`).join('') || `<p class="text-xs text-[#D6DFDF]/65 italic py-2">Inventário vazio.</p>`;
+        const ed = this.canEditChar(c);
+        ['cp','sp','ep','gp','pp'].forEach(k => { const el = document.getElementById(`coin-${k}`); if (el) el.value = c.coins?.[k] || 0; });
+        document.getElementById('inventoryList').innerHTML = (c.inventory || []).map((it, i) => `
+          <div class="parchment-inset p-2.5 rounded-lg flex flex-wrap sm:flex-nowrap items-center gap-2 text-xs">
+            <input type="checkbox" ${it.equipped ? 'checked' : ''} ${ed ? `onchange="app.updateItem(${i},'equipped',this.checked)"` : 'disabled'} class="accent-[#8C0303]" title="Equipado"/>
+            <input type="checkbox" ${it.attuned ? 'checked' : ''} ${ed ? `onchange="app.updateItem(${i},'attuned',this.checked)"` : 'disabled'} class="accent-[#d4a84f]" title="Sintonizado (máx 3)"/>
+            <input value="${it.name || ''}" ${ed ? `onchange="app.updateItem(${i},'name',this.value)"` : 'disabled'} class="flex-1 min-w-[140px] bg-transparent outline-none font-semibold text-[#D6DFDF]"/>
+            <label class="text-[#D6DFDF]/70">Qtd:</label>
+            <input type="number" min="0" value="${it.qty ?? 1}" ${ed ? `onchange="app.updateItem(${i},'qty',parseInt(this.value)||0)"` : 'disabled'} class="w-10 text-center bg-transparent outline-none font-mono-num"/>
+            <label class="text-[#D6DFDF]/70">kg:</label>
+            <input type="number" step="0.1" min="0" value="${it.weight ?? 0}" ${ed ? `onchange="app.updateItem(${i},'weight',parseFloat(this.value)||0)"` : 'disabled'} class="w-12 text-center bg-transparent outline-none font-mono-num"/>
+            ${ed ? `<button onclick="app.removeItem(${i})" class="text-[#D6DFDF]/60 hover:text-red-400 cursor-pointer ml-auto">✕</button>` : ''}
+          </div>`).join('');
       }
-
       renderBio() {
         const c = this.getActiveChar(); if (!c) return;
-        const can = this.canEditChar(c);
-        const map = { traits: 'bioTraits', ideals: 'bioIdeals', bonds: 'bioBonds', flaws: 'bioFlaws', backstory: 'bioBackstory' };
-        Object.entries(map).forEach(([k, id]) => {
-          const el = document.getElementById(id);
-          if (el) { el.value = c.bio?.[k] || ''; el.disabled = !can; }
+        const b = c.bio || {};
+        ['Traits','Ideals','Bonds','Flaws','Backstory'].forEach(k => {
+          const el = document.getElementById(`bio${k}`);
+          if (el) el.value = b[k.toLowerCase()] || '';
         });
+      }
+      openCompendiumModal(id = null) {
+        if (this.userProfile?.role !== 'dm') return;
+        const entry = id ? this.compendium.find(x => x.id === id) : null;
+        document.getElementById('compendiumModalTitle').textContent = entry ? `Editar: ${entry.title}` : "Nova Entrada no Tomo";
+        document.getElementById('editCompendiumId').value = entry?.id || '';
+        document.getElementById('newEntryTitle').value = entry?.title || '';
+        document.getElementById('newEntryCategory').value = entry?.category || 'Magias';
+        document.getElementById('newEntryDesc').value = entry?.description || '';
+        const m = document.getElementById('compendiumModal'); m.classList.remove('hidden'); m.classList.add('flex');
+      }
+      async saveCompendiumEntry() {
+        const id = document.getElementById('editCompendiumId').value || 'comp_' + Date.now();
+        const title = document.getElementById('newEntryTitle').value.trim(); if (!title) return;
+        await set(ref(db, `compendium/${id}`), {
+          id,
+          title,
+          category: document.getElementById('newEntryCategory').value,
+          description: document.getElementById('newEntryDesc').value.trim()
+        });
+        document.getElementById('compendiumModal').classList.add('hidden');
+      }
+      async deleteCompendiumEntry(id) {
+        if (this.userProfile?.role === 'dm' && confirm("Remover entrada do livro?")) await remove(ref(db, `compendium/${id}`));
+      }
+      renderCompendium() {
+        const q = (document.getElementById('compendiumSearch')?.value || '').toLowerCase();
+        const cat = document.getElementById('compendiumCategory')?.value || 'all';
+        const isDM = this.userProfile?.role === 'dm';
+        const filtered = this.compendium.filter(e => (cat === 'all' || e.category === cat) && (!q || (e.title || '').toLowerCase().includes(q) || (e.description || '').toLowerCase().includes(q)));
+        document.getElementById('compendiumGrid').innerHTML = filtered.map(e => `
+          <div class="parchment-page p-4 rounded-xl space-y-2 border border-[#D6DFDF]/15">
+            <div class="flex justify-between items-center gap-2">
+              <span class="text-[10px] uppercase font-heading px-2 py-0.5 rounded bg-[#411706] border border-[#D6DFDF]/25">${e.category}</span>
+              ${isDM ? `
+                <div class="flex gap-2">
+                  <button onclick="app.openCompendiumModal('${e.id}')" class="text-xs text-[#d4a84f] hover:underline cursor-pointer">Editar</button>
+                  <button onclick="app.deleteCompendiumEntry('${e.id}')" class="text-xs text-[#D6DFDF]/65 hover:text-red-400 cursor-pointer">Remover</button>
+                </div>` : ''}
+            </div>
+            <h4 class="font-display font-bold text-base text-[#D6DFDF]">${e.title}</h4>
+            <p class="text-xs text-[#D6DFDF]/85 leading-relaxed">${e.description}</p>
+          </div>`).join('');
       }
 
       renderAll() {
-        const c = this.getActiveChar(); if (!c) return;
-        const can = this.canEditChar(c);
-        document.getElementById('readOnlyBanner')?.classList.toggle('hidden', can);
-        document.getElementById('charAvatarImg').src = c.avatarUrl || `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodeURIComponent(c.name || 'Hero')}`;
-        document.getElementById('charAvatarUploadLabel')?.classList.toggle('hidden', !can);
-
-        const setVal = (id, v, disable = true) => {
-          const el = document.getElementById(id);
-          if (el) { el.value = v; if (disable) el.disabled = !can; }
-        };
-        setVal('charNameInput', c.name || '');
-        setVal('charClassInput', c.class || '');
-        setVal('charLevelInput', c.level || 1);
-        setVal('charRaceInput', c.race || '');
-        setVal('charBgInput', c.background || '');
-        setVal('charAlignInput', c.alignment || '', false);
-        setVal('charXpInput', c.xp || 0, false);
-        setVal('hpCurrentInput', c.hp?.current ?? 0);
-        setVal('hpMaxInput', c.hp?.max ?? 0);
-        setVal('hpTempInput', c.hp?.temp ?? 0);
-        setVal('hitDiceInput', c.hitDice || '1d8');
-        setVal('acInput', c.ac ?? 10);
-        setVal('speedInput', c.speed || '9m / 30ft');
-        setVal('proficienciesText', c.otherProficiencies || '');
-
-        document.getElementById('initModDisplay').textContent = this.formatMod(this.getAttrMod(c, 'dex'));
-
-        this.renderActiveSheetOwnerTag();
         this.renderCharacterList();
+        const c = this.getActiveChar(); if (!c) return;
+        const canEdit = this.canEditChar(c);
+        document.getElementById('readOnlyBanner')?.classList.toggle('hidden', canEdit);
+        document.getElementById('charAvatarImg').src = c.avatarUrl || `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodeURIComponent(c.name || 'Hero')}`;
+        document.getElementById('charNameInput').value = c.name || '';
+        document.getElementById('charClassInput').value = c.class || '';
+        document.getElementById('charLevelInput').value = c.level || 1;
+        document.getElementById('charRaceInput').value = c.race || '';
+        document.getElementById('charBgInput').value = c.background || '';
+        document.getElementById('charAlignInput').value = c.alignment || '';
+        document.getElementById('charXpInput').value = c.xp || 0;
+        document.getElementById('acInput').value = c.ac ?? 10;
+        document.getElementById('speedInput').value = c.speed || '9m / 30ft';
+        document.getElementById('hitDiceInput').value = c.hitDice || '1d8';
+        document.getElementById('hpCurrentInput').value = c.hp?.current ?? 0;
+        document.getElementById('hpMaxInput').value = c.hp?.max ?? 10;
+        document.getElementById('hpTempInput').value = c.hp?.temp ?? 0;
+        const dexMod = this.getAttrMod(c, 'dex');
+        document.getElementById('initModDisplay').textContent = this.formatMod(dexMod);
+        document.getElementById('proficienciesText').value = c.otherProficiencies || '';
+        this.renderActiveSheetOwnerTag();
         this.renderInspiration();
-        this.renderDeathSaves();
         this.renderHpBarAndSummary();
+        this.renderDeathSaves();
         this.renderAttributes();
         this.renderSavingThrows();
         this.renderSkills();
@@ -3167,58 +3182,6 @@
         this.renderSpells();
         this.renderInventory();
         this.renderBio();
-        this.renderRightPanelMap();
-      }
-
-      openCompendiumModal(id = null) {
-        if (this.userProfile?.role !== 'dm') return;
-        const entry = id ? this.compendium.find(x => x.id === id) : null;
-        document.getElementById('compendiumModalTitle').textContent = entry ? 'Editar Entrada no Tomo' : 'Nova Entrada no Tomo';
-        document.getElementById('editCompendiumId').value = entry?.id || '';
-        document.getElementById('newEntryTitle').value = entry?.title || '';
-        document.getElementById('newEntryCategory').value = entry?.category || 'Magias';
-        document.getElementById('newEntryDesc').value = entry?.description || '';
-        const m = document.getElementById('compendiumModal'); m.classList.remove('hidden'); m.classList.add('flex');
-      }
-      async saveCompendiumEntry() {
-        if (this.userProfile?.role !== 'dm') return;
-        const id = document.getElementById('editCompendiumId').value || `comp_${Date.now()}`;
-        const title = document.getElementById('newEntryTitle').value.trim();
-        const category = document.getElementById('newEntryCategory').value;
-        const description = document.getElementById('newEntryDesc').value.trim();
-        if (!title) return;
-        await set(ref(db, `compendium/${id}`), { id, title, category, description });
-        document.getElementById('compendiumModal').classList.add('hidden');
-        document.getElementById('compendiumModal').classList.remove('flex');
-      }
-      async deleteCompendiumEntry(id) {
-        if (this.userProfile?.role === 'dm' && confirm("Excluir esta entrada do Livro?")) {
-          await remove(ref(db, `compendium/${id}`));
-        }
-      }
-      renderCompendium() {
-        const grid = document.getElementById('compendiumGrid'); if (!grid) return;
-        const q = (document.getElementById('compendiumSearch')?.value || '').trim().toLowerCase();
-        const cat = document.getElementById('compendiumCategory')?.value || 'all';
-        const isDM = this.userProfile?.role === 'dm';
-        const items = this.compendium.filter(item => {
-          const matchCat = cat === 'all' || item.category === cat;
-          const matchQ = !q || (item.title || '').toLowerCase().includes(q) || (item.description || '').toLowerCase().includes(q);
-          return matchCat && matchQ;
-        });
-        grid.innerHTML = items.map(item => `
-          <article class="parchment-page rounded-xl p-4 space-y-2 border border-[#D6DFDF]/15">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-heading font-bold uppercase px-2 py-0.5 rounded bg-[#411706] border border-[#D6DFDF]/25 text-[#d4a84f]">${item.category}</span>
-              ${isDM ? `
-                <div class="flex items-center gap-1">
-                  <button onclick="app.openCompendiumModal('${item.id}')" class="h-6 px-2 rounded parchment-inset text-[10px] cursor-pointer">✏️</button>
-                  <button onclick="app.deleteCompendiumEntry('${item.id}')" class="h-6 px-2 rounded bg-[#411706] text-[10px] cursor-pointer">🗑️</button>
-                </div>` : ''}
-            </div>
-            <h4 class="font-display text-base font-bold text-[#D6DFDF]">${item.title}</h4>
-            <p class="text-xs text-[#D6DFDF]/85 leading-relaxed whitespace-pre-line">${item.description}</p>
-          </article>`).join('') || `<p class="text-xs text-[#D6DFDF]/65 italic col-span-full text-center py-8">Nenhuma entrada encontrada no Tomo.</p>`;
       }
     }
 
