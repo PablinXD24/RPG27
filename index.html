@@ -3241,7 +3241,7 @@
         const c = this.getActiveChar(); const grid = document.getElementById('attributesGrid');
         if (!c || !grid) return;
         const editable = this.canEditChar(c);
-        const bgUrl = encodeURI('./img/MOLDURA ATRUIBUTOS.png');
+        const bgUrl = encodeURI('./MolduraAtributos.png');
         grid.innerHTML = ATTRIBUTES_META.map(a => {
           const isGlowing = this.selectedAttributeKey === a.key;
           return `
