@@ -174,28 +174,23 @@
     }
 
     .attr-moldura-card {
-      border-radius: 12px;
-      border: 1px solid rgba(212, 168, 79, 0.18);
-      background: rgba(24, 15, 8, 0.45);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.62), inset 0 0 12px rgba(0, 0, 0, 0.35);
-      transition: box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease, transform 0.25s ease;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      transition: transform 0.25s ease, filter 0.3s ease;
     }
-    .attr-moldura-card:hover {
-      border-color: rgba(235, 198, 120, 0.48);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 14px rgba(212, 168, 79, 0.25), inset 0 0 10px rgba(212, 168, 79, 0.12);
+    .attr-moldura-card .attr-moldura-img {
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.68));
+      transition: filter 0.3s ease, opacity 0.3s ease;
     }
-    .attr-moldura-card.is-gold-glow {
-      border-color: #f0cf85;
-      background: radial-gradient(circle at center, rgba(166, 122, 52, 0.34) 0%, rgba(56, 36, 18, 0.85) 100%);
-      box-shadow:
-        0 0 0 1px rgba(246, 217, 150, 0.85),
-        0 0 18px rgba(219, 173, 92, 0.55),
-        0 0 38px rgba(196, 146, 66, 0.32),
-        0 8px 22px rgba(0, 0, 0, 0.78),
-        inset 0 0 18px rgba(235, 192, 110, 0.28);
+    .attr-moldura-card:hover .attr-moldura-img {
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 10px rgba(219, 173, 92, 0.32));
     }
     .attr-moldura-card.is-gold-glow .attr-moldura-img {
-      filter: drop-shadow(0 0 5px rgba(242, 206, 130, 0.65));
+      filter:
+        drop-shadow(0 8px 18px rgba(0, 0, 0, 0.75))
+        drop-shadow(0 0 12px rgba(240, 207, 133, 0.75))
+        drop-shadow(0 0 26px rgba(219, 173, 92, 0.50));
       opacity: 1 !important;
     }
     .attr-moldura-card.is-gold-glow button,
@@ -2947,27 +2942,22 @@
         document.getElementById('charBgInput').value = c.background || '';
         document.getElementById('charAlignInput').value = c.alignment || '';
         document.getElementById('charXpInput').value = c.xp || 0;
-        document.getElementById('acInput').value = c.ac ?? 10;
-        document.getElementById('speedInput').value = c.speed || '9m';
+        document.getElementById('acInput').value = c.ac || 10;
+        document.getElementById('speedInput').value = c.speed || '9m / 30ft';
         document.getElementById('hitDiceInput').value = c.hitDice || '1d8';
-        document.getElementById('hpCurrentInput').value = c.hp?.current ?? 0;
-        document.getElementById('hpMaxInput').value = c.hp?.max ?? 1;
-        document.getElementById('hpTempInput').value = c.hp?.temp ?? 0;
         document.getElementById('proficienciesText').value = c.otherProficiencies || '';
-        document.getElementById('initModDisplay').textContent = this.formatMod(this.getAttrMod(c, 'dex'));
         document.getElementById('bioTraits').value = c.bio?.traits || '';
         document.getElementById('bioIdeals').value = c.bio?.ideals || '';
         document.getElementById('bioBonds').value = c.bio?.bonds || '';
         document.getElementById('bioFlaws').value = c.bio?.flaws || '';
         document.getElementById('bioBackstory').value = c.bio?.backstory || '';
-        if (c.coins) {
-          ['cp','sp','ep','gp','pp'].forEach(k => {
-            const el = document.getElementById(`coin-${k}`);
-            if (el) el.value = c.coins[k] ?? 0;
-          });
-        }
-        this.renderCharacterList();
+        ['cp','sp','ep','gp','pp'].forEach(k => {
+          const el = document.getElementById(`coin-${k}`);
+          if (el) el.value = c.coins?.[k] || 0;
+        });
+
         this.renderActiveSheetOwnerTag();
+        this.renderCharacterList();
         this.renderInspiration();
         this.renderHpBarAndSummary();
         this.renderDeathSaves();
@@ -2981,84 +2971,106 @@
         this.renderSpells();
         this.renderInventory();
         this.renderSummaryOnly();
+        this.renderRightPanelMap();
       }
+
       renderInspiration() {
         const c = this.getActiveChar(); if (!c) return;
         const ic = document.getElementById('inspirationIcon');
-        if (ic) ic.textContent = c.inspiration ? '★' : '☆';
         const btn = document.getElementById('inspirationBtn');
-        if (btn) btn.classList.toggle('border-[#d4a84f]', !!c.inspiration);
+        if (ic) ic.textContent = c.inspiration ? '★' : '☆';
+        if (btn) btn.className = c.inspiration
+          ? "h-9 px-3.5 rounded-lg border border-[#d4a84f] bg-[#5A270F]/80 flex items-center gap-1.5 transition active:scale-95 cursor-pointer shrink-0"
+          : "h-9 px-3.5 rounded-lg border border-[#D6DFDF]/35 parchment-inset flex items-center gap-1.5 transition active:scale-95 cursor-pointer shrink-0";
       }
+
       renderHpBarAndSummary() {
         const c = this.getActiveChar(); if (!c) return;
+        const cur = Number(c.hp?.current) || 0;
         const max = Math.max(1, Number(c.hp?.max) || 1);
-        const cur = Math.max(0, Number(c.hp?.current) || 0);
-        const pct = Math.min(100, Math.round((cur / max) * 100));
+        const temp = Number(c.hp?.temp) || 0;
+        const pct = Math.max(0, Math.min(100, Math.round((cur / max) * 100)));
+        document.getElementById('hpCurrentInput').value = cur;
+        document.getElementById('hpMaxInput').value = max;
+        document.getElementById('hpTempInput').value = temp;
         const bar = document.getElementById('hpProgressBar');
         if (bar) {
           bar.style.width = `${pct}%`;
           bar.style.backgroundColor = pct > 60 ? '#22c55e' : (pct > 30 ? '#eab308' : '#ef4444');
         }
       }
+
       renderDeathSaves() {
         const c = this.getActiveChar(); if (!c) return;
-        const suc = Number(c.deathSaves?.successes) || 0;
+        const succ = Number(c.deathSaves?.successes) || 0;
         const fail = Number(c.deathSaves?.failures) || 0;
-        document.getElementById('deathSuccessBoxes').innerHTML = [1,2,3].map(i => `<button onclick="app.toggleDeathSave('successes', ${i})" class="w-3 h-3 rounded-full border ${i <= suc ? 'bg-emerald-500 border-emerald-300' : 'border-[#D6DFDF]/40 bg-transparent'} cursor-pointer" title="Sucesso ${i}"></button>`).join('');
-        document.getElementById('deathFailBoxes').innerHTML = [1,2,3].map(i => `<button onclick="app.toggleDeathSave('failures', ${i})" class="w-3 h-3 rounded-full border ${i <= fail ? 'bg-red-500 border-red-300' : 'border-[#D6DFDF]/40 bg-transparent'} cursor-pointer" title="Falha ${i}"></button>`).join('');
+        document.getElementById('deathSuccessBoxes').innerHTML = [1,2,3].map(i =>
+          `<button type="button" onclick="app.toggleDeathSave('successes', ${i})" class="w-2.5 h-2.5 rounded-full border border-emerald-400/80 ${i <= succ ? 'bg-emerald-400' : 'bg-transparent'} cursor-pointer"></button>`
+        ).join('');
+        document.getElementById('deathFailBoxes').innerHTML = [1,2,3].map(i =>
+          `<button type="button" onclick="app.toggleDeathSave('failures', ${i})" class="w-2.5 h-2.5 rounded-full border border-red-400/80 ${i <= fail ? 'bg-red-500' : 'bg-transparent'} cursor-pointer"></button>`
+        ).join('');
       }
+
       renderAttributes() {
         const c = this.getActiveChar(); if (!c) return;
         const canEdit = this.canEditChar(c);
         document.getElementById('attributesGrid').innerHTML = ATTRIBUTES_META.map(a => {
           const score = this.getAttrScore(c, a.key);
-          const isGlowing = this.selectedAttributeKey === a.key;
+          const mod = this.getAttrMod(c, a.key);
+          const isSelected = this.selectedAttributeKey === a.key;
           return `
-            <div data-attr-card="${a.key}" onclick="app.selectAttributeGlow('${a.key}')" class="attr-moldura-card ${isGlowing ? 'is-gold-glow' : ''} relative w-full aspect-square max-w-[140px] mx-auto flex flex-col items-center justify-center p-2 cursor-pointer select-none">
-              <img src="moldura.png" alt="" onerror="this.style.display='none'" class="attr-moldura-img absolute inset-0 w-full h-full object-contain pointer-events-none select-none opacity-85" />
-              <div class="relative z-10 flex flex-col items-center justify-center text-center gap-0.5">
-                <button type="button" onclick="event.stopPropagation(); app.selectAttributeGlow('${a.key}'); app.rollD20('Teste de ${a.label}', ${this.getAttrMod(c, a.key)})" class="font-heading text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#e8cf97] hover:text-white cursor-pointer leading-none transition">${a.short}</button>
-                <input type="number" min="1" max="30" value="${score}" ${canEdit ? '' : 'readonly'} onclick="event.stopPropagation(); app.selectAttributeGlow('${a.key}')" onfocus="app.selectAttributeGlow('${a.key}')" oninput="app.updateAttribute('${a.key}', this.value)" class="w-14 text-center font-mono-num text-3xl sm:text-4xl font-extrabold text-[#f0d8a8] bg-transparent outline-none leading-tight" />
+            <div data-attr-card="${a.key}" onclick="app.selectAttributeGlow('${a.key}')" class="attr-moldura-card ${isSelected ? 'is-gold-glow' : ''} relative w-full aspect-[4/5] flex flex-col items-center justify-center text-center cursor-pointer select-none overflow-visible">
+              <img src="./moldura.png" alt="Moldura" class="attr-moldura-img absolute inset-0 w-full h-full object-contain pointer-events-none select-none opacity-95" />
+              <div class="relative z-10 w-full px-3 flex flex-col items-center justify-center gap-0.5">
+                <button type="button" onclick="event.stopPropagation(); app.selectAttributeGlow('${a.key}'); app.rollD20('Teste de ${a.label}', ${mod})" class="font-heading text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#D6DFDF] hover:text-white cursor-pointer leading-none transition" title="Rolar ${a.label}">${a.short}</button>
+                <input type="number" ${canEdit ? '' : 'readonly'} value="${score}" onclick="event.stopPropagation(); app.selectAttributeGlow('${a.key}')" oninput="app.updateAttribute('${a.key}', this.value)" class="w-14 text-center font-mono-num text-2xl sm:text-3xl font-bold text-[#D6DFDF] bg-transparent outline-none leading-none mt-1 transition" />
               </div>
             </div>`;
         }).join('');
+        const dexMod = this.getAttrMod(c, 'dex');
+        const initDisp = document.getElementById('initModDisplay');
+        if (initDisp) initDisp.textContent = this.formatMod(dexMod);
       }
+
       renderSavingThrows() {
         const c = this.getActiveChar(); if (!c) return;
         const prof = this.getProfBonus(c);
         document.getElementById('savingThrowsList').innerHTML = ATTRIBUTES_META.map(a => {
           const isProf = !!c.savingThrows?.[a.key];
-          const mod = this.getAttrMod(c, a.key) + (isProf ? prof : 0);
+          const total = this.getAttrMod(c, a.key) + (isProf ? prof : 0);
           return `
             <div class="flex items-center justify-between gap-2 py-0.5 text-xs">
               <div class="flex items-center gap-2 min-w-0">
-                <input type="checkbox" ${isProf ? 'checked' : ''} onchange="app.toggleSaveProf('${a.key}')" class="accent-[#8C0303] cursor-pointer" />
-                <button onclick="app.rollD20('Resistência de ${a.label}', ${mod})" class="truncate hover:text-white text-[#D6DFDF]/90 cursor-pointer">${a.label}</button>
+                <button type="button" onclick="app.toggleSaveProf('${a.key}')" class="w-3.5 h-3.5 rounded-full border border-[#D6DFDF]/50 ${isProf ? 'bg-[#8C0303] border-[#D6DFDF]' : 'bg-transparent'} shrink-0 cursor-pointer"></button>
+                <button type="button" onclick="app.rollD20('Resistência de ${a.label}', ${total})" class="text-left text-[#D6DFDF] hover:text-white truncate cursor-pointer">${a.label}</button>
               </div>
-              <span class="font-mono-num font-bold text-[#D6DFDF]">${this.formatMod(mod)}</span>
+              <span class="font-mono-num font-bold text-[#D6DFDF]">${this.formatMod(total)}</span>
             </div>`;
         }).join('');
       }
+
       renderSkills() {
         const c = this.getActiveChar(); if (!c) return;
         document.getElementById('skillsList').innerHTML = SKILLS_META.map(s => {
-          const skillBonus = Number(c.skills?.[s.key] || 0);
-          const total = this.getAttrMod(c, s.attr) + skillBonus;
+          const bonus = Number(c.skills?.[s.key]) || 0;
+          const total = this.getAttrMod(c, s.attr) + bonus;
+          const attrShort = ATTRIBUTES_META.find(a => a.key === s.attr)?.short || s.attr.toUpperCase();
           return `
             <div class="flex items-center justify-between gap-1.5 py-0.5 text-xs">
               <div class="flex items-center gap-1.5 min-w-0 flex-1">
-                <select onchange="app.updateSkillProf('${s.key}', this.value)" class="h-6 w-11 rounded bg-[#010101]/70 border border-[#D6DFDF]/20 text-[10px] font-mono-num text-[#D6DFDF] text-center outline-none cursor-pointer">
-                  ${SKILL_PROF_OPTIONS.map(opt => `<option value="${opt}" ${skillBonus === opt ? 'selected' : ''}>+${opt}</option>`).join('')}
+                <select onchange="app.updateSkillProf('${s.key}', this.value)" class="h-5 px-1 rounded bg-[#010101]/70 border border-[#D6DFDF]/20 text-[10px] font-mono-num text-[#D6DFDF] outline-none">
+                  ${SKILL_PROF_OPTIONS.map(opt => `<option value="${opt}" ${bonus === opt ? 'selected' : ''}>${opt === 0 ? '0' : '+' + opt}</option>`).join('')}
                 </select>
-                <button onclick="app.rollD20('Perícia: ${s.label}', ${total})" class="truncate hover:text-white text-[#D6DFDF]/90 cursor-pointer text-left">${s.label}</button>
+                <button type="button" onclick="app.rollD20('Perícia: ${s.label}', ${total})" class="text-left text-[#D6DFDF] hover:text-white truncate cursor-pointer">${s.label} <span class="text-[10px] text-[#D6DFDF]/50">(${attrShort})</span></button>
               </div>
               <span class="font-mono-num font-bold text-[#D6DFDF] shrink-0">${this.formatMod(total)}</span>
             </div>`;
         }).join('');
       }
+
       renderAttacks() {
         const c = this.getActiveChar(); if (!c) return;
-        const canEdit = this.canEditChar(c);
         const prof = this.getProfBonus(c);
         const list = c.attacks || [];
         document.getElementById('attacksList').innerHTML = list.length ? list.map((atk, i) => {
@@ -3066,100 +3078,111 @@
           const atkBonus = this.getAttrMod(c, ab) + prof;
           return `
             <div class="parchment-inset rounded-xl p-2.5 flex flex-wrap sm:flex-nowrap items-center gap-2">
-              <input type="text" value="${atk.name || ''}" ${canEdit ? '' : 'readonly'} oninput="app.updateAttack(${i}, 'name', this.value)" class="flex-1 min-w-[120px] bg-transparent font-bold text-xs sm:text-sm text-[#D6DFDF] outline-none" />
-              <select onchange="app.updateAttack(${i}, 'ability', this.value)" class="h-7 rounded bg-[#010101]/70 border border-[#D6DFDF]/20 text-[10px] font-heading uppercase text-[#D6DFDF] px-1 outline-none">
+              <input type="text" value="${atk.name || ''}" oninput="app.updateAttack(${i}, 'name', this.value)" class="flex-1 min-w-[120px] bg-transparent font-bold text-sm text-[#D6DFDF] outline-none" placeholder="Nome do ataque" />
+              <select onchange="app.updateAttack(${i}, 'ability', this.value); app.renderAttacks();" class="h-8 rounded-lg bg-[#010101]/60 border border-[#D6DFDF]/20 px-2 text-xs font-mono-num text-[#D6DFDF] outline-none">
                 ${ATTRIBUTES_META.map(a => `<option value="${a.key}" ${ab === a.key ? 'selected' : ''}>${a.short}</option>`).join('')}
               </select>
-              <button onclick="app.rollD20('Ataque: ${(atk.name || '').replace(/'/g, "\\'")}', ${atkBonus})" class="h-7 px-2.5 rounded bg-[#5A270F] hover:bg-[#8C0303] text-[11px] font-mono-num font-bold text-[#D6DFDF] cursor-pointer">${this.formatMod(atkBonus)}</button>
-              <input type="text" value="${atk.damage || '1d8'}" ${canEdit ? '' : 'readonly'} oninput="app.updateAttack(${i}, 'damage', this.value)" class="w-16 text-center h-7 rounded bg-[#010101]/70 border border-[#D6DFDF]/20 font-mono-num text-xs text-[#D6DFDF] outline-none" />
-              <button onclick="app.rollDamage('${(atk.name || '').replace(/'/g, "\\'")}', '${(atk.damage || '1d8').replace(/'/g, "\\'")}')" class="h-7 px-2.5 rounded bg-[#8C0303] hover:bg-[#a10404] text-[10px] font-heading font-bold uppercase text-[#D6DFDF] cursor-pointer">Dano</button>
-              ${canEdit ? `<button onclick="app.removeAttack(${i})" class="h-7 w-7 rounded bg-black/40 hover:bg-[#8C0303] text-xs text-[#D6DFDF]/80 cursor-pointer">✕</button>` : ''}
+              <button type="button" onclick="app.rollD20('Ataque: ${atk.name}', ${atkBonus})" class="h-8 px-2.5 rounded-lg bg-[#5A270F] hover:bg-[#8C0303] border border-[#D6DFDF]/30 font-mono-num text-xs font-bold text-[#D6DFDF] cursor-pointer">${this.formatMod(atkBonus)}</button>
+              <input type="text" value="${atk.damage || '1d8'}" oninput="app.updateAttack(${i}, 'damage', this.value)" class="w-16 h-8 rounded-lg bg-[#010101]/60 border border-[#D6DFDF]/20 text-center font-mono-num text-xs text-[#D6DFDF] outline-none" />
+              <button type="button" onclick="app.rollDamage('${atk.name}', '${atk.damage}')" class="h-8 px-2.5 rounded-lg bg-[#8C0303] hover:bg-[#5A270F] border border-[#D6DFDF]/30 text-xs font-heading font-bold text-[#D6DFDF] cursor-pointer">🎲</button>
+              <button type="button" onclick="app.removeAttack(${i})" class="h-8 w-8 rounded-lg hover:bg-red-900/60 text-[#D6DFDF]/70 hover:text-white text-xs cursor-pointer">✕</button>
             </div>`;
-        }).join('') : `<p class="text-xs text-[#D6DFDF]/60 italic py-2">Nenhum ataque cadastrado.</p>`;
+        }).join('') : `<p class="text-xs text-[#D6DFDF]/65 italic">Nenhum ataque registrado.</p>`;
       }
+
       renderFeatures() {
         const c = this.getActiveChar(); if (!c) return;
-        const canEdit = this.canEditChar(c);
         const list = c.features || [];
-        document.getElementById('featuresList').innerHTML = list.length ? list.map((f, i) => `
+        document.getElementById('featuresList').innerHTML = list.length ? list.map((ft, i) => `
           <div class="parchment-inset rounded-xl p-3 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <input type="text" value="${f.name || ''}" ${canEdit ? '' : 'readonly'} oninput="app.updateFeature(${i}, 'name', this.value)" class="flex-1 bg-transparent font-heading font-bold text-xs text-[#D6DFDF] outline-none" />
-              <input type="text" value="${f.source || ''}" ${canEdit ? '' : 'readonly'} oninput="app.updateFeature(${i}, 'source', this.value)" class="w-28 text-right bg-transparent text-[10px] text-[#d4a84f] outline-none" />
-              ${canEdit ? `<button onclick="app.removeFeature(${i})" class="text-xs text-[#D6DFDF]/60 hover:text-red-400 cursor-pointer">✕</button>` : ''}
+            <div class="flex items-center gap-2">
+              <input type="text" value="${ft.name || ''}" oninput="app.updateFeature(${i}, 'name', this.value)" class="flex-1 bg-transparent font-bold text-sm text-[#D6DFDF] outline-none" placeholder="Nome do talento" />
+              <input type="text" value="${ft.source || ''}" oninput="app.updateFeature(${i}, 'source', this.value)" class="w-28 bg-transparent text-right text-[11px] font-heading uppercase text-[#d4a84f] outline-none" placeholder="Origem" />
+              <button type="button" onclick="app.removeFeature(${i})" class="w-7 h-7 rounded hover:bg-red-900/60 text-[#D6DFDF]/70 hover:text-white text-xs cursor-pointer">✕</button>
             </div>
-            <textarea rows="2" ${canEdit ? '' : 'readonly'} oninput="app.updateFeature(${i}, 'desc', this.value)" class="w-full bg-transparent text-xs text-[#D6DFDF]/85 outline-none leading-relaxed">${f.desc || ''}</textarea>
-          </div>`).join('') : `<p class="text-xs text-[#D6DFDF]/60 italic py-2">Nenhuma característica cadastrada.</p>`;
+            <textarea rows="2" oninput="app.updateFeature(${i}, 'desc', this.value)" class="w-full bg-transparent text-xs text-[#D6DFDF]/85 outline-none leading-relaxed">${ft.desc || ''}</textarea>
+          </div>`).join('') : `<p class="text-xs text-[#D6DFDF]/65 italic">Nenhuma característica registrada.</p>`;
       }
+
       renderSpellHeader() {
         const c = this.getActiveChar(); if (!c) return;
         const ab = c.spellcasting?.ability || 'int';
-        const sel = document.getElementById('spellAbilitySelect'); if (sel) sel.value = ab;
         const mod = this.getAttrMod(c, ab);
         const prof = this.getProfBonus(c);
+        const sel = document.getElementById('spellAbilitySelect'); if (sel) sel.value = ab;
         document.getElementById('spellSaveDcDisplay').textContent = 8 + prof + mod;
         document.getElementById('spellAttackDisplay').textContent = this.formatMod(prof + mod);
       }
+
       renderSpellSlots() {
         const c = this.getActiveChar(); if (!c) return;
         const slots = c.spellcasting?.slots || {};
-        document.getElementById('spellSlotsGrid').innerHTML = [1,2,3,4,5,6,7,8,9].map(l => {
-          const s = slots[l] || { total: 0, used: 0 };
+        document.getElementById('spellSlotsGrid').innerHTML = [1,2,3,4,5,6,7,8,9].map(lvl => {
+          const s = slots[lvl] || { total: 0, used: 0 };
           return `
             <div class="parchment-inset rounded-lg p-2 text-center space-y-1">
-              <div class="text-[10px] font-heading font-bold uppercase text-[#d4a84f]">Nível ${l}</div>
-              <input type="number" min="0" max="9" value="${s.total}" onchange="app.updateSpellSlot(${l}, 'total', this.value)" class="w-8 text-center bg-[#010101]/70 rounded font-mono-num text-xs text-[#D6DFDF] outline-none" />
-              <div class="flex flex-wrap justify-center gap-1 pt-0.5">
-                ${Array.from({ length: s.total || 0 }, (_, idx) => `<button onclick="app.toggleSpellSlotDot(${l}, ${idx+1})" class="w-3 h-3 rounded-full border ${idx < s.used ? 'bg-[#8C0303] border-[#D6DFDF]' : 'border-[#D6DFDF]/50 bg-transparent'} cursor-pointer"></button>`).join('')}
+              <div class="text-[10px] font-heading font-bold text-[#D6DFDF]/80">Nv ${lvl}</div>
+              <div class="flex items-center justify-center gap-0.5 text-xs font-mono-num">
+                <input type="number" min="0" max="9" value="${s.used}" onchange="app.updateSpellSlot(${lvl}, 'used', this.value)" class="w-5 text-center bg-transparent text-[#D6DFDF] outline-none" />
+                <span class="text-[#D6DFDF]/50">/</span>
+                <input type="number" min="0" max="9" value="${s.total}" onchange="app.updateSpellSlot(${lvl}, 'total', this.value)" class="w-5 text-center bg-transparent text-[#d4a84f] outline-none" />
+              </div>
+              <div class="flex flex-wrap justify-center gap-0.5">
+                ${Array.from({ length: s.total || 0 }, (_, idx) => {
+                  const n = idx + 1;
+                  return `<button type="button" onclick="app.toggleSpellSlotDot(${lvl}, ${n})" class="w-2.5 h-2.5 rounded-full border border-[#D6DFDF]/50 ${n <= s.used ? 'bg-[#8C0303]' : 'bg-transparent'} cursor-pointer"></button>`;
+                }).join('')}
               </div>
             </div>`;
         }).join('');
       }
+
       renderSpells() {
         const c = this.getActiveChar(); if (!c) return;
-        const canEdit = this.canEditChar(c);
         const list = c.spellcasting?.spells || [];
         document.getElementById('spellsList').innerHTML = list.length ? list.map((sp, i) => `
           <div class="parchment-inset rounded-xl p-3 space-y-1.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <input type="checkbox" ${sp.prepared ? 'checked' : ''} onchange="app.updateSpell(${i}, 'prepared', this.checked)" class="accent-[#8C0303] cursor-pointer" title="Preparada" />
-              <input type="text" value="${sp.name || ''}" ${canEdit ? '' : 'readonly'} oninput="app.updateSpell(${i}, 'name', this.value)" class="flex-1 min-w-[120px] bg-transparent font-heading font-bold text-xs text-[#D6DFDF] outline-none" />
-              <input type="number" min="0" max="9" value="${sp.level ?? 0}" ${canEdit ? '' : 'readonly'} oninput="app.updateSpell(${i}, 'level', parseInt(this.value)||0)" class="w-10 text-center bg-[#010101]/60 rounded font-mono-num text-[11px] text-[#d4a84f] outline-none" />
-              <input type="text" value="${sp.school || ''}" ${canEdit ? '' : 'readonly'} oninput="app.updateSpell(${i}, 'school', this.value)" class="w-24 text-right bg-transparent text-[10px] text-[#D6DFDF]/75 outline-none" />
-              ${canEdit ? `<button onclick="app.removeSpell(${i})" class="text-xs text-[#D6DFDF]/60 hover:text-red-400 cursor-pointer">✕</button>` : ''}
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="checkbox" ${sp.prepared ? 'checked' : ''} onchange="app.updateSpell(${i}, 'prepared', this.checked)" class="w-4 h-4 accent-[#8C0303]" title="Preparada" />
+              <input type="text" value="${sp.name || ''}" oninput="app.updateSpell(${i}, 'name', this.value)" class="flex-1 min-w-[120px] bg-transparent font-bold text-sm text-[#D6DFDF] outline-none" />
+              <input type="number" min="0" max="9" value="${sp.level || 0}" onchange="app.updateSpell(${i}, 'level', parseInt(this.value)||0)" class="w-12 h-7 rounded bg-[#010101]/60 border border-[#D6DFDF]/20 text-center font-mono-num text-xs text-[#D6DFDF] outline-none" title="Círculo" />
+              <input type="text" value="${sp.school || ''}" oninput="app.updateSpell(${i}, 'school', this.value)" class="w-24 bg-transparent text-right text-[11px] text-[#D6DFDF]/75 outline-none" placeholder="Escola" />
+              <button type="button" onclick="app.removeSpell(${i})" class="w-7 h-7 rounded hover:bg-red-900/60 text-[#D6DFDF]/70 hover:text-white text-xs cursor-pointer">✕</button>
             </div>
-            <textarea rows="2" ${canEdit ? '' : 'readonly'} oninput="app.updateSpell(${i}, 'desc', this.value)" class="w-full bg-transparent text-xs text-[#D6DFDF]/85 outline-none leading-relaxed">${sp.desc || ''}</textarea>
-          </div>`).join('') : `<p class="text-xs text-[#D6DFDF]/60 italic py-2">Nenhuma magia registrada.</p>`;
+            <textarea rows="2" oninput="app.updateSpell(${i}, 'desc', this.value)" class="w-full bg-transparent text-xs text-[#D6DFDF]/85 outline-none">${sp.desc || ''}</textarea>
+          </div>`).join('') : `<p class="text-xs text-[#D6DFDF]/65 italic">Nenhuma magia no grimório.</p>`;
       }
+
       renderInventory() {
         const c = this.getActiveChar(); if (!c) return;
-        const canEdit = this.canEditChar(c);
         const list = c.inventory || [];
         document.getElementById('inventoryList').innerHTML = list.length ? list.map((it, i) => `
           <div class="parchment-inset rounded-xl p-2.5 flex flex-wrap sm:flex-nowrap items-center gap-2">
-            <input type="text" value="${it.name || ''}" ${canEdit ? '' : 'readonly'} oninput="app.updateItem(${i}, 'name', this.value)" class="flex-1 min-w-[120px] bg-transparent font-bold text-xs text-[#D6DFDF] outline-none" />
-            <div class="flex items-center gap-1 text-[10px] text-[#D6DFDF]/75">Qtd:<input type="number" min="0" value="${it.qty ?? 1}" ${canEdit ? '' : 'readonly'} oninput="app.updateItem(${i}, 'qty', parseInt(this.value)||0)" class="w-10 text-center bg-[#010101]/60 rounded font-mono-num text-xs text-[#D6DFDF] outline-none" /></div>
-            <div class="flex items-center gap-1 text-[10px] text-[#D6DFDF]/75">kg:<input type="number" step="0.1" min="0" value="${it.weight ?? 0}" ${canEdit ? '' : 'readonly'} oninput="app.updateItem(${i}, 'weight', parseFloat(this.value)||0)" class="w-12 text-center bg-[#010101]/60 rounded font-mono-num text-xs text-[#D6DFDF] outline-none" /></div>
-            <label class="text-[10px] flex items-center gap-1 cursor-pointer"><input type="checkbox" ${it.equipped ? 'checked' : ''} onchange="app.updateItem(${i}, 'equipped', this.checked)" class="accent-[#8C0303]" />Eq.</label>
-            <label class="text-[10px] flex items-center gap-1 cursor-pointer text-[#d4a84f]"><input type="checkbox" ${it.attuned ? 'checked' : ''} onchange="app.updateItem(${i}, 'attuned', this.checked)" class="accent-[#d4a84f]" />Sint.</label>
-            ${canEdit ? `<button onclick="app.removeItem(${i})" class="h-6 w-6 rounded bg-black/40 hover:bg-[#8C0303] text-xs text-[#D6DFDF]/80 cursor-pointer">✕</button>` : ''}
-          </div>`).join('') : `<p class="text-xs text-[#D6DFDF]/60 italic py-2">Inventário vazio.</p>`;
+            <input type="text" value="${it.name || ''}" oninput="app.updateItem(${i}, 'name', this.value)" class="flex-1 min-w-[120px] bg-transparent font-semibold text-sm text-[#D6DFDF] outline-none" />
+            <label class="text-[11px] text-[#D6DFDF]/75 flex items-center gap-1">Qtd:<input type="number" min="0" value="${it.qty ?? 1}" oninput="app.updateItem(${i}, 'qty', parseInt(this.value)||0)" class="w-10 text-center bg-[#010101]/60 rounded border border-[#D6DFDF]/20 text-[#D6DFDF] font-mono-num" /></label>
+            <label class="text-[11px] text-[#D6DFDF]/75 flex items-center gap-1">kg:<input type="number" step="0.1" min="0" value="${it.weight ?? 0}" oninput="app.updateItem(${i}, 'weight', parseFloat(this.value)||0)" class="w-12 text-center bg-[#010101]/60 rounded border border-[#D6DFDF]/20 text-[#D6DFDF] font-mono-num" /></label>
+            <label class="text-[10px] font-heading uppercase flex items-center gap-1 cursor-pointer"><input type="checkbox" ${it.equipped ? 'checked' : ''} onchange="app.updateItem(${i}, 'equipped', this.checked)" class="accent-emerald-500" />Eq</label>
+            <label class="text-[10px] font-heading uppercase flex items-center gap-1 cursor-pointer"><input type="checkbox" ${it.attuned ? 'checked' : ''} onchange="app.updateItem(${i}, 'attuned', this.checked)" class="accent-[#d4a84f]" />Sint</label>
+            <button type="button" onclick="app.removeItem(${i})" class="w-7 h-7 rounded hover:bg-red-900/60 text-[#D6DFDF]/70 hover:text-white text-xs cursor-pointer">✕</button>
+          </div>`).join('') : `<p class="text-xs text-[#D6DFDF]/65 italic">Mochila vazia.</p>`;
       }
+
       renderSummaryOnly() {
         const c = this.getActiveChar(); if (!c) return;
         const prof = this.getProfBonus(c);
-        const percMod = this.getAttrMod(c, 'wis') + Number(c.skills?.perception || 0);
-        document.getElementById('passivePerceptionDisplay').textContent = 10 + percMod;
+        const wisMod = this.getAttrMod(c, 'wis');
+        const percBonus = Number(c.skills?.perception) || 0;
+        const totalWeight = (c.inventory || []).reduce((acc, it) => acc + (Number(it.qty) || 0) * (Number(it.weight) || 0), 0);
+        const maxWeight = this.getAttrScore(c, 'str') * 7.5;
+        document.getElementById('passivePerceptionDisplay').textContent = 10 + wisMod + percBonus;
         document.getElementById('profBonusDisplay').textContent = this.formatMod(prof);
-        const weight = (c.inventory || []).reduce((acc, it) => acc + (Number(it.qty || 1) * Number(it.weight || 0)), 0);
-        const cap = Math.round(this.getAttrScore(c, 'str') * 7.5);
-        document.getElementById('carryWeightDisplay').textContent = `${weight.toFixed(1)} / ${cap} kg`;
+        document.getElementById('carryWeightDisplay').textContent = `${totalWeight.toFixed(1)} / ${maxWeight.toFixed(0)} kg`;
       }
 
-      openCompendiumModal(entryId = null) {
+      openCompendiumModal(id = null) {
         if (this.userProfile?.role !== 'dm') return;
-        const entry = entryId ? this.compendium.find(x => x.id === entryId) : null;
-        document.getElementById('compendiumModalTitle').textContent = entry ? 'Editar Entrada no Tomo' : 'Nova Entrada no Tomo';
+        const entry = id ? this.compendium.find(x => x.id === id) : null;
+        document.getElementById('compendiumModalTitle').textContent = entry ? `Editar: ${entry.title}` : "Nova Entrada no Tomo";
         document.getElementById('editCompendiumId').value = entry?.id || '';
         document.getElementById('newEntryTitle').value = entry?.title || '';
         document.getElementById('newEntryCategory').value = entry?.category || 'Magias';
@@ -3168,37 +3191,37 @@
       }
       async saveCompendiumEntry() {
         if (this.userProfile?.role !== 'dm') return;
-        const id = document.getElementById('editCompendiumId').value || 'comp_' + Date.now();
+        const id = document.getElementById('editCompendiumId').value || `comp_${Date.now()}`;
         const title = document.getElementById('newEntryTitle').value.trim();
         const category = document.getElementById('newEntryCategory').value;
         const description = document.getElementById('newEntryDesc').value.trim();
-        if (!title || !description) return;
+        if (!title) return;
         await set(ref(db, `compendium/${id}`), { id, title, category, description });
         document.getElementById('compendiumModal').classList.add('hidden');
         document.getElementById('compendiumModal').classList.remove('flex');
       }
       async deleteCompendiumEntry(id) {
-        if (this.userProfile?.role === 'dm' && confirm("Remover entrada do compêndio?")) await remove(ref(db, `compendium/${id}`));
+        if (this.userProfile?.role === 'dm' && confirm("Remover esta entrada do Livro?")) await remove(ref(db, `compendium/${id}`));
       }
       renderCompendium() {
         const grid = document.getElementById('compendiumGrid'); if (!grid) return;
-        const isDM = this.userProfile?.role === 'dm';
         const q = (document.getElementById('compendiumSearch')?.value || '').trim().toLowerCase();
         const cat = document.getElementById('compendiumCategory')?.value || 'all';
-        const list = this.compendium.filter(item => {
-          const matchCat = cat === 'all' || item.category === cat;
-          const matchQ = !q || item.title.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
-          return matchCat && matchQ;
-        });
-        grid.innerHTML = list.length ? list.map(item => `
-          <article class="parchment-page rounded-xl p-4 space-y-2 border border-[#D6DFDF]/15">
+        const isDM = this.userProfile?.role === 'dm';
+        const list = this.compendium.filter(e => (cat === 'all' || e.category === cat) && (!q || e.title.toLowerCase().includes(q) || e.description.toLowerCase().includes(q)));
+        grid.innerHTML = list.length ? list.map(e => `
+          <article class="parchment-page rounded-xl p-5 space-y-2 border border-[#D6DFDF]/15">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-heading font-bold uppercase px-2 py-0.5 rounded bg-[#411706] border border-[#D6DFDF]/25 text-[#d4a84f]">${item.category}</span>
-              ${isDM ? `<div class="flex gap-1.5"><button onclick="app.openCompendiumModal('${item.id}')" class="text-[11px] text-[#D6DFDF]/80 hover:text-white cursor-pointer">✏️</button><button onclick="app.deleteCompendiumEntry('${item.id}')" class="text-[11px] text-[#D6DFDF]/80 hover:text-red-400 cursor-pointer">🗑️</button></div>` : ''}
+              <span class="text-[10px] font-heading font-bold uppercase px-2 py-0.5 rounded bg-[#411706] border border-[#D6DFDF]/25">${e.category}</span>
+              ${isDM ? `
+                <div class="flex gap-1.5">
+                  <button onclick="app.openCompendiumModal('${e.id}')" class="h-7 px-2 rounded parchment-inset text-[10px] font-heading uppercase cursor-pointer">✏️</button>
+                  <button onclick="app.deleteCompendiumEntry('${e.id}')" class="h-7 px-2 rounded bg-[#411706] text-[10px] font-heading uppercase cursor-pointer">🗑️</button>
+                </div>` : ''}
             </div>
-            <h4 class="font-display text-base font-bold text-[#D6DFDF]">${item.title}</h4>
-            <p class="text-xs text-[#D6DFDF]/85 leading-relaxed whitespace-pre-line">${item.description}</p>
-          </article>`).join('') : `<p class="col-span-full text-center text-sm text-[#D6DFDF]/65 italic py-8">Nenhuma entrada encontrada.</p>`;
+            <h4 class="font-display text-lg font-bold text-[#D6DFDF]">${e.title}</h4>
+            <p class="text-xs text-[#D6DFDF]/85 leading-relaxed whitespace-pre-line">${e.description}</p>
+          </article>`).join('') : `<p class="text-sm text-[#D6DFDF]/70 italic col-span-full text-center py-8">Nenhuma entrada encontrada.</p>`;
       }
     }
 
