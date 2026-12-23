@@ -173,6 +173,53 @@
       background: rgba(140, 3, 3, 0.22);
     }
 
+    /* ===================================================================== */
+    /* ESTILO CLEAN: PERSONAGENS DO TOMO (BASEADO NA IMAGEM ANEXADA)        */
+    /* ===================================================================== */
+    .tomo-stage-card {
+      background: rgba(16, 10, 7, 0.72);
+      backdrop-filter: blur(14px) saturate(120%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      border: 1px solid rgba(212, 168, 79, 0.34);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 235, 195, 0.08);
+    }
+    .tomo-pill-btn {
+      background: rgba(24, 14, 9, 0.80);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 168, 79, 0.38);
+      color: #f3e5d0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      transition: all 0.2s ease;
+    }
+    .tomo-pill-btn:hover {
+      border-color: rgba(240, 200, 118, 0.75);
+      background: rgba(45, 24, 13, 0.90);
+    }
+    .tomo-dock-pill {
+      background: rgba(14, 8, 5, 0.82);
+      backdrop-filter: blur(16px) saturate(125%);
+      -webkit-backdrop-filter: blur(16px) saturate(125%);
+      border: 1px solid rgba(212, 168, 79, 0.32);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 235, 195, 0.08);
+    }
+    .tomo-hero-chip {
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .tomo-hero-chip.is-active {
+      background: rgba(140, 3, 3, 0.35);
+      border-color: #e5b75a;
+      box-shadow: 0 0 14px rgba(229, 183, 90, 0.35);
+    }
+    .tomo-drawer-panel {
+      background: rgba(16, 9, 6, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 168, 79, 0.42);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.88);
+    }
+
     .attr-container-open {
       overflow: visible !important;
       z-index: 20;
@@ -304,7 +351,6 @@
         color: #f3e5d0 !important;
       }
 
-      /* CABEÇALHO MOBILE (2 LINHAS FIEL À IMAGEM) */
       header.tomo-topbar {
         background: #2b130a !important;
         border-bottom: 1px solid rgba(196, 155, 92, 0.28) !important;
@@ -348,7 +394,6 @@
         border-color: #2f855a !important;
         color: #68d391 !important;
       }
-      /* Segunda linha da topbar */
       header.tomo-topbar .ml-auto {
         width: 100% !important;
         margin-left: 0 !important;
@@ -405,7 +450,6 @@
         color: #f7ebda !important;
       }
 
-      /* ESTRUTURA PRINCIPAL */
       #sheetView {
         padding: 0.65rem 0.65rem 0 !important;
         gap: 0.7rem !important;
@@ -423,7 +467,6 @@
         gap: 0.7rem !important;
       }
 
-      /* CARTÕES COM MOLDURA DOURADA FINA */
       .parchment-page,
       .leather-panel {
         background: linear-gradient(180deg, #2b150c 0%, #200f08 100%) !important;
@@ -443,7 +486,6 @@
         padding: 0.75rem !important;
       }
 
-      /* CABEÇALHO DO PERSONAGEM */
       #charAvatarImg {
         width: 4.9rem !important;
         height: 4.9rem !important;
@@ -469,7 +511,6 @@
         width: 2.2rem !important;
       }
 
-      /* 7 ATRIBUTOS EM LINHA NO CELULAR COM MolduraAtributosMob.png */
       #attributesGrid {
         grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
         gap: 0.22rem !important;
@@ -499,7 +540,6 @@
         color: #fff6e8 !important;
       }
 
-      /* ABAS EM PÍLULA (ESTILO IMAGEM) */
       #subTab-combat, #subTab-spells, #subTab-inventory, #subTab-bio {
         white-space: nowrap !important;
         flex: 1 0 auto !important;
@@ -535,7 +575,6 @@
         display: none;
       }
 
-      /* ATAQUES E LISTAS */
       #attacksList > div,
       #featuresList > div,
       #spellsList > div,
@@ -556,7 +595,6 @@
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
       }
 
-      /* CARROSSEL HERÓIS DA MESA */
       #characterList {
         display: flex !important;
         flex-direction: row !important;
@@ -576,7 +614,6 @@
         scroll-snap-align: start;
       }
 
-      /* MODAIS EM BOTTOM-SHEET */
       #dndOptionPickerModal,
       #chapterEditorModal,
       #userProfileModal,
@@ -608,7 +645,6 @@
         right: 0.75rem !important;
       }
 
-      /* BARRA QUICK DICE FIXA ACIMA DA NAV (FIEL À IMAGEM) */
       #mobileQuickDiceBar {
         background: #231008 !important;
         border-top: 1px solid rgba(196, 155, 92, 0.35) !important;
@@ -625,7 +661,6 @@
         color: #ffffff !important;
       }
 
-      /* BARRA DE NAVEGAÇÃO INFERIOR (ESTILO RETO DA IMAGEM) */
       nav.md\:hidden {
         left: 0 !important;
         right: 0 !important;
@@ -756,33 +791,91 @@
     </div>
   </div>
 
-  <!-- POPUP TELA INTEIRA: PERSONAGENS ANIMADOS -->
-  <div id="animatedPopOverlay" class="fixed inset-0 z-[120] hidden bg-[#010101] overflow-hidden select-none">
-    <video id="animatedBgVideo" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover pointer-events-none"></video>
-    <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/35 pointer-events-none"></div>
-    <div class="absolute top-0 inset-x-0 z-30 p-3 sm:p-5 flex items-center justify-between gap-2 sm:gap-3 pointer-events-none">
-      <div class="pointer-events-auto leather-panel rounded-full px-3.5 py-2 border border-[#D6DFDF]/45 flex items-center gap-2.5 shadow-xl max-w-[46vw] sm:max-w-md">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+  <!-- POPUP TELA INTEIRA: PERSONAGENS DO TOMO (CLEAN + FUNCIONALIDADES DA IMAGEM) -->
+  <div id="animatedPopOverlay" class="fixed inset-0 z-[120] hidden bg-[#0c0604] overflow-hidden select-none">
+    <video id="animatedBgVideo" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-95"></video>
+    <div id="animatedStageDimOverlay" class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(20,10,6,0.12)_0%,rgba(8,4,2,0.72)_100%)] pointer-events-none transition-opacity duration-300"></div>
+
+    <!-- Barra superior clean (3 grupos como na imagem) -->
+    <div class="absolute top-0 inset-x-0 z-30 p-3 sm:px-6 sm:py-4 flex items-center justify-between gap-2 pointer-events-none">
+      <div class="pointer-events-auto tomo-stage-card rounded-2xl px-3.5 py-2 flex items-center gap-2.5 max-w-[46vw] sm:max-w-xs">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] shrink-0"></span>
         <div class="min-w-0">
-          <h3 id="animPopCharName" class="font-display text-xs sm:text-base font-black text-[#D6DFDF] truncate leading-tight">Herói</h3>
-          <p id="animPopCharSub" class="text-[10px] sm:text-xs font-heading uppercase tracking-wider text-[#D6DFDF]/85 truncate leading-tight">Em Cena</p>
+          <h3 id="animPopCharName" class="font-heading text-xs sm:text-base font-bold uppercase tracking-wider text-[#f5e7cf] truncate leading-tight">ELEANOR</h3>
+          <p id="animPopCharSub" class="text-[10px] sm:text-xs text-[#d6bfa0] truncate leading-tight">Meio-Elfo • Feiticeiro (Nv 3)</p>
         </div>
       </div>
+
+      <div class="hidden md:flex pointer-events-auto flex-col items-center">
+        <span class="font-heading text-lg lg:text-2xl font-bold uppercase tracking-[0.22em] text-[#f3e3c6] drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">Personagens do Tomo</span>
+        <div class="flex items-center gap-1.5 mt-0.5 opacity-75">
+          <span class="w-10 h-[1px] bg-gradient-to-r from-transparent to-[#d4a84f]"></span>
+          <span class="text-[10px] text-[#e5b75a]">❖</span>
+          <span class="w-10 h-[1px] bg-gradient-to-l from-transparent to-[#d4a84f]"></span>
+        </div>
+      </div>
+
       <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="animBroadcastBtn" onclick="app.toggleBroadcastAnimatedCharacter()" class="h-11 px-3.5 sm:px-4 rounded-full leather-panel hover:brightness-110 border border-[#D6DFDF]/60 text-[#D6DFDF] font-heading text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-xl transition cursor-pointer">
-          <span id="animBroadcastIcon">📡</span><span id="animBroadcastLabel">Emitir no Receptor</span>
+        <button id="animBroadcastBtn" onclick="app.toggleBroadcastAnimatedCharacter()" class="h-10 px-3.5 sm:px-4 rounded-xl tomo-pill-btn font-heading text-xs font-semibold tracking-wide flex items-center gap-1.5 cursor-pointer">
+          <span id="animBroadcastIcon">📡</span><span id="animBroadcastLabel">Emitir</span>
         </button>
-        <button onclick="app.toggleBgMusic()" data-music-btn class="h-11 px-3 rounded-full leather-panel border border-[#D6DFDF]/45 text-[#D6DFDF] font-heading text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-xl transition cursor-pointer">
-          <span data-music-icon>🔊</span><span data-music-label class="hidden md:inline">Música: ON</span>
+        <button type="button" onclick="app.toggleTomoStageMenu()" class="h-10 px-3.5 sm:px-4 rounded-xl tomo-pill-btn font-heading text-xs font-semibold tracking-wide flex items-center gap-1.5 cursor-pointer">
+          <span>☰</span><span>Menu</span>
         </button>
-        <button onclick="app.closeAnimatedPop()" class="h-11 px-3.5 sm:px-4 rounded-full bg-[#8C0303] hover:bg-[#5A270F] border-2 border-[#D6DFDF] text-[#D6DFDF] font-heading text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-2xl transition cursor-pointer">
-          <span>✕</span><span class="hidden sm:inline">Fechar</span>
-        </button>
+        <button onclick="app.closeAnimatedPop()" class="w-10 h-10 rounded-xl tomo-pill-btn flex items-center justify-center text-sm cursor-pointer" title="Fechar">✕</button>
       </div>
     </div>
-    <div class="absolute bottom-2.5 sm:bottom-3.5 inset-x-0 z-30 px-3 flex justify-center pointer-events-none">
-      <div id="animHeroSwitcherBar" class="pointer-events-auto leather-panel rounded-full px-2.5 py-1 border border-[#D6DFDF]/35 flex items-center gap-2 overflow-x-auto max-w-[94vw] shadow-2xl"></div>
+
+    <!-- Gaveta de Funcionalidades Extras (oculta por padrão para manter o palco clean) -->
+    <div id="tomoStageMenuDrawer" class="hidden absolute top-20 right-3 sm:right-6 z-40 w-80 max-w-[92vw] tomo-drawer-panel rounded-2xl p-4 text-[#f3e5d0] space-y-3.5">
+      <div class="flex items-center justify-between border-b border-[#d4a84f]/25 pb-2">
+        <span class="font-heading text-xs font-bold uppercase tracking-widest text-[#e5b75a]">Controles do Tomo</span>
+        <button type="button" onclick="app.toggleTomoStageMenu()" class="text-xs text-[#d6bfa0] hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="app.toggleBgMusic()" data-music-btn class="h-9 px-2.5 rounded-xl tomo-pill-btn text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+          <span data-music-icon>🔊</span><span data-music-label>Música: ON</span>
+        </button>
+        <button type="button" onclick="app.toggleTomoPoseMode()" id="tomoPoseBtn" class="h-9 px-2.5 rounded-xl tomo-pill-btn text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+          <span>✨</span><span id="tomoPoseLabel">Pose: Idle</span>
+        </button>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-[11px] text-[#d6bfa0]">
+          <span>Escala do Personagem</span>
+          <span id="tomoScaleValue" class="font-mono-num text-[#e5b75a]">100%</span>
+        </div>
+        <input id="tomoScaleSlider" type="range" min="65" max="135" value="100" oninput="app.updateTomoStageSettings()" class="w-full accent-[#d4a84f] cursor-pointer" />
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-[11px] text-[#d6bfa0]">
+          <span>Iluminação do Cenário</span>
+          <span id="tomoDimValue" class="font-mono-num text-[#e5b75a]">72%</span>
+        </div>
+        <input id="tomoDimSlider" type="range" min="15" max="90" value="72" oninput="app.updateTomoStageSettings()" class="w-full accent-[#d4a84f] cursor-pointer" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1 border-t border-[#d4a84f]/20">
+        <button type="button" onclick="app.closeAnimatedPop(); app.switchView('sheet');" class="h-9 rounded-xl tomo-pill-btn text-[11px] font-heading uppercase font-semibold cursor-pointer">📜 Abrir Ficha</button>
+        <button type="button" onclick="app.stopBroadcastAnimatedCharacter()" class="h-9 rounded-xl tomo-pill-btn text-[11px] font-heading uppercase font-semibold text-red-300 cursor-pointer">⏹️ Parar Live</button>
+      </div>
     </div>
+
+    <!-- Dock Inferior Clean (Retratos + "+ Novo" + Engrenagem) -->
+    <div class="absolute bottom-4 sm:bottom-6 inset-x-0 z-30 px-3 flex justify-center pointer-events-none">
+      <div class="pointer-events-auto tomo-dock-pill rounded-2xl px-2.5 py-1.5 flex items-center gap-1.5 sm:gap-2 overflow-x-auto max-w-[96vw]">
+        <div id="animHeroSwitcherBar" class="flex items-center gap-1.5 sm:gap-2"></div>
+        <button type="button" onclick="app.createNewCharacter().then(() => { app.renderAnimHeroSwitcher(); const c = app.getActiveChar(); if(c){ document.getElementById('animPopCharName').textContent = c.name.toUpperCase(); document.getElementById('animPopCharSub').textContent = `${c.race || ''} • ${c.class || ''} (Nv ${c.level || 1})`; app.loadAnimationImage(c.avatarUrl || ''); } })" class="h-9 px-3 rounded-xl bg-[#2d180e]/90 hover:bg-[#462515] border border-[#d4a84f]/45 text-[#f3e5d0] font-heading text-xs font-semibold flex items-center gap-1 shrink-0 cursor-pointer transition">
+          <span>+</span><span>Novo</span>
+        </button>
+        <div class="w-[1px] h-6 bg-[#d4a84f]/25 mx-0.5 shrink-0"></div>
+        <button type="button" onclick="app.toggleTomoStageMenu()" class="w-9 h-9 rounded-xl hover:bg-white/10 text-[#e5b75a] flex items-center justify-center shrink-0 cursor-pointer transition" title="Configurações do Palco">⚙</button>
+      </div>
+    </div>
+
     <canvas id="animatedCharCanvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></canvas>
   </div>
 
@@ -914,7 +1007,7 @@
     <!-- ========================================================= -->
     <main id="sheetView" class="max-w-[1520px] mx-auto px-3 sm:px-5 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
-      <!-- SIDEBAR ESQUERDA: CAPÍTULO ATUAL + HERÓIS DA MESA + RESUMO -->
+      <!-- SIDEBAR ESQUERDA -->
       <aside id="partySidebar" class="lg:col-span-3 xl:col-span-2 flex flex-col gap-4 min-w-0">
         <div onclick="app.switchView('chapters')" class="leather-panel rounded-2xl p-4 text-[#D6DFDF] border border-[#D6DFDF]/20 cursor-pointer hover:border-[#D6DFDF]/35 transition">
           <div class="flex items-center justify-between gap-1.5 mb-2.5">
@@ -995,7 +1088,6 @@
           <span class="font-heading uppercase shrink-0">Apenas Mestre edita</span>
         </div>
 
-        <!-- 1. CABEÇALHO DO PERSONAGEM -->
         <div class="parchment-page rounded-2xl p-4 sm:p-5">
           <div class="flex flex-col sm:flex-row gap-4 items-center sm:items-start">
             <div class="relative shrink-0 group">
@@ -1035,7 +1127,6 @@
                 </button>
               </div>
 
-              <!-- VIDA + DADO + BARRA DE VIDA INTEIRA ABAIXO -->
               <div class="space-y-2">
                 <div class="flex items-center gap-2">
                   <div class="flex-1 min-w-0 parchment-inset rounded-xl px-3.5 py-2 flex items-center gap-1.5 text-xs sm:text-sm font-semibold">
@@ -1094,13 +1185,11 @@
           <datalist id="dndAlignmentsDatalist"></datalist>
         </div>
 
-        <!-- 2. ATRIBUTOS PRINCIPAIS -->
         <div class="parchment-page attr-container-open rounded-2xl p-4 sm:p-5">
           <h3 class="font-heading text-xs font-bold uppercase tracking-wider text-[#D6DFDF]/90 mb-3 relative z-10">Atributos Principais</h3>
           <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5 overflow-visible relative" id="attributesGrid"></div>
         </div>
 
-        <!-- 3. ABAS, ATAQUES, CARACTERÍSTICAS, RESISTÊNCIAS & PERÍCIAS -->
         <div class="parchment-page rounded-2xl p-4 sm:p-5 flex-1">
           <div class="flex flex-wrap items-center gap-1 border-b border-[#D6DFDF]/20 mb-4">
             <button onclick="app.switchSubTab('combat')" id="subTab-combat" class="sheet-tab-btn active px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-[#D6DFDF] cursor-pointer">⚔️ Ataques & Poderes</button>
@@ -1199,7 +1288,7 @@
         </div>
       </section>
 
-      <!-- COLUNA DIREITA: CARTOGRAFIA + ROLAGENS ALINHADAS -->
+      <!-- COLUNA DIREITA -->
       <aside class="lg:col-span-12 xl:col-span-3 flex flex-col gap-4 min-w-0">
 
         <div class="parchment-page rounded-2xl p-4 space-y-3">
@@ -1312,7 +1401,7 @@
         <button onclick="app.mobileNav('sheet')" id="mobNav-sheet" class="mob-active flex flex-col items-center justify-center gap-0.5 text-[#D6DFDF] bg-[#8C0303]/45 border-t-2 border-[#D6DFDF]"><span class="text-lg">📜</span><span class="text-[9px] font-heading uppercase font-bold">Ficha</span></button>
         <button onclick="app.mobileNav('chapters')" id="mobNav-chapters" class="flex flex-col items-center justify-center gap-0.5 text-[#D6DFDF]/80 hover:text-white"><span class="text-lg">🚩</span><span class="text-[9px] font-heading uppercase font-bold">Capítulos</span></button>
         <button onclick="app.mobileNav('compendium')" id="mobNav-compendium" class="flex flex-col items-center justify-center gap-0.5 text-[#D6DFDF]/80 hover:text-white"><span class="text-lg">📖</span><span class="text-[9px] font-heading uppercase font-bold">Livro</span></button>
-        <button onclick="app.openAnimatedPop()" id="mobNav-anim" class="flex flex-col items-center justify-center gap-0.5 text-[#D6DFDF]/80 hover:bg-[#8C0303]/40 relative"><span class="text-lg">📡</span><span class="text-[9px] font-heading uppercase font-bold">Live</span></button>
+        <button onclick="app.openAnimatedPop()" id="mobNav-anim" class="flex flex-col items-center justify-center gap-0.5 text-[#D6DFDF]/80 hover:bg-[#8C0303]/40 relative"><span class="text-lg">📡</span><span class="text-[9px] font-heading uppercase font-bold">Tomo</span></button>
         <button onclick="app.toggleRollHistory()" class="flex flex-col items-center justify-center gap-0.5 text-[#D6DFDF]/80 hover:text-white"><span class="text-lg">🎲</span><span class="text-[9px] font-heading uppercase font-bold">Rolagens</span></button>
       </div>
     </nav>
@@ -1722,6 +1811,9 @@
         this.activePinPlacementType = null;
         this.isAnimPopOpen = false; this.animTime = 0; this.animLastTime = 0;
         this.animActiveImage = null; this.projAnimActiveImage = null;
+        this.tomoStageScale = 1.0;
+        this.tomoStageDim = 0.72;
+        this.tomoPoseMode = 'idle';
         this.populateDndDatalists();
         if (this.rollMode !== 'norm') this.setRollMode(this.rollMode, false);
         if (this.isProjectorMode) { this.hideBootLoader(); this.initProjectorView(); this.subscribeToRoomReceiver(this.roomCode); }
@@ -1890,8 +1982,8 @@
         const label = document.getElementById('animBroadcastLabel');
         if (btn && label) {
           const isCurrentLive = isLive && this.getActiveChar()?.id === this.roomAnimatedCast.charId;
-          label.textContent = isCurrentLive ? "Ao Vivo (Parar)" : "Emitir no Receptor";
-          btn.classList.toggle('bg-[#8C0303]', isCurrentLive);
+          label.textContent = isCurrentLive ? "Ao Vivo" : "Emitir";
+          btn.classList.toggle('bg-[#8C0303]/80', isCurrentLive);
         }
         const stopAnimBtn = document.getElementById('dmHudStopAnimBtn');
         if (stopAnimBtn) stopAnimBtn.classList.toggle('hidden', !isLive);
@@ -2489,21 +2581,57 @@
         const dpr = Math.min(devicePixelRatio || 1, 2);
         c.width = Math.round(innerWidth * dpr); c.height = Math.round(innerHeight * dpr);
       }
+      toggleTomoStageMenu() {
+        document.getElementById('tomoStageMenuDrawer')?.classList.toggle('hidden');
+      }
+      toggleTomoPoseMode() {
+        const modes = ['idle', 'breathing', 'heroic'];
+        const labels = { idle: 'Pose: Idle', breathing: 'Pose: Foco', heroic: 'Pose: Heroica' };
+        const idx = modes.indexOf(this.tomoPoseMode);
+        this.tomoPoseMode = modes[(idx + 1) % modes.length];
+        const lbl = document.getElementById('tomoPoseLabel');
+        if (lbl) lbl.textContent = labels[this.tomoPoseMode];
+      }
+      updateTomoStageSettings() {
+        const scaleVal = Number(document.getElementById('tomoScaleSlider')?.value || 100);
+        const dimVal = Number(document.getElementById('tomoDimSlider')?.value || 72);
+        this.tomoStageScale = scaleVal / 100;
+        this.tomoStageDim = dimVal / 100;
+        const sLbl = document.getElementById('tomoScaleValue');
+        const dLbl = document.getElementById('tomoDimValue');
+        if (sLbl) sLbl.textContent = `${scaleVal}%`;
+        if (dLbl) dLbl.textContent = `${dimVal}%`;
+        const dimOverlay = document.getElementById('animatedStageDimOverlay');
+        if (dimOverlay) {
+          dimOverlay.style.background = `radial-gradient(circle_at_center,rgba(20,10,6,${(this.tomoStageDim * 0.2).toFixed(2)}) 0%,rgba(8,4,2,${this.tomoStageDim.toFixed(2)}) 100%)`;
+        }
+      }
       renderAnimHeroSwitcher() {
         const bar = document.getElementById('animHeroSwitcherBar'); if (!bar) return;
-        bar.innerHTML = this.characters.map(c => `<button onclick="app.selectCharacter('${c.id}'); document.getElementById('animPopCharName').textContent='${c.name.replace(/'/g, "\\'")}'; app.loadAnimationImage('${(c.avatarUrl || '').replace(/'/g, "\\'")}'); app.renderAnimHeroSwitcher();" class="px-3 py-1 rounded-full text-xs font-bold cursor-pointer ${c.id === this.activeCharId ? 'bg-[#8C0303] text-white' : 'parchment-inset text-[#D6DFDF]'}">${c.name}</button>`).join('');
+        bar.innerHTML = this.characters.map(c => {
+          const isAct = c.id === this.activeCharId;
+          const shortName = (c.name || 'Herói').split(' ')[0];
+          return `
+            <button onclick="app.selectCharacter('${c.id}'); document.getElementById('animPopCharName').textContent='${(c.name || '').toUpperCase().replace(/'/g, "\\'")}'; document.getElementById('animPopCharSub').textContent='${(c.race || '')} • ${(c.class || '')} (Nv ${c.level || 1})'.replace(/'/g, "\\'"); app.loadAnimationImage('${(c.avatarUrl || '').replace(/'/g, "\\'")}'); app.renderAnimHeroSwitcher(); app.updateAnimatedBroadcastUI();" class="tomo-hero-chip ${isAct ? 'is-active text-[#fff4dc]' : 'text-[#d8c5a8] hover:text-white'} h-9 px-2.5 pr-3 rounded-xl flex items-center gap-2 text-xs font-semibold shrink-0 cursor-pointer">
+              <img src="${c.avatarUrl || ''}" alt="${shortName}" class="w-6 h-6 rounded-full object-cover object-top border border-[#d4a84f]/60 shrink-0" />
+              <span class="truncate max-w-[96px]">${shortName}</span>
+            </button>`;
+        }).join('');
       }
       openAnimatedPop() {
         const c = this.getActiveChar(); if (!c) return;
-        this.isAnimPopOpen = true; document.getElementById('animatedPopOverlay').classList.remove('hidden');
-        document.getElementById('animPopCharName').textContent = c.name;
+        this.isAnimPopOpen = true;
+        document.getElementById('animatedPopOverlay').classList.remove('hidden');
+        document.getElementById('tomoStageMenuDrawer')?.classList.add('hidden');
+        document.getElementById('animPopCharName').textContent = (c.name || 'Herói').toUpperCase();
         document.getElementById('animPopCharSub').textContent = `${c.race || ''} • ${c.class || ''} (Nv ${c.level || 1})`;
-        this.renderAnimHeroSwitcher(); this.updateAnimatedScenarioSource(); this.resizeAnimCanvas(); this.updateAnimatedBroadcastUI();
+        this.renderAnimHeroSwitcher(); this.updateAnimatedScenarioSource(); this.resizeAnimCanvas(); this.updateAnimatedBroadcastUI(); this.updateMusicButtonsUI();
         this.loadAnimationImage(c.avatarUrl || `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodeURIComponent(c.name)}`);
       }
       closeAnimatedPop() {
         this.isAnimPopOpen = false;
         document.getElementById('animatedPopOverlay').classList.add('hidden');
+        document.getElementById('tomoStageMenuDrawer')?.classList.add('hidden');
         document.getElementById('animatedBgVideo')?.pause();
       }
       initProjectorView() {
@@ -2611,17 +2739,20 @@
         if (!this.animLastTime) this.animLastTime = now;
         this.animTime += Math.min(0.05, (now - this.animLastTime)/1000);
         this.animLastTime = now;
-        const draw = (cv, img) => {
+        const draw = (cv, img, isStage = false) => {
           if (!cv || !img) return;
           const ctx = cv.getContext('2d');
           ctx.clearRect(0, 0, cv.width, cv.height);
-          const s = Math.min(cv.width*0.5/img.width, cv.height*0.65/img.height);
+          const scaleFactor = isStage ? this.tomoStageScale : 1;
+          const s = Math.min(cv.width*0.5/img.width, cv.height*0.65/img.height) * scaleFactor;
           const w = img.width*s, h = img.height*s;
-          const dy = Math.sin(this.animTime*1.8)*4;
-          ctx.drawImage(img, (cv.width-w)/2, cv.height*0.86-h+dy, w, h);
+          const speed = this.tomoPoseMode === 'heroic' ? 3.2 : (this.tomoPoseMode === 'breathing' ? 1.1 : 1.8);
+          const amp = this.tomoPoseMode === 'heroic' ? 7 : 4;
+          const dy = Math.sin(this.animTime*speed)*amp;
+          ctx.drawImage(img, (cv.width-w)/2, cv.height*0.85-h+dy, w, h);
         };
-        if (this.isAnimPopOpen) draw(document.getElementById('animatedCharCanvas'), this.animActiveImage);
-        if (this.isProjectorMode && this.roomAnimatedCast?.active) draw(document.getElementById('projectorAnimatedCharCanvas'), this.projAnimActiveImage);
+        if (this.isAnimPopOpen) draw(document.getElementById('animatedCharCanvas'), this.animActiveImage, true);
+        if (this.isProjectorMode && this.roomAnimatedCast?.active) draw(document.getElementById('projectorAnimatedCharCanvas'), this.projAnimActiveImage, false);
         requestAnimationFrame((n) => this.renderAnimFrame(n));
       }
 
@@ -2890,200 +3021,278 @@
         if (banner) banner.classList.add('hidden');
         e.target.value = '';
       }
-      selectEditorMap(id) {
-        this.selectedEditorMapId = id;
-        this.renderMapsGallery();
-        this.renderMapTacticalWorkspace();
-      }
-      async updateMapMeta(id, field, val) {
-        if (this.userProfile?.role !== 'dm' || !id) return;
-        await update(ref(db, `maps/${id}`), { [field]: val });
-        if (this.activeMapState.activeMapId === id) await this.syncBroadcastStateOnly();
-      }
-      async projectMap(id) {
-        await update(ref(db, 'projectorState'), { activeMapId: id });
-        await this.syncBroadcastRoomFull({ ...this.activeMapState, activeMapId: id });
-      }
-      async clearProjectedMap() {
-        await update(ref(db, 'projectorState'), { activeMapId: null });
-        await this.syncBroadcastRoomFull({ ...this.activeMapState, activeMapId: null });
-      }
-      async toggleProjectorGrid() {
-        const next = !this.activeMapState.showGrid;
-        this.activeMapState.showGrid = next;
-        await update(ref(db, 'projectorState'), { showGrid: next });
-        await this.syncBroadcastStateOnly();
-        this.renderRightPanelMap();
-        if (this.isDmTabletopLiveOpen) this.renderDmLiveTabletop();
-      }
-      async toggleProjectorFog() {
-        const next = !this.activeMapState.fogEnabled;
-        this.activeMapState.fogEnabled = next;
-        await update(ref(db, 'projectorState'), { fogEnabled: next });
-        await this.syncBroadcastStateOnly();
-        this.renderRightPanelMap();
-        if (this.isDmTabletopLiveOpen) this.renderDmLiveTabletop();
-      }
-      async toggleProjectorTokensVisibility() {
-        const next = this.activeMapState.showTokensOnProjector === false;
-        this.activeMapState.showTokensOnProjector = next;
-        await update(ref(db, 'projectorState'), { showTokensOnProjector: next });
-        await this.syncBroadcastStateOnly();
-        if (this.isDmTabletopLiveOpen) this.renderDmLiveTabletop();
-      }
-      async placeAllPartyOnMap(mapId) {
-        const p = {};
-        this.characters.forEach((c, i) => { p[c.id] = { charId: c.id, x: 18 + (i * 14) % 70, y: 45 + (i % 2) * 12 }; });
-        await set(ref(db, `maps/${mapId}/tokens`), p);
-        await this.syncBroadcastStateOnly();
-        this.renderMapTacticalWorkspace();
-      }
-      async deleteMap(id) {
-        if (confirm("Excluir mapa?")) {
-          await remove(ref(db, `maps/${id}`));
-          if (this.activeMapState.activeMapId === id) await this.clearProjectedMap();
-        }
-      }
-      launchProjectorWindow() { window.open(this.getReceiverUrlForRoom(), 'TomoProjectorWindow', 'popup=yes,width=1280,height=720'); }
       renderMapsGallery() {
         const g = document.getElementById('mapsGalleryGrid'); if (!g) return;
-        const filter = document.getElementById('mapCategoryFilter')?.value || 'all';
-        const list = this.maps.filter(m => filter === 'all' || (m.category || 'battlemap') === filter);
-        document.getElementById('stopProjectionBtn')?.classList.toggle('hidden', !this.activeMapState.activeMapId);
-        if (!list.length) {
-          g.innerHTML = `<p class="text-xs text-[#D6DFDF]/65 italic text-center py-6">Nenhum mapa encontrado.</p>`;
-          return;
-        }
-        g.innerHTML = list.map(m => {
-          const isProj = this.activeMapState.activeMapId === m.id;
-          const isSel = this.selectedEditorMapId === m.id;
-          return `
-            <div onclick="app.selectEditorMap('${m.id}')" class="rounded-xl overflow-hidden border transition cursor-pointer ${isSel ? 'border-[#D6DFDF] bg-[#411706]/70' : 'border-[#D6DFDF]/15 parchment-inset'}">
-              <img src="${m.imageUrl}" class="w-full aspect-video object-cover"/>
-              <div class="p-2.5 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="text-xs font-bold truncate">${m.name}</div>
-                  ${isProj ? '<span class="text-[10px] font-mono-num text-emerald-400">● Emitindo</span>' : ''}
-                </div>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button onclick="event.stopPropagation();app.projectMap('${m.id}')" class="h-7 px-2 rounded bg-[#8C0303] text-[10px] font-heading font-bold uppercase cursor-pointer">📡</button>
-                  <button onclick="event.stopPropagation();app.deleteMap('${m.id}')" class="h-7 px-2 rounded bg-black/50 text-xs cursor-pointer">🗑️</button>
+        const cat = document.getElementById('mapCategoryFilter')?.value || 'all';
+        const list = this.maps.filter(m => cat === 'all' || m.category === cat);
+        const activeId = this.activeMapState?.activeMapId;
+        document.getElementById('stopProjectionBtn')?.classList.toggle('hidden', !activeId);
+        g.innerHTML = list.map(m => `
+          <div onclick="app.selectedEditorMapId='${m.id}'; app.renderMapsGallery(); app.renderMapTacticalWorkspace();" class="rounded-xl p-2.5 cursor-pointer border ${this.selectedEditorMapId === m.id ? 'border-[#D6DFDF] bg-[#5A270F]/45' : 'border-[#D6DFDF]/15 parchment-inset'}">
+            <div class="flex items-center gap-2.5">
+              <img src="${m.imageUrl}" class="w-14 h-14 rounded-lg object-cover border border-[#D6DFDF]/25 shrink-0"/>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold truncate">${m.name}</div>
+                <div class="text-[10px] text-[#D6DFDF]/70 uppercase">${m.category || 'battlemap'}</div>
+                <div class="flex gap-1.5 mt-1.5">
+                  <button onclick="event.stopPropagation(); app.projectMap('${m.id}')" class="px-2 py-0.5 rounded bg-[#8C0303] text-[10px] font-heading uppercase cursor-pointer">${activeId === m.id ? '● No Ar' : 'Emitir'}</button>
+                  <button onclick="event.stopPropagation(); app.deleteMap('${m.id}')" class="px-2 py-0.5 rounded bg-[#411706] text-[10px] font-heading uppercase cursor-pointer">Excluir</button>
                 </div>
               </div>
-            </div>`;
-        }).join('');
-      }
-      buildMapTokensHtml(mapObj) {
-        return Object.values(mapObj.tokens || {}).map(tk => {
-          const ch = this.characters.find(c => c.id === tk.charId); if (!ch) return '';
-          return `<div data-token-char="${ch.id}" onmousedown="app.startTokenDrag(event, '${mapObj.id}', '${ch.id}')" style="left:${tk.x}%;top:${tk.y}%;transform:translate(-50%,-50%)" class="absolute z-20 flex flex-col items-center cursor-grab active:cursor-grabbing select-none"><img src="${ch.avatarUrl || ''}" class="w-11 h-11 rounded-full object-cover border-2 border-[#D6DFDF] shadow-lg pointer-events-none"/><span class="text-[10px] font-bold bg-black/85 text-[#D6DFDF] px-1.5 rounded mt-0.5 pointer-events-none">${ch.name.split(' ')[0]}</span></div>`;
-        }).join('');
-      }
-      buildMapPinsHtml(mapObj, removable = false) {
-        return Object.values(mapObj.pins || {}).map(pin => {
-          const meta = TACTICAL_PINS_META.find(p => p.id === pin.type) || TACTICAL_PINS_META[0];
-          return `<div style="left:${pin.x}%;top:${pin.y}%;transform:translate(-50%,-50%)" class="absolute z-20 flex flex-col items-center select-none"><div style="background:${meta.color}" class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-sm shadow-xl">${meta.icon}</div><span class="text-[10px] font-bold bg-black/85 text-white px-1.5 rounded mt-0.5">${pin.label || meta.label}${removable ? ` <button onclick="event.stopPropagation();app.removePinFromMap('${mapObj.id}','${pin.id}')" class="text-red-400 ml-1 cursor-pointer">✕</button>` : ''}</span></div>`;
-        }).join('');
+            </div>
+          </div>`).join('') || `<p class="text-xs text-[#D6DFDF]/65 text-center py-6">Nenhum mapa importado.</p>`;
       }
       renderMapTacticalWorkspace() {
-        const ws = document.getElementById('mapTacticalWorkspace'); if (!ws) return;
-        const m = this.maps.find(x => x.id === this.selectedEditorMapId);
-        if (!m) { ws.innerHTML = `<div class="p-10 text-center text-[#D6DFDF]/70">Importe ou selecione um mapa.</div>`; return; }
-        ws.innerHTML = `
-          <div class="flex flex-wrap justify-between items-center gap-2">
-            <input type="text" value="${m.name}" onchange="app.updateMapMeta('${m.id}','name',this.value)" class="font-heading font-bold text-base bg-transparent border-b border-[#D6DFDF]/25 outline-none px-1" />
-            <div class="flex flex-wrap gap-2">
-              <button onclick="app.placeAllPartyOnMap('${m.id}')" class="h-9 px-3 rounded-xl parchment-inset text-xs font-heading font-bold uppercase cursor-pointer">👥 Posicionar Grupo</button>
-              <button onclick="app.projectMap('${m.id}')" class="h-9 px-4 rounded-xl bg-[#8C0303] text-xs font-heading font-bold uppercase cursor-pointer">📡 Emitir</button>
+        const w = document.getElementById('mapTacticalWorkspace'); if (!w) return;
+        const m = this.maps.find(x => x.id === this.selectedEditorMapId) || this.maps[0];
+        if (!m) { w.innerHTML = `<div class="parchment-inset rounded-xl p-8 text-center text-sm text-[#D6DFDF]/75">Importe um mapa à esquerda para configurar tokens, grade e névoa.</div>`; return; }
+        const isLive = this.activeMapState?.activeMapId === m.id;
+        w.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 parchment-inset rounded-xl p-3">
+            <div class="min-w-0"><h4 class="font-heading text-sm font-bold truncate">${m.name}</h4><span class="text-[10px] text-emerald-400 font-mono-num">${isLive ? '● EMITINDO AO VIVO' : '○ PRONTO PARA EMITIR'}</span></div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="app.projectMap('${m.id}')" class="h-9 px-3 rounded-lg bg-[#8C0303] border border-[#D6DFDF]/40 text-xs font-heading font-bold uppercase cursor-pointer">📡 Emitir</button>
+              <button onclick="app.toggleProjectorGrid()" class="h-9 px-3 rounded-lg parchment-page text-xs font-heading font-bold uppercase cursor-pointer"># Grade (${this.activeMapState?.showGrid ? 'ON' : 'OFF'})</button>
+              <button onclick="app.toggleProjectorFog()" class="h-9 px-3 rounded-lg parchment-page text-xs font-heading font-bold uppercase cursor-pointer">🌫️ Névoa (${this.activeMapState?.fogEnabled ? 'ON' : 'OFF'})</button>
+              <button onclick="app.placeAllPartyOnMap('${m.id}')" class="h-9 px-3 rounded-lg parchment-page text-xs font-heading font-bold uppercase cursor-pointer">+ Tokens</button>
             </div>
           </div>
-          <div class="relative rounded-xl overflow-hidden bg-black border border-[#D6DFDF]/20">
-            <img src="${m.imageUrl}" class="w-full max-h-[55vh] object-contain"/>
+          <div class="relative rounded-xl overflow-hidden border border-[#D6DFDF]/25 bg-[#010101] flex-1 min-h-[280px] flex items-center justify-center">
+            <img src="${m.imageUrl}" class="max-h-[56vh] w-auto object-contain select-none pointer-events-none"/>
+            <div class="${this.activeMapState?.showGrid ? '' : 'hidden'} absolute inset-0 tactical-grid-overlay pointer-events-none"></div>
+            <div class="${this.activeMapState?.fogEnabled ? '' : 'hidden'} absolute inset-0 bg-black/65 pointer-events-none"></div>
             ${this.buildMapTokensHtml(m)}
             ${this.buildMapPinsHtml(m, true)}
           </div>`;
       }
+      buildMapTokensHtml(m) {
+        return Object.values(m.tokens || {}).map(tk => {
+          const ch = this.characters.find(c => c.id === tk.charId); if (!ch) return '';
+          return `<div data-token-char="${ch.id}" onmousedown="app.startTokenDrag(event,'${m.id}','${ch.id}')" style="left:${tk.x}%;top:${tk.y}%;transform:translate(-50%,-50%)" class="absolute z-20 flex flex-col items-center cursor-grab active:cursor-grabbing select-none"><img src="${ch.avatarUrl || ''}" class="w-11 h-11 rounded-full object-cover border-2 border-[#D6DFDF] shadow-lg pointer-events-none"/><span class="text-[10px] font-bold bg-black/85 text-[#D6DFDF] px-1.5 rounded mt-0.5 pointer-events-none">${ch.name.split(' ')[0]}</span></div>`;
+        }).join('');
+      }
+      buildMapPinsHtml(m, allowDelete = false) {
+        return Object.values(m.pins || {}).map(pin => {
+          const meta = TACTICAL_PINS_META.find(p => p.id === pin.type) || TACTICAL_PINS_META[0];
+          return `<div style="left:${pin.x}%;top:${pin.y}%;transform:translate(-50%,-50%)" class="absolute z-20 flex flex-col items-center select-none group"><div style="background:${meta.color}" class="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center text-xs shadow-lg">${meta.icon}</div><span class="text-[9px] font-bold bg-black/85 text-white px-1.5 rounded mt-0.5">${pin.label || meta.label}</span>${allowDelete ? `<button onclick="event.stopPropagation(); app.removePinFromMap('${m.id}','${pin.id}')" class="hidden group-hover:block text-[9px] bg-red-700 text-white px-1 rounded mt-0.5 cursor-pointer">✕</button>` : ''}</div>`;
+        }).join('');
+      }
+      async placeAllPartyOnMap(mapId) {
+        const u = {};
+        this.characters.forEach((c, i) => { u[`tokens/${c.id}`] = { charId: c.id, x: 20 + (i % 5)*15, y: 25 + Math.floor(i/5)*20 }; });
+        await update(ref(db, `maps/${mapId}`), u);
+        await this.syncBroadcastStateOnly();
+        this.renderMapTacticalWorkspace();
+      }
+      async projectMap(id) {
+        this.activeMapState = { ...this.activeMapState, activeMapId: id };
+        await update(ref(db, 'projectorState'), { activeMapId: id, updatedAt: new Date().toISOString() });
+        await this.syncBroadcastRoomFull(this.activeMapState);
+        this.renderRightPanelMap();
+        this.renderMapsGallery();
+        this.renderMapTacticalWorkspace();
+      }
+      async clearProjectedMap() {
+        this.activeMapState = { ...this.activeMapState, activeMapId: null };
+        await update(ref(db, 'projectorState'), { activeMapId: null, updatedAt: new Date().toISOString() });
+        await this.syncBroadcastRoomFull(this.activeMapState);
+        this.renderRightPanelMap();
+        this.renderMapsGallery();
+        this.renderMapTacticalWorkspace();
+      }
+      async toggleProjectorGrid() {
+        const v = !this.activeMapState?.showGrid;
+        this.activeMapState = { ...this.activeMapState, showGrid: v };
+        await update(ref(db, 'projectorState'), { showGrid: v });
+        await this.syncBroadcastStateOnly(this.activeMapState);
+        this.renderRightPanelMap();
+        this.renderMapTacticalWorkspace();
+        if (this.isDmTabletopLiveOpen) this.renderDmLiveTabletop();
+      }
+      async toggleProjectorFog() {
+        const v = !this.activeMapState?.fogEnabled;
+        this.activeMapState = { ...this.activeMapState, fogEnabled: v };
+        await update(ref(db, 'projectorState'), { fogEnabled: v });
+        await this.syncBroadcastStateOnly(this.activeMapState);
+        this.renderRightPanelMap();
+        this.renderMapTacticalWorkspace();
+        if (this.isDmTabletopLiveOpen) this.renderDmLiveTabletop();
+      }
+      async toggleProjectorTokensVisibility() {
+        const v = !(this.activeMapState?.showTokensOnProjector !== false);
+        this.activeMapState = { ...this.activeMapState, showTokensOnProjector: v };
+        await update(ref(db, 'projectorState'), { showTokensOnProjector: v });
+        await this.syncBroadcastStateOnly(this.activeMapState);
+        if (this.isDmTabletopLiveOpen) this.renderDmLiveTabletop();
+      }
+      async deleteMap(id) {
+        if (confirm("Excluir mapa?")) {
+          await remove(ref(db, `maps/${id}`));
+          if (this.selectedEditorMapId === id) this.selectedEditorMapId = this.maps.find(m => m.id !== id)?.id || null;
+        }
+      }
+      launchProjectorWindow() { window.open(this.getReceiverUrlForRoom(), '_blank', 'noopener,noreferrer'); }
 
+      switchView(v, save = true) {
+        this.currentView = v; if (save) this.saveUiState({ view: v });
+        document.getElementById('sheetView').classList.toggle('hidden', v !== 'sheet');
+        document.getElementById('chaptersView').classList.toggle('hidden', v !== 'chapters');
+        document.getElementById('compendiumView').classList.toggle('hidden', v !== 'compendium');
+        const activeClass = "h-8 px-4 rounded-full font-semibold text-xs tracking-wide transition flex items-center gap-1.5 cursor-pointer bg-gradient-to-r from-[#8C0303] to-[#5A270F] text-[#D6DFDF] border border-[#D6DFDF]/40";
+        const idleClass = "h-8 px-4 rounded-full font-semibold text-xs tracking-wide transition flex items-center gap-1.5 cursor-pointer text-[#D6DFDF] hover:text-white hover:bg-white/5";
+        document.getElementById('navSheetBtn').className = v === 'sheet' ? activeClass : idleClass;
+        document.getElementById('navChaptersBtn').className = v === 'chapters' ? activeClass : idleClass;
+        document.getElementById('navCompendiumBtn').className = v === 'compendium' ? activeClass : idleClass;
+        ['sheet', 'chapters', 'compendium'].forEach(k => document.getElementById(`mobNav-${k}`)?.classList.toggle('mob-active', k === v));
+        if (v === 'chapters') this.renderChaptersUI();
+        if (v === 'compendium') this.renderCompendium();
+        if (v === 'sheet') this.renderRightPanelMap();
+      }
+      mobileNav(v) { this.switchView(v); }
+      switchSubTab(t, save = true) {
+        this.currentSubTab = t; if (save) this.saveUiState({ subTab: t });
+        ['combat', 'spells', 'inventory', 'bio'].forEach(k => {
+          document.getElementById(`subTab-${k}`)?.classList.toggle('active', k === t);
+          const p = document.getElementById(`panel-${k}`);
+          if (p) { p.classList.toggle('hidden', k !== t); p.classList.toggle('grid', k === 'bio' && t === 'bio'); }
+        });
+      }
       getActiveChar() { return this.characters.find(c => c.id === this.activeCharId) || this.characters[0] || null; }
-      canEditChar(c) { return Boolean(c && this.userProfile && (this.userProfile.role === 'dm' || c.ownerId === this.currentUser?.uid)); }
-      formatMod(n) { return n >= 0 ? `+${n}` : `${n}`; }
-      scheduleCharSave(c) {
-        if (!this.canEditChar(c)) return;
+      canEditChar(c) { return Boolean(c && this.currentUser && (this.userProfile?.role === 'dm' || c.ownerId === this.currentUser.uid)); }
+      selectCharacter(id) {
+        this.flushPendingCharSave();
+        this.activeCharId = id; this.saveUiState({ activeCharId: id });
+        this.selectedAttributeKey = null; this.renderAll();
+      }
+      async createNewCharacter() {
+        const id = 'char_' + Date.now();
+        const c = buildStarterCharacter(this.currentUser.uid, this.userProfile.name, id);
+        c.name = "Novo Herói"; c.avatarUrl = `https://api.dicebear.com/7.x/adventurer/svg?seed=${id}`;
+        await set(ref(db, `characters/${id}`), c);
+        this.activeCharId = id; this.saveUiState({ activeCharId: id });
+      }
+      async uploadCharacterAvatar(e) {
+        const f = e.target.files?.[0]; const c = this.getActiveChar();
+        if (!f || !c || !this.canEditChar(c)) return;
+        const url = await this.processCharacterPngToDataUrl(f);
+        c.avatarUrl = url; document.getElementById('charAvatarImg').src = url;
+        await update(ref(db, `characters/${c.id}`), { avatarUrl: url });
+        this.renderCharacterList();
+      }
+      queueSaveCharacter(c) {
+        if (!c || !this.canEditChar(c)) return;
         this.pendingDirtyCharId = c.id;
         clearTimeout(this.saveTimeout);
         this.saveTimeout = setTimeout(() => this.flushPendingCharSave(), 350);
       }
       flushPendingCharSave() {
         if (!this.pendingDirtyCharId) return;
+        clearTimeout(this.saveTimeout);
         const c = this.characters.find(x => x.id === this.pendingDirtyCharId);
         this.pendingDirtyCharId = null;
-        if (c) set(ref(db, `characters/${c.id}`), c).catch(() => {});
+        if (c && this.canEditChar(c)) set(ref(db, `characters/${c.id}`), c).catch(() => {});
       }
-      async uploadCharacterAvatar(e) {
-        const f = e.target.files?.[0]; const c = this.getActiveChar();
-        if (!f || !c || !this.canEditChar(c)) return;
-        const url = await this.processCharacterPngToDataUrl(f);
-        c.avatarUrl = url;
-        document.getElementById('charAvatarImg').src = url;
-        this.scheduleCharSave(c);
-        this.renderCharacterList();
+      updateField(f, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c[f] = v; this.queueSaveCharacter(c); this.renderCharacterList(); }
+      updateLevel(v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.level = Math.max(1, Math.min(20, parseInt(v) || 1)); this.queueSaveCharacter(c); this.renderSummaryOnly(); this.renderSkills(); this.renderSavingThrows(); }
+      updateHp(k, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.hp[k] = Math.max(0, parseInt(v) || 0); this.queueSaveCharacter(c); this.renderHpBar(c); this.renderCharacterList(); }
+      toggleInspiration() { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.inspiration = !c.inspiration; this.queueSaveCharacter(c); this.renderInspiration(c); }
+      toggleDeathSave(type, idx) {
+        const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return;
+        const cur = c.deathSaves[type] || 0;
+        c.deathSaves[type] = (idx + 1 === cur) ? idx : idx + 1;
+        this.queueSaveCharacter(c); this.renderDeathSaves(c);
       }
-      renderCommunityMembers() {
-        const list = Object.values(this.usersMap);
-        document.getElementById('membersCountBadge').textContent = list.length;
+      selectAttributeCard(k) { this.selectedAttributeKey = this.selectedAttributeKey === k ? null : k; this.renderAttributes(); }
+      updateAttributeScore(k, v) {
+        const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return;
+        c.attributes[k] = Math.max(1, Math.min(30, parseInt(v) || 10));
+        this.queueSaveCharacter(c); this.renderAttributes(); this.renderSavingThrows(); this.renderSkills(); this.renderSummaryOnly();
       }
-      renderActiveSheetOwnerTag() {
-        const c = this.getActiveChar(); if (!c) return;
-        document.getElementById('ownerTagName').textContent = this.usersMap[c.ownerId]?.name || c.ownerName || 'Membro';
+      toggleSaveProf(k) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.savingThrows[k] = !c.savingThrows[k]; this.queueSaveCharacter(c); this.renderSavingThrows(); }
+      cycleSkillProf(k) {
+        const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return;
+        const cur = Number(c.skills[k]) || 0;
+        c.skills[k] = SKILL_PROF_OPTIONS[(SKILL_PROF_OPTIONS.indexOf(cur) + 1) % SKILL_PROF_OPTIONS.length];
+        this.queueSaveCharacter(c); this.renderSkills(); this.renderSummaryOnly();
       }
-      renderCharacterList() {
-        const el = document.getElementById('characterList'); if (!el) return;
-        el.innerHTML = this.characters.map(c => {
-          const isAct = c.id === this.activeCharId;
-          const hpCur = c.hp?.current ?? 0;
-          const hpMax = Math.max(1, c.hp?.max ?? 1);
-          const pct = Math.max(0, Math.min(100, Math.round((hpCur / hpMax) * 100)));
-          const barColor = pct <= 25 ? '#dc2626' : (pct <= 60 ? '#eab308' : '#22c55e');
-          const ownerOnline = !!(c.ownerId && this.presenceMap?.[c.ownerId]?.online);
-          const statusText = ownerOnline ? 'Online' : 'Offline';
-          const dotColor = ownerOnline ? 'bg-emerald-400' : 'bg-zinc-500';
-          return `
-            <div onclick="app.selectCharacter('${c.id}')" class="p-2.5 rounded-xl border cursor-pointer transition ${isAct ? 'bg-[#3d170b]/95 border-[#d4a84f]/70 shadow-md' : 'parchment-inset border-[#D6DFDF]/12 hover:border-[#D6DFDF]/30'}">
-              <div class="flex items-center gap-2.5">
-                <img src="${c.avatarUrl || ''}" class="w-10 h-10 rounded-full object-cover border border-[#D6DFDF]/35 shrink-0"/>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-1.5">
-                    <span class="font-bold text-xs text-[#D6DFDF] truncate">${c.name}</span>
-                    <span class="inline-flex items-center gap-1 text-[9px] font-semibold shrink-0 ${ownerOnline ? 'text-emerald-400' : 'text-[#D6DFDF]/55'}">
-                      <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>${statusText}
-                    </span>
-                  </div>
-                  <div class="text-[10px] text-[#D6DFDF]/70 truncate">${c.class || 'Aventureiro'} • Nv ${c.level || 1}</div>
-                  <div class="mt-1.5 flex items-center gap-1.5">
-                    <div class="flex-1 h-1.5 rounded-full bg-black/70 overflow-hidden">
-                      <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%;background:${barColor}"></div>
-                    </div>
-                    <span class="text-[9px] font-mono-num text-[#D6DFDF]/80 shrink-0">${hpCur}/${hpMax}</span>
-                  </div>
-                </div>
-              </div>
-            </div>`;
-        }).join('');
+      updateSpellcasting(k, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.spellcasting[k] = v; this.queueSaveCharacter(c); this.renderSpells(); }
+      toggleSpellSlot(lvl, idx) {
+        const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return;
+        const s = c.spellcasting.slots[lvl] || { total: 0, used: 0 };
+        s.used = (idx < s.used) ? idx : idx + 1; c.spellcasting.slots[lvl] = s;
+        this.queueSaveCharacter(c); this.renderSpellSlots(c);
       }
-      selectCharacter(id) {
-        this.flushPendingCharSave();
-        this.activeCharId = id;
-        this.saveUiState({ activeCharId: id });
-        this.renderAll();
+      updateSpellSlotTotal(lvl, v) {
+        const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return;
+        const s = c.spellcasting.slots[lvl] || { total: 0, used: 0 };
+        s.total = Math.max(0, Math.min(9, parseInt(v) || 0)); c.spellcasting.slots[lvl] = s;
+        this.queueSaveCharacter(c); this.renderSpellSlots(c);
       }
-      async createNewCharacter() {
-        const id = 'char_' + Date.now();
-        const c = buildStarterCharacter(this.currentUser.uid, this.userProfile.name, id);
-        c.name = "Novo Aventureiro";
-        await set(ref(db, `characters/${id}`), c);
-        this.activeCharId = id;
-        this.saveUiState({ activeCharId: id });
+      addSpell() { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.spellcasting.spells.push({ name: "Nova Magia", level: 1, school: "Evocação", prepared: true, desc: "" }); this.queueSaveCharacter(c); this.renderSpells(); }
+      updateSpellField(i, k, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.spellcasting.spells[i][k] = v; this.queueSaveCharacter(c); }
+      removeSpell(i) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.spellcasting.spells.splice(i, 1); this.queueSaveCharacter(c); this.renderSpells(); }
+      addAttack() { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.attacks.push({ name: "Novo Ataque", ability: "str", damage: "1d8", type: "Cortante" }); this.queueSaveCharacter(c); this.renderAttacks(); }
+      updateAttackField(i, k, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.attacks[i][k] = v; this.queueSaveCharacter(c); }
+      removeAttack(i) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.attacks.splice(i, 1); this.queueSaveCharacter(c); this.renderAttacks(); }
+      addFeature() { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.features.push({ name: "Nova Característica", source: "Classe", desc: "" }); this.queueSaveCharacter(c); this.renderFeatures(); }
+      updateFeatureField(i, k, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.features[i][k] = v; this.queueSaveCharacter(c); }
+      removeFeature(i) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.features.splice(i, 1); this.queueSaveCharacter(c); this.renderFeatures(); }
+      updateCoin(k, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.coins[k] = Math.max(0, parseInt(v) || 0); this.queueSaveCharacter(c); }
+      addItem() { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.inventory.push({ name: "Novo Item", qty: 1, weight: 0.5, equipped: false, attuned: false }); this.queueSaveCharacter(c); this.renderInventory(); }
+      updateItemField(i, k, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.inventory[i][k] = v; this.queueSaveCharacter(c); this.renderSummaryOnly(); }
+      toggleItemFlag(i, k) {
+        const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return;
+        if (k === 'attuned' && !c.inventory[i].attuned && c.inventory.filter(x => x.attuned).length >= 3) { alert("Máximo de 3 itens sintonizados."); return; }
+        c.inventory[i][k] = !c.inventory[i][k]; this.queueSaveCharacter(c); this.renderInventory();
       }
+      removeItem(i) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.inventory.splice(i, 1); this.queueSaveCharacter(c); this.renderInventory(); this.renderSummaryOnly(); }
+      updateBio(k, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.bio[k] = v; this.queueSaveCharacter(c); }
+      shortRest() { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; [1,2,3,4,5].forEach(l => { if (c.spellcasting.slots[l]) c.spellcasting.slots[l].used = 0; }); this.queueSaveCharacter(c); this.renderSpells(); alert("Descanso curto concluído."); }
+      longRest() { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.hp.current = c.hp.max; c.hp.temp = 0; Object.keys(c.spellcasting.slots).forEach(l => { if (c.spellcasting.slots[l]) c.spellcasting.slots[l].used = 0; }); this.queueSaveCharacter(c); this.renderAll(); alert("Descanso longo concluído."); }
+
+      setRollMode(m, save = true) { this.rollMode = m; if (save) this.saveUiState({ rollMode: m }); }
+      rollD20WithMode(mod) {
+        const r1 = Math.floor(Math.random()*20)+1, r2 = Math.floor(Math.random()*20)+1;
+        let chosen = r1, label = `1d20 (${r1})`;
+        if (this.rollMode === 'adv') { chosen = Math.max(r1,r2); label = `Vantagem [${r1},${r2}]→${chosen}`; }
+        if (this.rollMode === 'dis') { chosen = Math.min(r1,r2); label = `Desvantagem [${r1},${r2}]→${chosen}`; }
+        return { chosen, r1, label, total: chosen + mod };
+      }
+      rollQuickDie(s) { const r = Math.floor(Math.random()*s)+1; this.pushRollResult(`Dado d${s}`, `1d${s} (${r})`, r, r===s?'SUCESSO MÁXIMO!':''); }
+      rollAttributeCheck(k) { const c = this.getActiveChar(); const m = ATTRIBUTES_META.find(a=>a.key===k); const mod = this.getAttrMod(c,k); const d = this.rollD20WithMode(mod); this.pushRollResult(`${m.label} (${c.name})`, `${d.label} ${mod>=0?'+':''}${mod}`, d.total, d.r1===20?'CRÍTICO NATURAL!':(d.r1===1?'FALHA CRÍTICA!':'')); }
+      rollSavingThrow(k) { const c = this.getActiveChar(); const m = ATTRIBUTES_META.find(a=>a.key===k); const mod = this.getAttrMod(c,k)+(c.savingThrows?.[k]?this.getProfBonus(c):0); const d = this.rollD20WithMode(mod); this.pushRollResult(`Salvaguarda ${m.short}`, `${d.label} ${mod>=0?'+':''}${mod}`, d.total, ''); }
+      rollSkillCheck(k) { const c = this.getActiveChar(); const m = SKILLS_META.find(s=>s.key===k); const mod = this.getAttrMod(c,m.attr)+(Number(c.skills?.[k])||0); const d = this.rollD20WithMode(mod); this.pushRollResult(`Perícia ${m.label}`, `${d.label} ${mod>=0?'+':''}${mod}`, d.total, ''); }
+      rollInitiative() { const c = this.getActiveChar(); const mod = this.getAttrMod(c,'dex'); const d = this.rollD20WithMode(mod); this.pushRollResult(`Iniciativa (${c.name})`, `${d.label} ${mod>=0?'+':''}${mod}`, d.total, 'ORDEM DE TURNO'); }
+      rollAttack(i) { const c = this.getActiveChar(); const a = c.attacks[i]; const mod = this.getAttrMod(c,a.ability||'str')+this.getProfBonus(c); const d = this.rollD20WithMode(mod); this.pushRollResult(`Ataque: ${a.name}`, `${d.label} ${mod>=0?'+':''}${mod}`, d.total, d.r1===20?'CRÍTICO!':''); }
+      pushRollResult(title, formula, total, badge) {
+        const entry = { title, formula, total, badge, time: new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) };
+        this.rollHistory.unshift(entry); if (this.rollHistory.length > 40) this.rollHistory.pop();
+        document.getElementById('rollCountBadge').textContent = this.rollHistory.length;
+        document.getElementById('rollCountBadgeMobile').textContent = this.rollHistory.length;
+        document.getElementById('diceToastTitle').textContent = title;
+        document.getElementById('diceToastFormula').textContent = formula;
+        document.getElementById('diceToastTotal').textContent = total;
+        document.getElementById('diceToastBadge').textContent = badge;
+        document.getElementById('diceToast').classList.remove('hidden');
+        this.renderRollHistory();
+      }
+      renderRollHistory() {
+        const html = this.rollHistory.length
+          ? this.rollHistory.map(r => `<div class="parchment-inset rounded-lg p-3 flex items-center justify-between"><div class="min-w-0"><div class="text-xs font-bold truncate">${r.title}</div><div class="text-[11px] font-mono-num text-[#D6DFDF]/75">${r.formula} • ${r.time}</div></div><div class="text-xl font-display font-black text-[#D6DFDF] ml-2">${r.total}</div></div>`).join('')
+          : `<p class="text-center text-xs text-[#D6DFDF]/65 italic py-6">Nenhuma rolagem registrada ainda.</p>`;
+        const drawerList = document.getElementById('rollHistoryList');
+        if (drawerList) drawerList.innerHTML = html;
+        const rightLog = document.getElementById('rightPanelRollLog');
+        if (rightLog) rightLog.innerHTML = html;
+      }
+      toggleRollHistory() {
+        const d = document.getElementById('rollHistoryDrawer');
+        const open = d.classList.contains('hidden');
+        d.classList.toggle('hidden', !open); d.classList.toggle('flex', open);
+        this.renderRollHistory();
+      }
+      clearRollHistory() { this.rollHistory = []; document.getElementById('rollCountBadge').textContent = '0'; document.getElementById('rollCountBadgeMobile').textContent = '0'; this.renderRollHistory(); }
+
       renderAll() {
         const c = this.getActiveChar(); if (!c) return;
         const canEdit = this.canEditChar(c);
@@ -3099,239 +3308,140 @@
         document.getElementById('hpCurrentInput').value = c.hp?.current ?? 0;
         document.getElementById('hpMaxInput').value = c.hp?.max ?? 1;
         document.getElementById('hpTempInput').value = c.hp?.temp ?? 0;
-        document.getElementById('hitDiceInput').value = c.hitDice || '';
         document.getElementById('acInput').value = c.ac ?? 10;
-        document.getElementById('speedInput').value = c.speed || '';
-        this.renderHpBar(c);
-        this.renderInspiration(c);
-        this.renderDeathSaves(c);
-        this.renderCharacterList();
-        this.renderActiveSheetOwnerTag();
-        this.renderAttributes(c);
-        this.renderSummaryOnly();
-        this.renderSavingThrows(c);
-        this.renderSkills(c);
+        document.getElementById('speedInput').value = c.speed || '9m';
+        document.getElementById('hitDiceInput').value = c.hitDice || '1d8';
         document.getElementById('proficienciesText').value = c.otherProficiencies || '';
-        this.renderAttacks(c);
-        this.renderFeatures(c);
-        this.renderSpells(c);
-        this.renderInventory(c);
-        this.renderBio(c);
-        this.renderRightPanelMap();
-      }
-      renderHpBar(c) {
-        const pct = Math.max(0, Math.min(100, ((c.hp?.current ?? 0) / Math.max(1, c.hp?.max ?? 1)) * 100));
-        const bar = document.getElementById('hpProgressBar');
-        bar.style.width = `${pct}%`;
-        bar.style.backgroundColor = pct <= 25 ? '#dc2626' : (pct <= 60 ? '#eab308' : '#22c55e');
-      }
-      renderInspiration(c) {
-        const icon = document.getElementById('inspirationIcon');
-        icon.textContent = c.inspiration ? '★' : '☆';
-      }
-      renderDeathSaves(c) {
-        const ds = c.deathSaves || { successes: 0, failures: 0 };
-        document.getElementById('deathSuccessBoxes').innerHTML = [0, 1, 2].map(i => `<button onclick="app.toggleDeathSave('successes',${i})" class="w-4 h-4 rounded-full border ${i < ds.successes ? 'bg-emerald-500 border-emerald-200' : 'bg-black/40 border-[#D6DFDF]/40'} cursor-pointer"></button>`).join('');
-        document.getElementById('deathFailBoxes').innerHTML = [0, 1, 2].map(i => `<button onclick="app.toggleDeathSave('failures',${i})" class="w-4 h-4 rounded-full border ${i < ds.failures ? 'bg-[#8C0303] border-[#D6DFDF]' : 'bg-black/40 border-[#D6DFDF]/40'} cursor-pointer"></button>`).join('');
-      }
-      renderSummaryOnly() {
-        const c = this.getActiveChar(); if (!c) return;
-        const pb = this.getProfBonus(c);
-        document.getElementById('profBonusDisplay').textContent = `+${pb}`;
-        document.getElementById('initModDisplay').textContent = this.formatMod(this.getAttrMod(c, 'dex'));
-        const percProf = Number(c.skills?.perception || 0);
-        document.getElementById('passivePerceptionDisplay').textContent = 10 + this.getAttrMod(c, 'wis') + percProf;
-        const w = (c.inventory || []).reduce((s, i) => s + (Number(i.weight) || 0) * (Number(i.qty) || 1), 0);
-        const cap = this.getAttrScore(c, 'str') * 7.5;
-        document.getElementById('carryWeightDisplay').textContent = `${w.toFixed(1)} / ${cap.toFixed(0)} kg`;
-      }
-      renderAttributes(c) {
-        const isMob = window.innerWidth < 768;
-        const molduraSrc = isMob ? './MolduraAtributosMob.png' : './MolduraAtributos.png';
-        document.getElementById('attributesGrid').innerHTML = ATTRIBUTES_META.map(a => {
-          const score = this.getAttrScore(c, a.key);
-          const mod = this.getAttrMod(c, a.key);
-          const isGlow = this.selectedAttributeKey === a.key;
-          return `
-            <div class="attr-moldura-card aspect-[1/1.25] w-full max-w-[148px] mx-auto ${isGlow ? 'is-gold-glow' : ''}">
-              <div class="attr-gold-light"></div>
-              <img src="${molduraSrc}" alt="" aria-hidden="true" class="attr-moldura-img" />
-              <div class="attr-content-inner">
-                <button onclick="app.selectAndRollAttribute('${a.key}','${a.label}')" class="font-heading text-[10px] font-bold uppercase tracking-wider text-[#D6DFDF] cursor-pointer">${a.short}</button>
-                <input type="number" value="${score}" onchange="app.updateAttribute('${a.key}',this.value)" class="w-12 text-center font-display text-2xl font-black text-[#D6DFDF] bg-transparent outline-none"/>
-                <button onclick="app.selectAndRollAttribute('${a.key}','${a.label}')" class="px-2 py-0.5 rounded font-mono-num text-xs font-bold text-[#D6DFDF] cursor-pointer">${this.formatMod(mod)}</button>
-              </div>
-            </div>`;
-        }).join('');
-      }
-      selectAndRollAttribute(k, l) { this.selectedAttributeKey = k; this.renderAttributes(this.getActiveChar()); this.rollCheck(l, this.getAttrMod(this.getActiveChar(), k)); }
-      renderSavingThrows(c) {
-        const pb = this.getProfBonus(c);
-        document.getElementById('savingThrowsList').innerHTML = ATTRIBUTES_META.map(a => {
-          const p = !!c.savingThrows?.[a.key];
-          const mod = this.getAttrMod(c, a.key) + (p ? pb : 0);
-          return `<div class="flex items-center justify-between text-xs py-0.5"><button onclick="app.toggleSaveProf('${a.key}')" class="flex items-center gap-1.5 text-left cursor-pointer"><span class="w-3 h-3 rounded-full border ${p ? 'bg-[#8C0303] border-[#D6DFDF]' : 'border-[#D6DFDF]/40'}"></span><span class="font-semibold">${a.label}</span></button><button onclick="app.rollCheck('Salvaguarda ${a.label}',${mod})" class="font-mono-num font-bold text-[#D6DFDF] cursor-pointer">${this.formatMod(mod)}</button></div>`;
-        }).join('');
-      }
-      renderSkills(c) {
-        document.getElementById('skillsList').innerHTML = SKILLS_META.map(s => {
-          const profVal = Number(c.skills?.[s.key] || 0);
-          const mod = this.getAttrMod(c, s.attr) + profVal;
-          const badge = profVal > 0 ? `<span class="text-[9px] font-mono-num px-1 rounded bg-[#8C0303]/80 text-[#D6DFDF]">+${profVal}</span>` : '';
-          return `
-            <div class="flex items-center justify-between gap-1 text-xs py-0.5">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <select onchange="app.updateSkillProf('${s.key}',this.value)" class="h-6 rounded parchment-inset text-[10px] font-mono-num font-bold text-[#D6DFDF] px-1 outline-none cursor-pointer" title="Bônus de Proficiência">
-                  ${SKILL_PROF_OPTIONS.map(v => `<option value="${v}" ${profVal === v ? 'selected' : ''}>${v === 0 ? '—' : '+' + v}</option>`).join('')}
-                </select>
-                <button onclick="app.rollCheck('${s.label}',${mod})" class="truncate text-left cursor-pointer hover:text-white">${s.label}</button>
-              </div>
-              <div class="flex items-center gap-1 shrink-0">
-                ${badge}
-                <button onclick="app.rollCheck('${s.label}',${mod})" class="font-mono-num font-bold text-[#D6DFDF] cursor-pointer">${this.formatMod(mod)}</button>
-              </div>
-            </div>`;
-        }).join('');
-      }
-      renderAttacks(c) {
-        const pb = this.getProfBonus(c);
-        document.getElementById('attacksList').innerHTML = (c.attacks || []).map((a, i) => {
-          const mod = this.getAttrMod(c, a.ability || 'str') + pb;
-          return `<div class="parchment-inset rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2"><div class="min-w-0"><div class="font-bold text-sm text-[#D6DFDF]">${a.name}</div><div class="text-[11px] text-[#D6DFDF]/75 font-mono-num">Atk ${this.formatMod(mod)} • Dano ${a.damage} (${a.type})</div></div><div class="flex gap-1.5"><button onclick="app.rollAttack(${i})" class="h-8 px-3 rounded bg-[#8C0303] text-xs font-heading font-bold uppercase cursor-pointer">⚔️ Atk</button><button onclick="app.rollDamage(${i})" class="h-8 px-3 rounded parchment-page text-xs font-heading font-bold uppercase cursor-pointer">💥 Dano</button><button onclick="app.removeAttack(${i})" class="h-8 px-2 rounded bg-black/40 text-xs cursor-pointer">✕</button></div></div>`;
-        }).join('');
-      }
-      renderFeatures(c) {
-        document.getElementById('featuresList').innerHTML = (c.features || []).map((f, i) => `<div class="parchment-inset rounded-lg p-3"><div class="flex justify-between items-start gap-2"><div><div class="font-bold text-sm text-[#D6DFDF]">${f.name}</div><div class="text-[10px] font-heading uppercase text-[#d94a4a]">${f.source || ''}</div></div><button onclick="app.removeFeature(${i})" class="text-xs text-[#D6DFDF]/70 cursor-pointer">✕</button></div><p class="text-xs text-[#D6DFDF]/85 mt-1">${f.desc || ''}</p></div>`).join('');
-      }
-      renderSpells(c) {
-        const sc = c.spellcasting || { ability: 'int', slots: {}, spells: [] };
-        document.getElementById('spellAbilitySelect').value = sc.ability || 'int';
-        const mod = this.getAttrMod(c, sc.ability || 'int');
-        const pb = this.getProfBonus(c);
-        document.getElementById('spellSaveDcDisplay').textContent = 8 + pb + mod;
-        document.getElementById('spellAttackDisplay').textContent = this.formatMod(pb + mod);
-        document.getElementById('spellSlotsGrid').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(lv => {
-          const sl = sc.slots?.[lv] || { total: 0, used: 0 };
-          return `<div class="parchment-inset p-2 rounded-lg text-center"><div class="text-[10px] font-heading font-bold">Nv ${lv}</div><div class="flex justify-center items-center gap-1 mt-1"><input type="number" min="0" max="9" value="${sl.total}" onchange="app.updateSpellSlotTotal(${lv},this.value)" class="w-7 text-center font-mono-num text-xs bg-transparent outline-none"/><span class="text-[10px]">/</span><button onclick="app.toggleSpellSlotUsed(${lv})" class="font-mono-num text-xs font-bold text-[#d94a4a] cursor-pointer">${Math.max(0, sl.total - sl.used)}</button></div></div>`;
-        }).join('');
-        document.getElementById('spellsList').innerHTML = (sc.spells || []).map((sp, i) => `<div class="parchment-inset rounded-lg p-3 flex justify-between items-start gap-2"><div><div class="font-bold text-sm">${sp.name} <span class="text-[10px] font-heading text-[#d94a4a]">(Nv ${sp.level} • ${sp.school})</span></div><p class="text-xs text-[#D6DFDF]/80 mt-0.5">${sp.desc || ''}</p></div><button onclick="app.removeSpell(${i})" class="text-xs text-[#D6DFDF]/70 cursor-pointer">✕</button></div>`).join('');
-      }
-      renderInventory(c) {
-        ['cp', 'sp', 'ep', 'gp', 'pp'].forEach(k => { document.getElementById(`coin-${k}`).value = c.coins?.[k] ?? 0; });
-        document.getElementById('inventoryList').innerHTML = (c.inventory || []).map((it, i) => `<div class="parchment-inset rounded-lg p-2.5 flex items-center justify-between gap-2"><div><div class="font-bold text-sm">${it.name}</div><div class="text-[11px] text-[#D6DFDF]/75 font-mono-num">Qtd: ${it.qty} • ${it.weight} kg ${it.attuned ? '• ✨ Sintonizado' : ''}</div></div><div class="flex gap-1"><button onclick="app.toggleItemAttuned(${i})" class="h-7 px-2 rounded parchment-page text-[10px] font-heading uppercase cursor-pointer">✨</button><button onclick="app.removeItem(${i})" class="h-7 px-2 rounded bg-black/40 text-xs cursor-pointer">✕</button></div></div>`).join('');
-      }
-      renderBio(c) {
         document.getElementById('bioTraits').value = c.bio?.traits || '';
         document.getElementById('bioIdeals').value = c.bio?.ideals || '';
         document.getElementById('bioBonds').value = c.bio?.bonds || '';
         document.getElementById('bioFlaws').value = c.bio?.flaws || '';
         document.getElementById('bioBackstory').value = c.bio?.backstory || '';
+        ['cp','sp','ep','gp','pp'].forEach(k => document.getElementById(`coin-${k}`).value = c.coins?.[k] ?? 0);
+        this.renderHpBar(c); this.renderInspiration(c); this.renderDeathSaves(c); this.renderActiveSheetOwnerTag();
+        this.renderAttributes(); this.renderSavingThrows(); this.renderSkills(); this.renderAttacks(); this.renderFeatures();
+        this.renderSpells(); this.renderInventory(); this.renderCharacterList(); this.renderCommunityMembers(); this.renderSummaryOnly();
+        this.renderRightPanelMap(); this.updateAnimatedBroadcastUI();
       }
-
-      updateField(f, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c[f] = v; this.scheduleCharSave(c); this.renderCharacterList(); }
-      updateLevel(v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.level = Math.max(1, Math.min(20, parseInt(v) || 1)); this.scheduleCharSave(c); this.renderSummaryOnly(); this.renderSavingThrows(c); this.renderSpells(c); this.renderCharacterList(); }
-      updateHp(k, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.hp = c.hp || { current: 0, max: 1, temp: 0 }; c.hp[k] = parseInt(v) || 0; this.scheduleCharSave(c); this.renderHpBar(c); this.renderCharacterList(); }
-      toggleInspiration() { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.inspiration = !c.inspiration; this.scheduleCharSave(c); this.renderInspiration(c); }
-      toggleDeathSave(k, i) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.deathSaves = c.deathSaves || { successes: 0, failures: 0 }; c.deathSaves[k] = c.deathSaves[k] === i + 1 ? i : i + 1; this.scheduleCharSave(c); this.renderDeathSaves(c); }
-      updateAttribute(k, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.attributes[k] = Math.max(1, Math.min(30, parseInt(v) || 10)); this.scheduleCharSave(c); this.renderAttributes(c); this.renderSummaryOnly(); this.renderSavingThrows(c); this.renderSkills(c); this.renderAttacks(c); this.renderSpells(c); }
-      toggleSaveProf(k) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.savingThrows[k] = !c.savingThrows[k]; this.scheduleCharSave(c); this.renderSavingThrows(c); }
-      updateSkillProf(k, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.skills = c.skills || {}; c.skills[k] = Math.max(0, Math.min(6, parseInt(v) || 0)); this.scheduleCharSave(c); this.renderSkills(c); this.renderSummaryOnly(); }
-      addAttack() { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; const n = prompt("Nome do ataque:"); if (!n) return; c.attacks.push({ name: n, ability: 'str', damage: prompt("Dado de dano:", "1d8") || "1d8", type: "Cortante" }); this.scheduleCharSave(c); this.renderAttacks(c); }
-      removeAttack(i) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.attacks.splice(i, 1); this.scheduleCharSave(c); this.renderAttacks(c); }
-      addFeature() { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; const n = prompt("Nome da característica:"); if (!n) return; c.features.push({ name: n, source: "Classe", desc: prompt("Descrição:") || "" }); this.scheduleCharSave(c); this.renderFeatures(c); }
-      removeFeature(i) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.features.splice(i, 1); this.scheduleCharSave(c); this.renderFeatures(c); }
-      updateSpellcasting(k, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.spellcasting[k] = v; this.scheduleCharSave(c); this.renderSpells(c); }
-      updateSpellSlotTotal(lv, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.spellcasting.slots[lv] = { total: Math.max(0, parseInt(v) || 0), used: 0 }; this.scheduleCharSave(c); this.renderSpells(c); }
-      toggleSpellSlotUsed(lv) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; const sl = c.spellcasting.slots[lv] || { total: 0, used: 0 }; sl.used = sl.used >= sl.total ? 0 : sl.used + 1; c.spellcasting.slots[lv] = sl; this.scheduleCharSave(c); this.renderSpells(c); }
-      addSpell() { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; const n = prompt("Nome da magia:"); if (!n) return; c.spellcasting.spells.push({ name: n, level: parseInt(prompt("Círculo (0-9):", "1")) || 1, school: "Evocação", prepared: true, desc: prompt("Efeito:") || "" }); this.scheduleCharSave(c); this.renderSpells(c); }
-      removeSpell(i) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.spellcasting.spells.splice(i, 1); this.scheduleCharSave(c); this.renderSpells(c); }
-      updateCoin(k, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.coins[k] = Math.max(0, parseInt(v) || 0); this.scheduleCharSave(c); }
-      addItem() { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; const n = prompt("Nome do item:"); if (!n) return; c.inventory.push({ name: n, qty: 1, weight: parseFloat(prompt("Peso (kg):", "1")) || 0, equipped: false, attuned: false }); this.scheduleCharSave(c); this.renderInventory(c); this.renderSummaryOnly(); }
-      toggleItemAttuned(i) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.inventory[i].attuned = !c.inventory[i].attuned; this.scheduleCharSave(c); this.renderInventory(c); }
-      removeItem(i) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.inventory.splice(i, 1); this.scheduleCharSave(c); this.renderInventory(c); this.renderSummaryOnly(); }
-      updateBio(k, v) { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.bio[k] = v; this.scheduleCharSave(c); }
-      shortRest() { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.hp.current = Math.min(c.hp.max, c.hp.current + Math.max(1, this.getAttrMod(c, 'con') + 4)); this.scheduleCharSave(c); this.renderAll(); }
-      longRest() { const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return; c.hp.current = c.hp.max; c.hp.temp = 0; Object.keys(c.spellcasting?.slots || {}).forEach(k => c.spellcasting.slots[k].used = 0); this.scheduleCharSave(c); this.renderAll(); }
-
-      setRollMode(m, persist = true) { this.rollMode = m; if (persist) this.saveUiState({ rollMode: m }); }
-      rollD20() { const r1 = Math.floor(Math.random() * 20) + 1, r2 = Math.floor(Math.random() * 20) + 1; return this.rollMode === 'adv' ? Math.max(r1, r2) : (this.rollMode === 'dis' ? Math.min(r1, r2) : r1); }
-      rollQuickDie(sides) { const v = Math.floor(Math.random() * sides) + 1; this.pushRoll(`Dado d${sides}`, `1d${sides} (${v})`, v, ''); }
-      rollCheck(label, mod) { const d = this.rollD20(); this.pushRoll(label, `1d20 (${d}) ${this.formatMod(mod)}`, d + mod, d === 20 ? 'CRÍTICO!' : (d === 1 ? 'FALHA CRÍTICA!' : '')); }
-      rollInitiative() { const c = this.getActiveChar(); if (!c) return; this.rollCheck('Iniciativa', this.getAttrMod(c, 'dex')); }
-      rollAttack(i) { const c = this.getActiveChar(); const a = c?.attacks?.[i]; if (!a) return; this.rollCheck(`Ataque: ${a.name}`, this.getAttrMod(c, a.ability || 'str') + this.getProfBonus(c)); }
-      rollDamage(i) { const c = this.getActiveChar(); const a = c?.attacks?.[i]; if (!a) return; const m = (a.damage || '1d6').match(/(\d+)d(\d+)([+-]\d+)?/i); const tot = m ? Array.from({ length: +m[1] }, () => Math.floor(Math.random() * +m[2]) + 1).reduce((x, y) => x + y, 0) + (+m[3] || 0) : 4; this.pushRoll(`Dano: ${a.name}`, a.damage, tot, 'DANO'); }
-      pushRoll(title, formula, total, badge) {
-        const entry = { title, formula, total, badge, who: this.getActiveChar()?.name || this.userProfile?.name || 'Mesa', time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) };
-        this.rollHistory.unshift(entry); if (this.rollHistory.length > 40) this.rollHistory.pop();
-        document.getElementById('diceToastTitle').textContent = `${entry.who} • ${title}`;
-        document.getElementById('diceToastFormula').textContent = formula;
-        document.getElementById('diceToastTotal').textContent = total;
-        document.getElementById('diceToastBadge').textContent = badge;
-        document.getElementById('diceToast').classList.remove('hidden');
-        this.renderRollHistory();
+      renderActiveSheetOwnerTag() {
+        const c = this.getActiveChar(); if (!c) return;
+        const o = this.usersMap[c.ownerId];
+        document.getElementById('ownerTagName').textContent = o ? o.name : (c.ownerName || 'Mestre');
       }
-      renderRollHistory() {
-        const n = this.rollHistory.length;
-        document.getElementById('rollCountBadge').textContent = n;
-        document.getElementById('rollCountBadgeMobile').textContent = n;
-        const html = n ? this.rollHistory.map(r => `<div class="parchment-inset p-2.5 rounded-lg"><div class="flex justify-between text-[10px] text-[#D6DFDF]/75"><span>${r.who} • ${r.title}</span><span>${r.time}</span></div><div class="flex justify-between items-baseline mt-1"><span class="text-xs font-mono-num">${r.formula}</span><span class="text-lg font-display font-black text-[#D6DFDF]">${r.total}</span></div></div>`).join('') : '<p class="text-center text-xs text-[#D6DFDF]/65 italic py-6">Nenhuma rolagem registrada ainda.</p>';
-        document.getElementById('rollHistoryList').innerHTML = html;
-        const rightLog = document.getElementById('rightPanelRollLog');
-        if (rightLog) rightLog.innerHTML = html;
+      renderHpBar(c) {
+        const cur = Number(c.hp?.current)||0, max = Math.max(1,Number(c.hp?.max)||1), pct = Math.max(0,Math.min(100,(cur/max)*100));
+        const bar = document.getElementById('hpProgressBar'); bar.style.width = `${pct}%`;
+        bar.style.backgroundColor = pct > 50 ? '#22c55e' : (pct > 25 ? '#eab308' : '#8C0303');
       }
-      clearRollHistory() { this.rollHistory = []; this.renderRollHistory(); }
-      toggleRollHistory() { const d = document.getElementById('rollHistoryDrawer'); d.classList.toggle('hidden'); d.classList.toggle('flex'); }
-
-      switchView(v, persist = true) {
-        this.currentView = v; if (persist) this.saveUiState({ view: v });
-        document.getElementById('sheetView').classList.toggle('hidden', v !== 'sheet');
-        document.getElementById('chaptersView').classList.toggle('hidden', v !== 'chapters');
-        document.getElementById('compendiumView').classList.toggle('hidden', v !== 'compendium');
-        const activeBtnCls = "h-8 px-4 rounded-full font-semibold text-xs tracking-wide transition flex items-center gap-1.5 cursor-pointer bg-gradient-to-r from-[#8C0303] to-[#5A270F] text-[#D6DFDF] border border-[#D6DFDF]/40";
-        const idleBtnCls = "h-8 px-4 rounded-full font-semibold text-xs tracking-wide transition flex items-center gap-1.5 cursor-pointer text-[#D6DFDF] hover:text-white hover:bg-white/5";
-        document.getElementById('navSheetBtn').className = v === 'sheet' ? activeBtnCls : idleBtnCls;
-        document.getElementById('navChaptersBtn').className = v === 'chapters' ? activeBtnCls : idleBtnCls;
-        document.getElementById('navCompendiumBtn').className = v === 'compendium' ? activeBtnCls : idleBtnCls;
-        ['sheet', 'chapters', 'compendium'].forEach(k => document.getElementById(`mobNav-${k}`)?.classList.toggle('mob-active', v === k));
+      renderInspiration(c) { document.getElementById('inspirationIcon').textContent = c.inspiration ? '★' : '☆'; }
+      renderDeathSaves(c) {
+        const s = c.deathSaves?.successes||0, f = c.deathSaves?.failures||0;
+        document.getElementById('deathSuccessBoxes').innerHTML = [0,1,2].map(i=>`<button onclick="app.toggleDeathSave('successes',${i})" class="w-4 h-4 rounded border ${i<s?'bg-emerald-600 border-emerald-300':'border-[#D6DFDF]/40'} cursor-pointer"></button>`).join('');
+        document.getElementById('deathFailBoxes').innerHTML = [0,1,2].map(i=>`<button onclick="app.toggleDeathSave('failures',${i})" class="w-4 h-4 rounded border ${i<f?'bg-[#8C0303] border-[#D6DFDF]':'border-[#D6DFDF]/40'} cursor-pointer"></button>`).join('');
       }
-      mobileNav(v) { this.switchView(v); }
-      switchSubTab(t, persist = true) {
-        this.currentSubTab = t; if (persist) this.saveUiState({ subTab: t });
-        ['combat', 'spells', 'inventory', 'bio'].forEach(k => {
-          document.getElementById(`panel-${k}`)?.classList.toggle('hidden', k !== t);
-          document.getElementById(`panel-${k}`)?.classList.toggle('grid', k === t && t === 'bio');
-          document.getElementById(`subTab-${k}`)?.classList.toggle('active', k === t);
-        });
+      renderAttributes() {
+        const c = this.getActiveChar();
+        document.getElementById('attributesGrid').innerHTML = ATTRIBUTES_META.map(a => {
+          const score = this.getAttrScore(c,a.key), mod = this.getAttrMod(c,a.key), active = this.selectedAttributeKey === a.key;
+          return `<div class="attr-moldura-card aspect-[1/1.25] w-full max-w-[140px] mx-auto ${active?'is-gold-glow':''}">
+            <div class="attr-gold-light"></div>
+            <img src="./Moldura%20de%20Atributo%20%281%29.png" alt="" aria-hidden="true" class="attr-moldura-img" />
+            <div class="attr-content-inner">
+              <button onclick="app.rollAttributeCheck('${a.key}')" class="text-[10px] font-heading font-bold uppercase text-[#D6DFDF]/85 hover:text-white cursor-pointer">${a.short}</button>
+              <input type="number" value="${score}" onchange="app.updateAttributeScore('${a.key}',this.value)" class="w-12 text-center font-display text-2xl font-black text-[#D6DFDF] bg-transparent outline-none"/>
+              <button onclick="app.rollAttributeCheck('${a.key}')" class="text-[11px] font-mono-num font-bold text-[#D6DFDF] cursor-pointer">${mod>=0?'+':''}${mod}</button>
+            </div>
+          </div>`;
+        }).join('');
       }
-
-      openCompendiumModal(id = null) {
-        const e = id ? this.compendium.find(x => x.id === id) : null;
-        document.getElementById('editCompendiumId').value = e?.id || '';
-        document.getElementById('newEntryTitle').value = e?.title || '';
-        document.getElementById('newEntryCategory').value = e?.category || 'Magias';
-        document.getElementById('newEntryDesc').value = e?.description || '';
+      renderSavingThrows() {
+        const c = this.getActiveChar(); const prof = this.getProfBonus(c);
+        document.getElementById('savingThrowsList').innerHTML = ATTRIBUTES_META.map(a => {
+          const p = !!c.savingThrows?.[a.key], mod = this.getAttrMod(c,a.key)+(p?prof:0);
+          return `<div class="flex items-center justify-between py-1 px-2 rounded hover:bg-white/5 text-xs"><div class="flex items-center gap-2"><input type="checkbox" ${p?'checked':''} onchange="app.toggleSaveProf('${a.key}')" class="accent-[#8C0303] cursor-pointer"/><button onclick="app.rollSavingThrow('${a.key}')" class="font-semibold hover:underline cursor-pointer">${a.label}</button></div><span class="font-mono-num font-bold">${mod>=0?'+':''}${mod}</span></div>`;
+        }).join('');
+      }
+      renderSkills() {
+        const c = this.getActiveChar();
+        document.getElementById('skillsList').innerHTML = SKILLS_META.map(s => {
+          const b = Number(c.skills?.[s.key])||0, mod = this.getAttrMod(c,s.attr)+b;
+          return `<div class="flex items-center justify-between py-1 px-2 rounded hover:bg-white/5 text-xs"><div class="flex items-center gap-1.5 min-w-0"><button onclick="app.cycleSkillProf('${s.key}')" class="px-1.5 py-0.5 rounded text-[10px] font-mono-num font-bold cursor-pointer ${b>0?'bg-[#8C0303] text-white':'bg-white/10 text-[#D6DFDF]/70'}">${b>0?'+'+b:'0'}</button><button onclick="app.rollSkillCheck('${s.key}')" class="truncate hover:underline cursor-pointer">${s.label}</button></div><span class="font-mono-num font-bold ml-1">${mod>=0?'+':''}${mod}</span></div>`;
+        }).join('');
+      }
+      renderAttacks() {
+        const c = this.getActiveChar();
+        document.getElementById('attacksList').innerHTML = (c.attacks||[]).map((a,i)=>`<div class="parchment-inset rounded-lg p-2.5 flex flex-wrap items-center gap-2"><input value="${a.name}" onchange="app.updateAttackField(${i},'name',this.value)" class="flex-1 min-w-[140px] bg-transparent font-bold text-sm outline-none"/><select onchange="app.updateAttackField(${i},'ability',this.value)" class="h-8 rounded parchment-page px-2 text-xs font-heading uppercase outline-none">${ATTRIBUTES_META.map(x=>`<option value="${x.key}" ${a.ability===x.key?'selected':''}>${x.short}</option>`).join('')}</select><input value="${a.damage}" onchange="app.updateAttackField(${i},'damage',this.value)" class="w-20 h-8 rounded parchment-page px-2 text-center font-mono-num text-xs outline-none"/><button onclick="app.rollAttack(${i})" class="h-8 px-3 rounded bg-[#8C0303] text-xs font-heading font-bold uppercase cursor-pointer">🎲 Rolar</button><button onclick="app.removeAttack(${i})" class="w-8 h-8 rounded bg-[#411706] text-xs cursor-pointer">✕</button></div>`).join('');
+      }
+      renderFeatures() {
+        const c = this.getActiveChar();
+        document.getElementById('featuresList').innerHTML = (c.features||[]).map((f,i)=>`<div class="parchment-inset rounded-lg p-3 space-y-1.5"><div class="flex items-center justify-between gap-2"><input value="${f.name}" onchange="app.updateFeatureField(${i},'name',this.value)" class="flex-1 bg-transparent font-heading font-bold text-sm outline-none"/><button onclick="app.removeFeature(${i})" class="text-xs text-[#D6DFDF]/70 hover:text-white cursor-pointer">✕</button></div><textarea rows="2" onchange="app.updateFeatureField(${i},'desc',this.value)" class="w-full bg-transparent text-xs text-[#D6DFDF]/85 outline-none">${f.desc||''}</textarea></div>`).join('');
+      }
+      renderSpells() {
+        const c = this.getActiveChar(); const ab = c.spellcasting?.ability||'int'; const mod = this.getAttrMod(c,ab); const prof = this.getProfBonus(c);
+        document.getElementById('spellAbilitySelect').value = ab;
+        document.getElementById('spellSaveDcDisplay').textContent = 8+prof+mod;
+        document.getElementById('spellAttackDisplay').textContent = `${prof+mod>=0?'+':''}${prof+mod}`;
+        this.renderSpellSlots(c);
+        document.getElementById('spellsList').innerHTML = (c.spellcasting?.spells||[]).map((s,i)=>`<div class="parchment-inset rounded-lg p-3 flex items-center justify-between gap-2"><div class="flex-1 min-w-0"><input value="${s.name}" onchange="app.updateSpellField(${i},'name',this.value)" class="font-bold text-sm bg-transparent outline-none w-full"/><p class="text-xs text-[#D6DFDF]/75 truncate">${s.desc||''}</p></div><button onclick="app.removeSpell(${i})" class="w-8 h-8 rounded bg-[#411706] text-xs cursor-pointer">✕</button></div>`).join('');
+      }
+      renderSpellSlots(c) {
+        document.getElementById('spellSlotsGrid').innerHTML = [1,2,3,4,5,6,7,8,9].map(l=>{
+          const s = c.spellcasting?.slots?.[l]||{total:0,used:0};
+          return `<div class="parchment-inset rounded-lg p-2 text-center"><div class="text-[10px] font-heading font-bold">${l}º Círculo</div><input type="number" min="0" max="9" value="${s.total}" onchange="app.updateSpellSlotTotal(${l},this.value)" class="w-10 text-center font-mono-num text-xs bg-transparent outline-none"/><div class="flex justify-center gap-0.5 mt-1">${Array.from({length:s.total}).map((_,i)=>`<button onclick="app.toggleSpellSlot(${l},${i})" class="w-3 h-3 rounded-full border ${i<s.used?'bg-[#411706] border-[#D6DFDF]/30':'bg-[#8C0303] border-[#D6DFDF]'} cursor-pointer"></button>`).join('')}</div></div>`;
+        }).join('');
+      }
+      renderInventory() {
+        const c = this.getActiveChar();
+        document.getElementById('inventoryList').innerHTML = (c.inventory||[]).map((it,i)=>`<div class="parchment-inset rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2"><input value="${it.name}" onchange="app.updateItemField(${i},'name',this.value)" class="flex-1 min-w-[140px] bg-transparent font-bold text-sm outline-none"/><div class="flex items-center gap-1.5"><input type="number" value="${it.qty}" onchange="app.updateItemField(${i},'qty',parseInt(this.value)||1)" class="w-12 h-7 rounded parchment-page text-center font-mono-num text-xs outline-none"/><button onclick="app.toggleItemFlag(${i},'equipped')" class="px-2 h-7 rounded text-[10px] font-heading uppercase cursor-pointer ${it.equipped?'bg-emerald-800 text-white':'bg-white/10'}">Equip</button><button onclick="app.toggleItemFlag(${i},'attuned')" class="px-2 h-7 rounded text-[10px] font-heading uppercase cursor-pointer ${it.attuned?'bg-[#8C0303] text-white':'bg-white/10'}">Sint</button><button onclick="app.removeItem(${i})" class="w-7 h-7 rounded bg-[#411706] text-xs cursor-pointer">✕</button></div></div>`).join('');
+      }
+      renderSummaryOnly() {
+        const c = this.getActiveChar(); if (!c) return;
+        document.getElementById('passivePerceptionDisplay').textContent = 10+this.getAttrMod(c,'wis')+(Number(c.skills?.perception)||0);
+        document.getElementById('profBonusDisplay').textContent = `+${this.getProfBonus(c)}`;
+        document.getElementById('initModDisplay').textContent = `${this.getAttrMod(c,'dex')>=0?'+':''}${this.getAttrMod(c,'dex')}`;
+        const w = (c.inventory||[]).reduce((s,it)=>s+(Number(it.weight)||0)*(Number(it.qty)||1),0);
+        document.getElementById('carryWeightDisplay').textContent = `${w.toFixed(1)} / ${this.getAttrScore(c,'str')*7.5} kg`;
+      }
+      renderCharacterList() {
+        const list = document.getElementById('characterList'); if (!list) return;
+        list.innerHTML = this.characters.map(c => {
+          const active = c.id === this.activeCharId;
+          const isOnline = Boolean(this.presenceMap?.[c.ownerId]?.online);
+          return `<div onclick="app.selectCharacter('${c.id}')" class="rounded-xl p-2.5 cursor-pointer border transition ${active?'bg-[#5A270F]/55 border-[#D6DFDF]':'parchment-inset border-[#D6DFDF]/12 hover:border-[#D6DFDF]/35'}"><div class="flex items-center gap-2.5 min-w-0"><div class="relative shrink-0"><img src="${c.avatarUrl||''}" class="w-10 h-10 rounded-full object-cover object-top border border-[#D6DFDF]/40"/><span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border border-[#010101] ${isOnline?'bg-emerald-400':'bg-zinc-500'}"></span></div><div class="min-w-0 flex-1"><div class="text-xs font-bold truncate text-[#D6DFDF]">${c.name}</div><div class="text-[10px] text-[#D6DFDF]/70 truncate">${c.class||''} • Nv ${c.level||1}</div><div class="text-[10px] font-mono-num text-emerald-400">${c.hp?.current??0}/${c.hp?.max??0} PV</div></div></div></div>`;
+        }).join('');
+      }
+      renderCommunityMembers() {
+        const m = Object.values(this.usersMap||{});
+        document.getElementById('membersCountBadge').textContent = this.characters.length || m.length;
+        const el = document.getElementById('communityMembersList'); if (!el) return;
+        el.innerHTML = m.map(u=>`<div class="flex items-center gap-2 text-xs"><img src="${u.avatarUrl||''}" class="w-6 h-6 rounded-full object-cover"/><span class="truncate">${u.name}</span></div>`).join('');
+      }
+      openCompendiumModal(id) {
+        const e = id ? this.compendium.find(x=>x.id===id) : null;
+        document.getElementById('editCompendiumId').value = e?.id||'';
+        document.getElementById('newEntryTitle').value = e?.title||'';
+        document.getElementById('newEntryCategory').value = e?.category||'Magias';
+        document.getElementById('newEntryDesc').value = e?.description||'';
         const m = document.getElementById('compendiumModal'); m.classList.remove('hidden'); m.classList.add('flex');
       }
       async saveCompendiumEntry() {
-        const id = document.getElementById('editCompendiumId').value || 'comp_' + Date.now();
-        await set(ref(db, `compendium/${id}`), { id, title: document.getElementById('newEntryTitle').value.trim(), category: document.getElementById('newEntryCategory').value, description: document.getElementById('newEntryDesc').value.trim() });
+        if (this.userProfile?.role !== 'dm') return;
+        const id = document.getElementById('editCompendiumId').value || 'comp_'+Date.now();
+        await set(ref(db,`compendium/${id}`), { id, title: document.getElementById('newEntryTitle').value.trim(), category: document.getElementById('newEntryCategory').value, description: document.getElementById('newEntryDesc').value.trim() });
         document.getElementById('compendiumModal').classList.add('hidden');
         document.getElementById('compendiumModal').classList.remove('flex');
       }
-      async deleteCompendiumEntry(id) { if (this.userProfile?.role === 'dm' && confirm("Remover entrada?")) await remove(ref(db, `compendium/${id}`)); }
+      async deleteCompendiumEntry(id) { if (this.userProfile?.role==='dm' && confirm("Excluir entrada?")) await remove(ref(db,`compendium/${id}`)); }
       renderCompendium() {
-        const q = (document.getElementById('compendiumSearch')?.value || '').toLowerCase();
-        const cat = document.getElementById('compendiumCategory')?.value || 'all';
+        const q = (document.getElementById('compendiumSearch')?.value||'').toLowerCase();
+        const cat = document.getElementById('compendiumCategory')?.value||'all';
         const isDM = this.userProfile?.role === 'dm';
-        document.getElementById('compendiumGrid').innerHTML = this.compendium.filter(e => (cat === 'all' || e.category === cat) && (!q || e.title.toLowerCase().includes(q) || e.description.toLowerCase().includes(q))).map(e => `<article class="parchment-page rounded-xl p-5 space-y-2"><div class="flex justify-between items-start gap-2"><span class="text-[10px] font-heading font-bold uppercase px-2.5 py-0.5 rounded bg-[#411706] border border-[#D6DFDF]/25">${e.category}</span>${isDM ? `<div class="flex gap-1"><button onclick="app.openCompendiumModal('${e.id}')" class="px-2 py-0.5 rounded parchment-inset text-xs cursor-pointer">✏️</button><button onclick="app.deleteCompendiumEntry('${e.id}')" class="px-2 py-0.5 rounded bg-[#411706] text-xs cursor-pointer">✕</button></div>` : ''}</div><h4 class="font-display text-lg font-black">${e.title}</h4><p class="text-sm text-[#D6DFDF]/85 whitespace-pre-line">${e.description}</p></article>`).join('');
+        const g = document.getElementById('compendiumGrid'); if (!g) return;
+        g.innerHTML = this.compendium.filter(e=>(cat==='all'||e.category===cat)&&(!q||e.title.toLowerCase().includes(q)||e.description.toLowerCase().includes(q))).map(e=>`<article class="parchment-page rounded-xl p-4 space-y-2"><div class="flex items-center justify-between gap-2"><span class="text-[10px] font-heading font-bold uppercase px-2 py-0.5 rounded bg-[#411706] border border-[#D6DFDF]/25">${e.category}</span>${isDM?`<div class="flex gap-1"><button onclick="app.openCompendiumModal('${e.id}')" class="px-2 py-0.5 rounded parchment-inset text-[10px] cursor-pointer">Editar</button><button onclick="app.deleteCompendiumEntry('${e.id}')" class="px-2 py-0.5 rounded bg-[#8C0303] text-[10px] cursor-pointer">Excluir</button></div>`:''}</div><h4 class="font-display text-base font-black">${e.title}</h4><p class="text-xs text-[#D6DFDF]/85 whitespace-pre-line">${e.description}</p></article>`).join('');
       }
     }
 
     window.app = new GrimoireApp();
-    addEventListener('beforeunload', () => {
-      window.app?.flushPendingCharSave?.();
-      window.app?.clearUserPresence?.();
-    });
   </script>
 </body>
 </html>
