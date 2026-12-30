@@ -987,6 +987,17 @@
       color: #2e1a0e !important;
       font-family: 'JetBrains Mono', 'Cinzel', Georgia, serif;
       font-weight: 700;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .skill-bonus-picker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 24px;
+      padding: 2px 3px;
+      cursor: pointer;
     }
     .skill-parchment-chip input[type="checkbox"] {
       accent-color: #5A270F;
@@ -996,17 +1007,24 @@
       opacity: 0.85;
     }
     .skill-parchment-chip select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none !important;
+      opacity: 0;
+      margin: 0;
+      padding: 0;
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
       background: transparent !important;
+      background-image: none !important;
       border: none !important;
       outline: none !important;
       box-shadow: none !important;
-      color: #2e1a0e !important;
-      font-family: 'JetBrains Mono', Georgia, serif;
-      font-size: 0.68rem !important;
-      font-weight: 700;
-      padding: 0 2px;
       cursor: pointer;
-      opacity: 0.82;
+      z-index: 2;
     }
     .skill-parchment-chip select option {
       background-color: #ead5b0;
@@ -1378,6 +1396,13 @@
 
     .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
 
+    /* Ensure view visibility toggle always overrides layout utilities (grid/flex) */
+    #sheetView.hidden,
+    #chaptersView.hidden,
+    #compendiumView.hidden {
+      display: none !important;
+    }
+
     /* ===================================================================== */
     /* 11. MOBILE-FIRST 3D TACTILE OVERRIDES (<= 767px)                      */
     /* ===================================================================== */
@@ -1443,19 +1468,32 @@
         padding-right: 0.55rem !important;
         max-width: 100vw !important;
       }
-      #sheetView {
+      #sheetView.hidden,
+      #chaptersView.hidden,
+      #compendiumView.hidden {
+        display: none !important;
+      }
+      #sheetView:not(.hidden) {
         display: flex !important;
         flex-direction: column !important;
         gap: 0.7rem !important;
       }
-      #partySidebar {
-        display: contents !important;
+      #chaptersView:not(.hidden),
+      #compendiumView:not(.hidden) {
+        display: block !important;
       }
-      #characterSheetContainer { order: 1 !important; gap: 0.7rem !important; }
-      #partyHeroesCard { order: 2 !important; }
-      #sidebarChapterCard { order: 3 !important; }
-      #sidebarRestCard { order: 4 !important; }
-      #rightColumnAside { order: 5 !important; gap: 0.7rem !important; }
+      #partySidebar {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.7rem !important;
+        order: 2 !important;
+        width: 100% !important;
+      }
+      #characterSheetContainer { order: 1 !important; gap: 0.7rem !important; width: 100% !important; }
+      #partyHeroesCard { order: 1 !important; width: 100% !important; }
+      #sidebarChapterCard { order: 2 !important; width: 100% !important; }
+      #sidebarRestCard { order: 3 !important; width: 100% !important; }
+      #rightColumnAside { order: 3 !important; gap: 0.7rem !important; width: 100% !important; }
 
       .char-portrait-frame {
         width: 6.4rem !important;
@@ -1522,10 +1560,18 @@
         width: 12px !important;
         height: 12px !important;
       }
+      #skillsList .skill-parchment-chip .skill-bonus-picker {
+        min-width: 24px !important;
+        padding: 2px 2px !important;
+      }
       #skillsList .skill-parchment-chip select {
-        font-size: 0.6rem !important;
-        max-width: 28px !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
         padding: 0 !important;
+        opacity: 0 !important;
+        appearance: none !important;
+        -webkit-appearance: none !important;
       }
 
       /* Horizontal pill tabs on mobile */
@@ -1565,6 +1611,16 @@
       #characterList::-webkit-scrollbar { display: none; }
       #characterList > div { flex: 0 0 76% !important; scroll-snap-align: start; }
 
+      #rollHistoryDrawer {
+        z-index: 80 !important;
+      }
+      #rollHistoryDrawer > div {
+        max-width: 100% !important;
+        width: 100% !important;
+        border-left: none !important;
+        padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
       /* Bottom-sheet modals on mobile */
       #dndOptionPickerModal,
       #chapterEditorModal,
@@ -1572,6 +1628,7 @@
       #compendiumModal {
         align-items: flex-end !important;
         padding: 0 !important;
+        z-index: 75 !important;
       }
       #dndOptionPickerModal > div,
       #chapterEditorModal > div,
@@ -1591,9 +1648,16 @@
 
       /* 3D Mobile Quick Dice Bar */
       #mobileQuickDiceBar {
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: calc(3.95rem + env(safe-area-inset-bottom, 0px)) !important;
         background: linear-gradient(180deg, #2d160b 0%, #190b05 100%) !important;
         border-top: 1.5px solid #966a2c !important;
         box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(245, 216, 138, 0.25) !important;
+        z-index: 55 !important;
+        pointer-events: auto !important;
+        touch-action: manipulation;
       }
       #mobileQuickDiceBar button {
         background: linear-gradient(180deg, #4b2714 0%, #241108 100%) !important;
@@ -1601,6 +1665,8 @@
         color: #f6e3bf !important;
         border-radius: 0.45rem !important;
         box-shadow: 0 2px 0 #100502, inset 0 1px 0 rgba(245, 216, 138, 0.35) !important;
+        pointer-events: auto !important;
+        touch-action: manipulation;
       }
       #mobileQuickDiceBar button:active {
         transform: translateY(2px);
@@ -1610,9 +1676,14 @@
 
       /* 3D Volumetric Mobile Bottom Dock */
       nav.md\:hidden {
+        position: fixed !important;
+        display: block !important;
         left: 0 !important;
         right: 0 !important;
         bottom: 0 !important;
+        z-index: 60 !important;
+        pointer-events: auto !important;
+        touch-action: manipulation;
         border-radius: 1rem 1rem 0 0 !important;
         border: none !important;
         border-top: 1.5px solid #c59648 !important;
@@ -1620,12 +1691,19 @@
         box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(245, 216, 138, 0.35) !important;
         padding-bottom: env(safe-area-inset-bottom, 0px) !important;
       }
-      nav.md\:hidden .grid { height: 3.85rem !important; }
+      nav.md\:hidden .grid { height: 3.85rem !important; pointer-events: auto !important; }
       nav.md\:hidden button {
+        position: relative;
+        z-index: 2;
+        pointer-events: auto !important;
+        touch-action: manipulation;
         border-radius: 0.65rem 0.65rem 0 0 !important;
         border-top: 2px solid transparent !important;
         color: #cbb493 !important;
         transition: all 0.2s ease !important;
+      }
+      nav.md\:hidden button > * {
+        pointer-events: none;
       }
       nav.md\:hidden button.mob-active {
         background: linear-gradient(180deg, rgba(166, 74, 23, 0.92) 0%, rgba(92, 16, 8, 0.95) 100%) !important;
@@ -1800,7 +1878,7 @@
   <!-- ========================================================= -->
   <!-- APLICAÇÃO PRINCIPAL                                       -->
   <!-- ========================================================= -->
-  <div id="mainAppContainer" class="hidden max-w-full overflow-x-hidden relative z-10">
+  <div id="mainAppContainer" class="hidden max-w-full overflow-x-clip relative z-10">
 
     <!-- CABEÇALHO 3D -->
     <header class="tomo-topbar sticky top-0 z-40">
@@ -1880,7 +1958,7 @@
     </header>
 
     <!-- TOAST DE ROLAGEM 3D -->
-    <div id="diceToast" class="fixed bottom-24 md:bottom-6 right-4 left-4 sm:left-auto z-50 hidden">
+    <div id="diceToast" class="fixed bottom-24 md:bottom-6 right-4 left-4 sm:left-auto z-[65] hidden">
       <div class="leather-panel panel-ornate rounded-2xl p-4 sm:w-80 animate-roll">
         <div class="flex items-center justify-between gap-2 mb-1">
           <span id="diceToastTitle" class="font-heading text-xs uppercase tracking-wider text-[#f5d88a] font-bold truncate">Teste de Perícia</span>
@@ -2096,24 +2174,27 @@
                 </button>
               </div>
 
-              <!-- Linha de metadados: pílulas compactas separadas por • -->
+              <!-- Linha de metadados: pílulas compactas separadas por • (edição direta inline + botão ▾ para catálogo) -->
               <div class="flex flex-wrap items-center gap-1.5 text-xs sm:text-[13px] min-w-0">
-                <button type="button" onclick="app.openDndOptionPicker('class')" class="solid-meta-box px-2.5 py-1 inline-flex items-center gap-1 cursor-pointer min-w-0 max-w-full">
-                  <input id="charClassInput" type="text" list="dndClassesDatalist" oninput="app.updateField('class', this.value)" class="bg-transparent outline-none cursor-pointer w-full max-w-[165px] font-semibold text-[#f5e6cf] truncate" placeholder="Classe / Subclasse" />
-                </button>
+                <div class="solid-meta-box px-2 py-1 inline-flex items-center gap-1 min-w-0 max-w-full">
+                  <input id="charClassInput" type="text" list="dndClassesDatalist" oninput="app.updateField('class', this.value)" class="bg-transparent outline-none w-full max-w-[160px] font-semibold text-[#f5e6cf] truncate" placeholder="Classe / Subclasse" />
+                  <button type="button" onclick="app.openDndOptionPicker('class')" class="text-[#d4a84f] hover:text-[#fff0c2] text-[10px] px-0.5 cursor-pointer shrink-0" title="Escolher Classe">▾</button>
+                </div>
                 <span class="text-[#d4a84f]/70 font-bold shrink-0">•</span>
                 <div class="solid-meta-box px-2.5 py-1 inline-flex items-center gap-1 shrink-0">
                   <span class="text-[#d4a84f] font-semibold">Nível</span>
                   <input id="charLevelInput" type="number" min="1" max="20" oninput="app.updateLevel(this.value)" class="w-6 text-center bg-transparent font-mono-num font-bold text-[#fff3d6] outline-none" />
                 </div>
                 <span class="text-[#d4a84f]/70 font-bold shrink-0">•</span>
-                <button type="button" onclick="app.openDndOptionPicker('race')" class="solid-meta-box px-2.5 py-1 inline-flex items-center gap-1 cursor-pointer min-w-0 max-w-full">
-                  <input id="charRaceInput" type="text" list="dndRacesDatalist" oninput="app.updateField('race', this.value)" class="bg-transparent outline-none cursor-pointer w-full max-w-[115px] font-semibold text-[#f5e6cf] truncate" placeholder="Raça" />
-                </button>
+                <div class="solid-meta-box px-2 py-1 inline-flex items-center gap-1 min-w-0 max-w-full">
+                  <input id="charRaceInput" type="text" list="dndRacesDatalist" oninput="app.updateField('race', this.value)" class="bg-transparent outline-none w-full max-w-[110px] font-semibold text-[#f5e6cf] truncate" placeholder="Raça" />
+                  <button type="button" onclick="app.openDndOptionPicker('race')" class="text-[#d4a84f] hover:text-[#fff0c2] text-[10px] px-0.5 cursor-pointer shrink-0" title="Escolher Raça">▾</button>
+                </div>
                 <span class="text-[#d4a84f]/70 font-bold shrink-0">•</span>
-                <button type="button" onclick="app.openDndOptionPicker('background')" class="solid-meta-box px-2.5 py-1 inline-flex items-center gap-1 cursor-pointer min-w-0 max-w-full">
-                  <input id="charBgInput" type="text" list="dndBackgroundsDatalist" oninput="app.updateField('background', this.value)" class="bg-transparent outline-none cursor-pointer w-full max-w-[115px] font-semibold text-[#f5e6cf] truncate" placeholder="Antecedente" />
-                </button>
+                <div class="solid-meta-box px-2 py-1 inline-flex items-center gap-1 min-w-0 max-w-full">
+                  <input id="charBgInput" type="text" list="dndBackgroundsDatalist" oninput="app.updateField('background', this.value)" class="bg-transparent outline-none w-full max-w-[110px] font-semibold text-[#f5e6cf] truncate" placeholder="Antecedente" />
+                  <button type="button" onclick="app.openDndOptionPicker('background')" class="text-[#d4a84f] hover:text-[#fff0c2] text-[10px] px-0.5 cursor-pointer shrink-0" title="Escolher Antecedente">▾</button>
+                </div>
               </div>
 
               <hr class="dnd-divider opacity-60" />
@@ -2523,7 +2604,7 @@
     </main>
 
     <!-- BARRA QUICK DICE FIXA (MOBILE) -->
-    <div id="mobileQuickDiceBar" class="md:hidden fixed left-0 right-0 z-40 px-2.5 py-2 flex items-center justify-center gap-1.5" style="bottom: calc(3.85rem + env(safe-area-inset-bottom, 0px));">
+    <div id="mobileQuickDiceBar" class="md:hidden fixed left-0 right-0 z-[55] px-2.5 py-2 flex items-center justify-center gap-1.5" style="bottom: calc(3.95rem + env(safe-area-inset-bottom, 0px));">
       <button type="button" onclick="app.rollQuickDie(4)" class="h-8 flex-1 max-w-[54px] font-mono-num text-xs font-bold cursor-pointer">d4</button>
       <button type="button" onclick="app.rollQuickDie(6)" class="h-8 flex-1 max-w-[54px] font-mono-num text-xs font-bold cursor-pointer">d6</button>
       <button type="button" onclick="app.rollQuickDie(8)" class="h-8 flex-1 max-w-[54px] font-mono-num text-xs font-bold cursor-pointer">d8</button>
@@ -2533,18 +2614,18 @@
     </div>
 
     <!-- DOCK INFERIOR VOLUMÉTRICO (MOBILE) -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 safe-bottom">
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-[60] safe-bottom">
       <div class="grid grid-cols-5 h-16 px-1 gap-0.5">
-        <button onclick="app.mobileNav('sheet')" id="mobNav-sheet" class="mob-active flex flex-col items-center justify-center gap-0.5"><span class="text-lg">📜</span><span class="text-[9px] font-heading uppercase font-bold truncate max-w-full px-0.5">Ficha</span></button>
-        <button onclick="app.mobileNav('chapters')" id="mobNav-chapters" class="flex flex-col items-center justify-center gap-0.5"><span class="text-lg">🚩</span><span class="text-[9px] font-heading uppercase font-bold truncate max-w-full px-0.5">Capítulos</span></button>
-        <button onclick="app.mobileNav('compendium')" id="mobNav-compendium" class="flex flex-col items-center justify-center gap-0.5"><span class="text-lg">📖</span><span class="text-[9px] font-heading uppercase font-bold truncate max-w-full px-0.5">Livro</span></button>
-        <button onclick="app.openAnimatedPop()" id="mobNav-anim" class="flex flex-col items-center justify-center gap-0.5 relative"><span class="text-lg">🎭</span><span class="text-[9px] font-heading uppercase font-bold truncate max-w-full px-0.5">Tomo</span></button>
-        <button onclick="app.toggleRollHistory()" class="flex flex-col items-center justify-center gap-0.5"><span class="text-lg">🎲</span><span class="text-[9px] font-heading uppercase font-bold truncate max-w-full px-0.5">Rolagens</span></button>
+        <button type="button" onclick="app.mobileNav('sheet')" id="mobNav-sheet" class="mob-active flex flex-col items-center justify-center gap-0.5"><span class="text-lg">📜</span><span class="text-[9px] font-heading uppercase font-bold truncate max-w-full px-0.5">Ficha</span></button>
+        <button type="button" onclick="app.mobileNav('chapters')" id="mobNav-chapters" class="flex flex-col items-center justify-center gap-0.5"><span class="text-lg">🚩</span><span class="text-[9px] font-heading uppercase font-bold truncate max-w-full px-0.5">Capítulos</span></button>
+        <button type="button" onclick="app.mobileNav('compendium')" id="mobNav-compendium" class="flex flex-col items-center justify-center gap-0.5"><span class="text-lg">📖</span><span class="text-[9px] font-heading uppercase font-bold truncate max-w-full px-0.5">Livro</span></button>
+        <button type="button" onclick="app.openAnimatedPop()" id="mobNav-anim" class="flex flex-col items-center justify-center gap-0.5 relative"><span class="text-lg">🎭</span><span class="text-[9px] font-heading uppercase font-bold truncate max-w-full px-0.5">Tomo</span></button>
+        <button type="button" onclick="app.toggleRollHistory()" id="mobNav-rolls" class="flex flex-col items-center justify-center gap-0.5"><span class="text-lg">🎲</span><span class="text-[9px] font-heading uppercase font-bold truncate max-w-full px-0.5">Rolagens</span></button>
       </div>
     </nav>
 
     <!-- MODAL CATÁLOGO D&D -->
-    <div id="dndOptionPickerModal" class="fixed inset-0 bg-black/82 backdrop-blur-sm z-[60] hidden items-center justify-center p-3 sm:p-5">
+    <div id="dndOptionPickerModal" class="fixed inset-0 bg-black/82 backdrop-blur-sm z-[75] hidden items-center justify-center p-3 sm:p-5">
       <div class="leather-panel panel-ornate rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
         <div class="p-4 sm:p-5 border-b border-[#c59648]/25 flex items-center justify-between gap-3 min-w-0">
           <div class="min-w-0"><span class="text-[10px] font-heading uppercase tracking-[0.2em] text-[#cbb493] block truncate">Compêndio Oficial D&amp;D 5e + Custom</span><h3 id="dndPickerTitle" class="font-display text-lg sm:text-xl font-black gold-embossed-text truncate">Escolher Classe &amp; Arquétipo</h3></div>
@@ -2562,7 +2643,7 @@
     </div>
 
     <!-- MODAL EDITOR DE CAPÍTULO -->
-    <div id="chapterEditorModal" class="fixed inset-0 bg-black/82 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-5">
+    <div id="chapterEditorModal" class="fixed inset-0 bg-black/82 backdrop-blur-sm z-[75] hidden items-center justify-center p-3 sm:p-5">
       <div class="leather-panel panel-ornate rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
         <div class="p-4 sm:p-5 border-b border-[#c59648]/25 flex items-center justify-between gap-3 min-w-0">
           <div class="min-w-0"><span class="text-[10px] font-heading uppercase tracking-[0.2em] text-[#cbb493] block truncate">Controle do Mestre</span><h3 id="chapterEditorModalTitle" class="font-display text-lg sm:text-xl font-black gold-embossed-text truncate">Forjar Novo Capítulo</h3></div>
@@ -2616,7 +2697,7 @@
     </div>
 
     <!-- MODAL CENTRAL DE CARTOGRAFIA TÁTICA 3D -->
-    <div id="mapManagerModal" class="fixed inset-0 bg-[#050201] z-50 hidden flex-col text-[#f3e4cb] overflow-hidden select-none">
+    <div id="mapManagerModal" class="fixed inset-0 bg-[#050201] z-[75] hidden flex-col text-[#f3e4cb] overflow-hidden select-none">
       <div id="dmMapSetupView" class="w-full h-full flex flex-col overflow-hidden bg-[#0e0705]">
         <div class="px-4 sm:px-6 py-3.5 leather-panel border-b border-[#c59648]/40 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div class="flex items-center gap-3.5 min-w-0">
@@ -2668,7 +2749,7 @@
       </div>
 
       <!-- Mesa ao Vivo 3D -->
-      <div id="dmTabletopLiveView" class="hidden fixed inset-0 z-50 bg-[#050201] flex items-center justify-center overflow-hidden">
+      <div id="dmTabletopLiveView" class="hidden fixed inset-0 z-[78] bg-[#050201] flex items-center justify-center overflow-hidden">
         <div id="dmLiveViewport" class="w-full h-full flex items-center justify-center relative overflow-hidden cursor-grab active:cursor-grabbing">
           <div id="dmLiveStageContainer" class="relative inline-flex items-center justify-center map-table-frame-3d">
             <img id="dmLiveMapImage" src="" alt="Mapa ao Vivo" class="max-w-[94vw] max-h-[86vh] w-auto h-auto object-contain block pointer-events-none select-none rounded-lg" />
@@ -2718,11 +2799,11 @@
     </div>
 
     <!-- GAVETA DE ROLAGENS (MOBILE) -->
-    <div id="rollHistoryDrawer" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden justify-end">
+    <div id="rollHistoryDrawer" onclick="if (event.target === this) app.toggleRollHistory()" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[80] hidden justify-end">
       <div class="leather-panel w-full max-w-sm h-full p-5 flex flex-col">
         <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#c59648]/25">
           <h3 class="font-display text-lg font-black gold-embossed-text truncate">Pergaminho de Rolagens</h3>
-          <div class="flex items-center gap-2 shrink-0"><button onclick="app.clearRollHistory()" class="text-xs text-[#cbb493] hover:text-[#f5d88a] underline cursor-pointer">Limpar</button><button onclick="app.toggleRollHistory()" class="btn-3d-bronze w-9 h-9 rounded-lg flex items-center justify-center cursor-pointer">✕</button></div>
+          <div class="flex items-center gap-2 shrink-0"><button type="button" onclick="app.clearRollHistory()" class="text-xs text-[#cbb493] hover:text-[#f5d88a] underline cursor-pointer">Limpar</button><button type="button" onclick="app.toggleRollHistory()" class="btn-3d-bronze w-9 h-9 rounded-lg flex items-center justify-center cursor-pointer" aria-label="Fechar histórico">✕</button></div>
         </div>
         <div class="scroll-3d-wrapper flex-1 flex flex-col mt-3 min-h-0">
           <div class="scroll-roller-3d"></div>
@@ -2735,7 +2816,7 @@
     </div>
 
     <!-- MODAL PERFIL -->
-    <div id="userProfileModal" class="fixed inset-0 bg-black/82 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div id="userProfileModal" class="fixed inset-0 bg-black/82 backdrop-blur-sm z-[75] hidden items-center justify-center p-4">
       <div class="leather-panel panel-ornate rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
         <div class="p-5 border-b border-[#c59648]/25 flex items-center justify-between gap-2 shrink-0">
           <h3 class="font-display text-lg font-bold gold-embossed-text truncate">Perfil do Integrante</h3>
@@ -2774,7 +2855,7 @@
     </div>
 
     <!-- MODAL COMPÊNDIO -->
-    <div id="compendiumModal" class="fixed inset-0 bg-black/82 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div id="compendiumModal" class="fixed inset-0 bg-black/82 backdrop-blur-sm z-[75] hidden items-center justify-center p-4">
       <div class="leather-panel panel-ornate rounded-2xl max-w-lg w-full p-6 space-y-4">
         <h3 id="compendiumModalTitle" class="font-display text-lg font-bold gold-embossed-text">Nova Entrada no Tomo</h3>
         <input type="hidden" id="editCompendiumId" value="" />
@@ -3086,10 +3167,12 @@
 
     class GrimoireApp {
       constructor() {
-        const params = new URLSearchParams(window.location.search);
+        const params = new URLSearchParams(window.location.search || '');
         this.isProjectorMode = params.get('projector') === '1';
-        this.roomCode = sanitizeRoomCode(params.get('room')) || sanitizeRoomCode(localStorage.getItem(BROADCAST_ROOM_KEY)) || 'MESA-01';
-        localStorage.setItem(BROADCAST_ROOM_KEY, this.roomCode);
+        let storedRoom = '';
+        try { storedRoom = localStorage.getItem(BROADCAST_ROOM_KEY) || ''; } catch {}
+        this.roomCode = sanitizeRoomCode(params.get('room')) || sanitizeRoomCode(storedRoom) || 'MESA-01';
+        try { localStorage.setItem(BROADCAST_ROOM_KEY, this.roomCode); } catch {}
         this.savedUiState = this.loadUiState();
         this.initialRestoreDone = false;
         this.authMode = 'login';
@@ -4057,8 +4140,15 @@
       }
       openAnimatedPop() {
         const c = this.getActiveChar(); if (!c) return;
+        const rollDrawer = document.getElementById('rollHistoryDrawer');
+        if (rollDrawer) {
+          rollDrawer.classList.add('hidden');
+          rollDrawer.classList.remove('flex');
+          rollDrawer.style.setProperty('display', 'none', 'important');
+        }
         this.isAnimPopOpen = true; document.getElementById('animatedPopOverlay').classList.remove('hidden');
         document.getElementById('animPopCharName').textContent = c.name;
+        this.updateMobileNavState('anim');
         this.renderAnimHeroSwitcher(); this.updateAnimatedScenarioSource(); this.resizeAnimCanvas(); this.updateAnimatedBroadcastUI();
         this.loadAnimationImage(c.avatarUrl || `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodeURIComponent(c.name)}`);
       }
@@ -4066,6 +4156,7 @@
         this.isAnimPopOpen = false;
         document.getElementById('animatedPopOverlay').classList.add('hidden');
         document.getElementById('animatedBgVideo')?.pause();
+        this.updateMobileNavState(this.currentView || 'sheet');
       }
       initProjectorView() {
         document.getElementById('authScreen').classList.add('hidden');
@@ -4649,7 +4740,8 @@
         };
         box.innerHTML = ATTRIBUTES_META.map(a => {
           const isProf = Boolean(c.savingThrows?.[a.key]);
-          const mod = this.getAttrMod(c, a.key) + (isProf ? prof : 0);
+          const mod = isProf ? (this.getAttrMod(c, a.key) + prof) : 0;
+          const displayVal = isProf ? fmtMod(mod) : '0';
           const ic = saveIcons[a.key] || saveIcons.str;
           return `
             <div class="skill-parchment-chip min-w-0">
@@ -4658,7 +4750,7 @@
                 <span class="text-[11px] tracking-wider uppercase truncate">${a.short}</span>
               </button>
               <div class="flex items-center gap-1.5 shrink-0">
-                <span class="skill-bonus-val text-xs">${fmtMod(mod)}</span>
+                <span class="skill-bonus-val text-xs">${displayVal}</span>
                 <input type="checkbox" ${isProf ? 'checked' : ''} onchange="app.toggleSavingThrow('${a.key}', this.checked)" title="Proficiência em ${a.label}" />
               </div>
             </div>
@@ -4694,7 +4786,8 @@
         const fallbackIcon = skillSvg('<path d="M12 3l8 9-8 9-8-9 8-9z"/>');
         box.innerHTML = SKILLS_META.map(s => {
           const bonus = Number(c.skills?.[s.key] || 0);
-          const total = this.getAttrMod(c, s.attr) + bonus;
+          const total = bonus !== 0 ? (this.getAttrMod(c, s.attr) + bonus) : 0;
+          const displayVal = bonus !== 0 ? fmtMod(total) : '0';
           const ic = skillIcons[s.key] || fallbackIcon;
           return `
             <div class="skill-parchment-chip min-w-0">
@@ -4702,10 +4795,10 @@
                 ${ic}
                 <span class="text-[11px] truncate">${s.label}</span>
               </button>
-              <div class="flex items-center gap-0.5 shrink-0">
-                <span class="skill-bonus-val text-xs">${fmtMod(total)}</span>
-                <select onchange="app.updateSkillBonus('${s.key}', this.value)" title="Bônus de Proficiência">
-                  ${SKILL_PROF_OPTIONS.map(opt => `<option value="${opt}" ${bonus === opt ? 'selected' : ''}>${opt === 0 ? '0' : `+${opt}`}</option>`).join('')}
+              <div class="skill-bonus-picker shrink-0" title="Toque para editar bônus (${bonus === 0 ? '0' : `+${bonus}`})">
+                <span class="skill-bonus-val text-xs">${displayVal}</span>
+                <select aria-label="Bônus de ${s.label}" onchange="app.updateSkillBonus('${s.key}', this.value)">
+                  ${SKILL_PROF_OPTIONS.map(opt => `<option value="${opt}" ${bonus === opt ? 'selected' : ''}>${opt === 0 ? '+0' : `+${opt}`}</option>`).join('')}
                 </select>
               </div>
             </div>
@@ -4713,7 +4806,7 @@
         }).join('');
       }
 
-      /* 3D Drawer cards with miniature weapon/spell SVG icon, power bar & die roll buttons */
+      /* 3D Drawer cards with clickable weapon photo upload (fallback SVG), no yellow bar */
       renderAttacks(c) {
         const box = document.getElementById('attacksList'); if (!box) return;
         if (!c.attacks.length) {
@@ -4721,35 +4814,42 @@
           return;
         }
         const prof = this.getProfBonus(c);
+        const canEdit = this.canEditChar(c);
         const staffSvg = `<svg viewBox="0 0 36 36" class="w-8 h-8 shrink-0"><line x1="7" y1="29" x2="25" y2="11" stroke="#b37e32" stroke-width="3.2" stroke-linecap="round"/><circle cx="26" cy="10" r="6" fill="#ff9e22" opacity="0.35"/><path d="M26 4 C29 8 29 12 26 15 C23 12 23 8 26 4Z" fill="#ffae34" stroke="#fff3b0" stroke-width="1"/></svg>`;
         const bladeSvg = `<svg viewBox="0 0 36 36" class="w-8 h-8 shrink-0"><polygon points="29,7 14,22 10,18 25,3" fill="#dce4e8" stroke="#64748b" stroke-width="1"/><line x1="8" y1="28" x2="15" y2="21" stroke="#d4a84f" stroke-width="3" stroke-linecap="round"/><line x1="10" y1="16" x2="20" y2="26" stroke="#c2913f" stroke-width="2.6" stroke-linecap="round"/></svg>`;
         box.innerHTML = c.attacks.map((atk, i) => {
           const atkMod = this.getAttrMod(c, atk.ability || 'str') + prof;
           const isSpell = /fogo|raio|magi|arcano|gelo|luz|sombra|truque|feuer/i.test(`${atk.name || ''} ${atk.type || ''}`);
-          const pct = Math.min(100, Math.max(35, 38 + atkMod * 8));
           const dmgLabel = `${atk.damage || '1d6'}${atk.type ? ' ' + atk.type : ''}`;
+          const safeName = (atk.name || '').replace(/"/g, '&quot;');
+          const safeDmg = (atk.damage || '1d6').replace(/"/g, '&quot;');
+          const safeType = (atk.type || '').replace(/"/g, '&quot;');
+          const iconInner = atk.imageUrl
+            ? `<img src="${atk.imageUrl}" alt="${safeName || 'Arma'}" class="w-full h-full object-cover" />`
+            : (isSpell ? staffSvg : bladeSvg);
           return `
             <div class="drawer-slot-3d p-2.5 space-y-2 min-w-0">
-              <div class="flex items-center gap-2 min-w-0">
-                <div class="w-10 h-10 rounded-lg parchment-inset flex items-center justify-center shrink-0">${isSpell ? staffSvg : bladeSvg}</div>
-                <div class="flex-1 min-w-0 space-y-1">
-                  <div class="flex items-center gap-1.5 min-w-0">
-                    <input type="text" value="${atk.name || ''}" oninput="app.updateAttack(${i}, 'name', this.value)" placeholder="Ataque" class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm font-bold text-[#fff3d6] outline-none border-b border-transparent focus:border-[#d4a84f] truncate" />
-                    <button type="button" onclick="app.removeAttack(${i})" class="text-[10px] text-red-400 hover:text-red-200 px-1 cursor-pointer shrink-0" title="Remover">✕</button>
-                  </div>
-                  <div class="attack-power-track"><div class="attack-power-fill" style="width:${pct}%"></div></div>
+              <div class="flex items-center gap-2.5 min-w-0">
+                <label class="relative w-11 h-11 rounded-lg parchment-inset flex items-center justify-center shrink-0 overflow-hidden group ${canEdit ? 'cursor-pointer hover:border-[#f5d88a]' : ''}" title="${canEdit ? 'Clique para adicionar/trocar foto da arma' : ''}">
+                  ${iconInner}
+                  ${canEdit ? `<span class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center text-[10px] text-[#f5d88a] transition">📷</span><input type="file" accept="image/*" onchange="app.uploadAttackImage(event, ${i})" class="hidden" />` : ''}
+                </label>
+                <div class="flex-1 min-w-0 flex items-center gap-1.5">
+                  <input type="text" value="${safeName}" oninput="app.updateAttack(${i}, 'name', this.value)" placeholder="Nome da arma ou ataque" class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm font-bold text-[#fff3d6] outline-none border-b border-transparent focus:border-[#d4a84f] truncate" />
+                  <button type="button" onclick="app.removeAttack(${i})" class="text-[10px] text-red-400 hover:text-red-200 px-1 cursor-pointer shrink-0" title="Remover">✕</button>
                 </div>
               </div>
               <div class="flex flex-wrap items-center justify-between gap-1.5">
-                <div class="flex items-center gap-1 min-w-0">
+                <div class="flex items-center gap-1 min-w-0 flex-wrap">
                   <select onchange="app.updateAttack(${i}, 'ability', this.value)" class="h-7 rounded parchment-inset px-1 text-[10px] font-bold text-[#f5d88a] outline-none shrink-0">
                     ${ATTRIBUTES_META.map(a => `<option value="${a.key}" ${(atk.ability || 'str') === a.key ? 'selected' : ''}>${a.short}</option>`).join('')}
                   </select>
-                  <input type="text" value="${atk.damage || '1d6'}" oninput="app.updateAttack(${i}, 'damage', this.value)" placeholder="1d8" class="w-14 text-center parchment-inset rounded h-7 text-[11px] font-mono-num font-bold text-[#f5e6cf] outline-none shrink-0" />
+                  <input type="text" value="${safeDmg}" oninput="app.updateAttack(${i}, 'damage', this.value)" placeholder="1d8" class="w-14 text-center parchment-inset rounded h-7 text-[11px] font-mono-num font-bold text-[#f5e6cf] outline-none shrink-0" title="Dado de dano" />
+                  <input type="text" value="${safeType}" oninput="app.updateAttack(${i}, 'type', this.value)" placeholder="Tipo" class="w-20 text-center parchment-inset rounded h-7 text-[10px] font-semibold text-[#cbb493] outline-none shrink-0" title="Tipo de dano" />
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="app.rollCheck('Ataque: ${(atk.name || 'Ataque').replace(/'/g, "\\'")}', ${atkMod})" class="btn-3d-bronze h-7 px-2 rounded-lg text-[10px] font-heading font-bold uppercase cursor-pointer">🎲 ${fmtMod(atkMod)}</button>
-                  <button type="button" onclick="app.rollDamage('${(atk.name || 'Ataque').replace(/'/g, "\\'")}', '${(atk.damage || '1d6').replace(/'/g, "\\'")}')" class="btn-3d-campfire h-7 px-2 rounded-lg text-[10px] font-heading font-bold cursor-pointer truncate max-w-[115px]">🔥 ${dmgLabel}</button>
+                  <button type="button" data-atk-hit-btn="${i}" onclick="app.rollAttackHit(${i})" class="btn-3d-bronze h-7 px-2 rounded-lg text-[10px] font-heading font-bold uppercase cursor-pointer">🎲 ${fmtMod(atkMod)}</button>
+                  <button type="button" data-atk-dmg-btn="${i}" onclick="app.rollAttackDmg(${i})" class="btn-3d-campfire h-7 px-2 rounded-lg text-[10px] font-heading font-bold cursor-pointer truncate max-w-[125px]">🔥 ${dmgLabel}</button>
                 </div>
               </div>
             </div>
@@ -4923,14 +5023,44 @@
       }
       addAttack() {
         const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return;
-        c.attacks.push({ name: 'Novo Ataque', ability: 'str', damage: '1d6', type: 'Cortante' });
+        c.attacks.push({ name: 'Novo Ataque', ability: 'str', damage: '1d6', type: 'Cortante', imageUrl: '' });
         this.renderAttacks(c);
         this.scheduleSaveChar(c);
+      }
+      async uploadAttackImage(e, idx) {
+        const f = e.target.files?.[0];
+        const c = this.getActiveChar();
+        if (!f || !c || !this.canEditChar(c) || !c.attacks[idx]) return;
+        try {
+          const url = await this.compressImageToDataUrl(f, 180, 0.82);
+          c.attacks[idx].imageUrl = url;
+          this.renderAttacks(c);
+          await set(ref(db, `characters/${c.id}/attacks/${idx}/imageUrl`), url);
+        } catch (err) {
+          console.error('Erro ao enviar foto da arma:', err);
+        }
+        e.target.value = '';
+      }
+      rollAttackHit(idx) {
+        const c = this.getActiveChar(); if (!c || !c.attacks[idx]) return;
+        const atk = c.attacks[idx];
+        const atkMod = this.getAttrMod(c, atk.ability || 'str') + this.getProfBonus(c);
+        this.rollCheck(`Ataque: ${atk.name || 'Ataque'}`, atkMod);
+      }
+      rollAttackDmg(idx) {
+        const c = this.getActiveChar(); if (!c || !c.attacks[idx]) return;
+        const atk = c.attacks[idx];
+        this.rollDamage(atk.name || 'Ataque', atk.damage || '1d6');
       }
       updateAttack(i, k, v) {
         const c = this.getActiveChar(); if (!c || !this.canEditChar(c)) return;
         if (c.attacks[i]) c.attacks[i][k] = v;
         if (k === 'ability') this.renderAttacks(c);
+        else if (k === 'damage' || k === 'type') {
+          const dmgBtn = document.querySelector(`[data-atk-dmg-btn="${i}"]`);
+          const atk = c.attacks[i];
+          if (dmgBtn && atk) dmgBtn.textContent = `🔥 ${atk.damage || '1d6'}${atk.type ? ' ' + atk.type : ''}`;
+        }
         this.scheduleSaveChar(c);
       }
       removeAttack(i) {
@@ -5123,26 +5253,66 @@
         if (drawerLog) drawerLog.innerHTML = html;
       }
       async clearRollHistory() { await set(ref(db, 'rolls'), null); }
+      updateMobileNavState(activeKey) {
+        ['sheet', 'chapters', 'compendium', 'anim', 'rolls'].forEach(k => {
+          const mob = document.getElementById(`mobNav-${k}`);
+          if (mob) mob.classList.toggle('mob-active', k === activeKey);
+        });
+      }
       toggleRollHistory() {
         const d = document.getElementById('rollHistoryDrawer');
         if (!d) return;
         const hidden = d.classList.contains('hidden');
+        if (hidden && this.isAnimPopOpen) this.closeAnimatedPop();
         d.classList.toggle('hidden', !hidden);
         d.classList.toggle('flex', hidden);
+        if (hidden) d.style.setProperty('display', 'flex', 'important');
+        else d.style.setProperty('display', 'none', 'important');
+        this.updateMobileNavState(hidden ? 'rolls' : (this.currentView || 'sheet'));
       }
 
       switchView(view, save = true) {
+        if (!view || !['sheet', 'chapters', 'compendium'].includes(view)) view = 'sheet';
         this.currentView = view;
         if (save) this.saveUiState({ view });
+        // Close overlays/drawers that could cover the newly selected view in mobile APK/WebView
+        if (this.isAnimPopOpen) {
+          this.isAnimPopOpen = false;
+          document.getElementById('animatedPopOverlay')?.classList.add('hidden');
+          document.getElementById('animatedBgVideo')?.pause();
+        }
+        document.getElementById('chapterIntroOverlay')?.classList.add('hidden');
+        const rollDrawer = document.getElementById('rollHistoryDrawer');
+        if (rollDrawer) {
+          rollDrawer.classList.add('hidden');
+          rollDrawer.classList.remove('flex');
+          rollDrawer.style.setProperty('display', 'none', 'important');
+        }
+        ['dndOptionPickerModal', 'chapterEditorModal', 'userProfileModal', 'compendiumModal'].forEach(mid => {
+          const mel = document.getElementById(mid);
+          if (mel) { mel.classList.add('hidden'); mel.classList.remove('flex'); }
+        });
         ['sheet', 'chapters', 'compendium'].forEach(v => {
-          document.getElementById(`${v}View`)?.classList.toggle('hidden', v !== view);
+          const viewEl = document.getElementById(`${v}View`);
+          if (viewEl) {
+            const isTarget = v === view;
+            viewEl.classList.toggle('hidden', !isTarget);
+            if (isTarget) viewEl.style.removeProperty('display');
+            else viewEl.style.setProperty('display', 'none', 'important');
+          }
           const btn = document.getElementById(`nav${v.charAt(0).toUpperCase() + v.slice(1)}Btn`);
           if (btn) btn.classList.toggle('is-active', v === view);
-          const mob = document.getElementById(`mobNav-${v}`);
-          if (mob) mob.classList.toggle('mob-active', v === view);
         });
+        this.updateMobileNavState(view);
+        if (save) {
+          try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch { window.scrollTo(0, 0); }
+        }
       }
-      mobileNav(view) { this.switchView(view); }
+      mobileNav(view) {
+        if (view === 'anim') { this.openAnimatedPop(); return; }
+        if (view === 'rolls') { this.toggleRollHistory(); return; }
+        this.switchView(view, true);
+      }
       switchSubTab(tab, save = true) {
         this.currentSubTab = tab;
         if (save) this.saveUiState({ subTab: tab });
