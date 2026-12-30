@@ -495,6 +495,7 @@
       position: relative;
       width: 7.8rem;
       height: 7.8rem;
+      aspect-ratio: 1 / 1;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -776,7 +777,7 @@
       width: 100%;
       max-width: 138px;
       margin: 0 auto;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 896 / 1138;
       background: transparent;
       border: none;
       box-shadow: none;
@@ -832,14 +833,15 @@
     .attr-frame-card.is-gold-glow .attr-frame-img {
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.82)) brightness(1.12);
     }
-    /* Element 1: Sigla positioned over the top hexagonal plate */
+    /* Element 1: Sigla centered over the top hexagonal plate (Y=8%..22% -> center 15%) */
     .attr-frame-label {
       position: absolute;
-      top: 12%;
+      top: 15%;
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 10;
-      width: 72%;
+      width: 58%;
+      margin: 0;
       text-align: center;
       background: transparent;
       border: none;
@@ -861,14 +863,15 @@
       color: #fff3cc;
       text-shadow: 0 0 10px rgba(255, 200, 92, 0.9), 0 2px 4px rgba(0, 0, 0, 0.95);
     }
-    /* Element 2: Number centered inside the amber/bronze circle */
+    /* Element 2: Number centered exactly inside the amber/bronze circle (Y=26%..64% -> center 44.5%) */
     .attr-frame-score {
       position: absolute;
-      top: 57%;
+      top: 44.5%;
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 10;
-      width: 62%;
+      width: 60%;
+      margin: 0;
       text-align: center;
       background: transparent;
       border: none;
@@ -937,18 +940,19 @@
         inset 0 1px 0 rgba(255, 236, 180, 0.45);
     }
 
-    /* Torn parchment label tags for Saving Throws & Skills (./PergaminhoPericia.png) */
+    /* Torn parchment label tags for Saving Throws & Skills (./PergaminhoPericia.png cropped to paper bbox) */
     .skill-parchment-chip {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.35rem;
-      min-height: 42px;
-      padding: 0.45rem 0.9rem;
+      min-height: 44px;
+      padding: 0.45rem 0.95rem 0.45rem 1.05rem;
       background-color: transparent;
       background-image: url('./PergaminhoPericia.png');
-      background-size: 100% 100%;
+      background-size: 126.9% 185.9%;
+      background-position: 63.7% 65.4%;
       background-repeat: no-repeat;
       border: none;
       border-radius: 0;
@@ -1453,26 +1457,75 @@
       #sidebarRestCard { order: 4 !important; }
       #rightColumnAside { order: 5 !important; gap: 0.7rem !important; }
 
-      .char-portrait-frame { width: 6.4rem !important; height: 6.4rem !important; }
+      .char-portrait-frame {
+        width: 6.4rem !important;
+        height: 6.4rem !important;
+        aspect-ratio: 1 / 1 !important;
+      }
       /* Compact circular death save dots inside 3-col mobile row */
       .death-gem-socket { width: 14px !important; height: 14px !important; border-width: 1px !important; }
       .death-gem-core { width: 8px !important; height: 8px !important; }
 
-      /* Same ./MolduraAtributo3D.png frame on mobile, scaled cleanly */
+      /* Same ./MolduraAtributo3D.png frame on mobile with exact native ratio & centered overlay */
       #attributesGrid {
         grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
         gap: 0.4rem !important;
       }
       #attributesGrid .attr-frame-card {
         max-width: 96px !important;
-        aspect-ratio: 4 / 5 !important;
+        aspect-ratio: 896 / 1138 !important;
       }
       #attributesGrid .attr-frame-label {
+        top: 15% !important;
         font-size: 0.56rem !important;
         letter-spacing: 0.06em !important;
       }
       #attributesGrid .attr-frame-score {
+        top: 44.5% !important;
         font-size: 1.05rem !important;
+      }
+
+      /* Mobile 2-column compact Saving Throws & Skills with unstretched torn parchment */
+      #savingThrowsList,
+      #skillsList {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.38rem !important;
+      }
+      #savingThrowsList .skill-parchment-chip,
+      #skillsList .skill-parchment-chip {
+        min-height: 44px !important;
+        padding: 0.32rem 0.62rem 0.32rem 0.72rem !important;
+        gap: 0.2rem !important;
+        background-size: 126.9% 185.9% !important;
+        background-position: 63.7% 65.4% !important;
+      }
+      #savingThrowsList .skill-mono-icon,
+      #skillsList .skill-mono-icon {
+        width: 12px !important;
+        height: 12px !important;
+      }
+      #savingThrowsList .skill-parchment-chip button,
+      #skillsList .skill-parchment-chip button {
+        gap: 0.25rem !important;
+        font-size: 0.65rem !important;
+      }
+      #savingThrowsList .skill-parchment-chip button span,
+      #skillsList .skill-parchment-chip button span {
+        font-size: 0.65rem !important;
+        line-height: 1.1 !important;
+      }
+      #savingThrowsList .skill-bonus-val,
+      #skillsList .skill-bonus-val {
+        font-size: 0.68rem !important;
+      }
+      #savingThrowsList .skill-parchment-chip input[type="checkbox"] {
+        width: 12px !important;
+        height: 12px !important;
+      }
+      #skillsList .skill-parchment-chip select {
+        font-size: 0.6rem !important;
+        max-width: 28px !important;
+        padding: 0 !important;
       }
 
       /* Horizontal pill tabs on mobile */
@@ -2200,7 +2253,7 @@
                 </div>
                 <div id="savingThrowsList" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
                 <hr class="dnd-divider" />
-                <div id="skillsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+                <div id="skillsList" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
               </div>
             </div>
 
