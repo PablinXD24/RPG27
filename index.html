@@ -761,155 +761,126 @@
     }
 
     /* ===================================================================== */
-    /* 4. ATTRIBUTE 3D PEDESTAL SLOTS                                        */
+    /* 4. ATTRIBUTE 3D IMAGE-FRAME SLOTS (./MolduraAtributo3D.png)           */
     /* ===================================================================== */
     .attr-container-open {
       overflow: visible !important;
       z-index: 20;
     }
-    .attr-pedestal-3d {
+    .attr-frame-card {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0.55rem 0.35rem 0.45rem;
-      border-radius: 0.7rem 0.7rem 0.55rem 0.55rem;
-      background:
-        linear-gradient(180deg, #4b2814 0%, #2b150a 28%, #1a0b05 100%);
-      border: 2.5px solid #8f5b34;
-      border-top-color: #c2913f;
-      border-bottom-color: #4f2c14;
-      box-shadow:
-        0 8px 18px rgba(0, 0, 0, 0.85),
-        0 3px 0 #120703,
-        inset 0 1px 0 rgba(245, 216, 138, 0.35),
-        inset 0 -3px 6px rgba(0, 0, 0, 0.72);
-      transform-style: preserve-3d;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+      width: 100%;
+      max-width: 138px;
+      margin: 0 auto;
+      aspect-ratio: 4 / 5;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      outline: none;
+      overflow: visible;
       cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    /* Beveled arch top plate */
-    .attr-pedestal-3d::before {
-      content: "";
+    .attr-frame-card:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+    .attr-frame-card .attr-gold-light {
       position: absolute;
-      top: 0;
-      left: 12%;
-      right: 12%;
-      height: 3px;
-      border-radius: 0 0 999px 999px;
-      background: linear-gradient(90deg, transparent, #f5d88a, transparent);
-      opacity: 0.75;
+      inset: -16%;
+      z-index: 1;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle at 50% 52%,
+        rgba(255, 224, 140, 0.42) 0%,
+        rgba(218, 162, 58, 0.20) 38%,
+        rgba(218, 162, 58, 0) 72%
+      );
+      filter: blur(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      transform: scale(0.92);
     }
-    .attr-pedestal-3d:hover {
-      transform: perspective(650px) translateY(-4px) translateZ(10px) rotateX(4deg);
-      border-color: #f5d88a;
-      box-shadow:
-        0 14px 26px rgba(0, 0, 0, 0.92),
-        0 6px 0 #120703,
-        0 0 20px rgba(255, 174, 52, 0.28),
-        inset 0 2px 0 rgba(255, 244, 204, 0.7);
+    .attr-frame-card:hover .attr-gold-light {
+      opacity: 0.6;
+      transform: scale(1);
     }
-    .attr-pedestal-3d.is-gold-glow {
-      border-color: #ffe299;
-      box-shadow:
-        0 14px 28px rgba(0, 0, 0, 0.94),
-        0 4px 0 #120703,
-        0 0 26px rgba(255, 196, 86, 0.55),
-        inset 0 0 22px rgba(255, 174, 52, 0.28),
-        inset 0 2px 0 rgba(255, 248, 220, 0.85);
+    .attr-frame-card.is-gold-glow {
       z-index: 30;
     }
-    /* Glowing amber score orb */
-    .attr-orb-3d {
-      position: relative;
-      width: 54px;
-      height: 54px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0.22rem 0 0.28rem;
-      background:
-        radial-gradient(circle at 36% 28%, #ffeab0 0%, #e59b32 34%, #8d4310 68%, #2e1103 100%);
-      border: 2px solid #c59648;
-      box-shadow:
-        0 0 18px rgba(255, 160, 40, 0.45),
-        inset 0 3px 8px rgba(255, 248, 220, 0.65),
-        inset 0 -5px 10px rgba(35, 10, 0, 0.85),
-        0 5px 10px rgba(0, 0, 0, 0.85);
-      transition: box-shadow 0.22s ease, transform 0.22s ease;
+    .attr-frame-card.is-gold-glow .attr-gold-light {
+      opacity: 1;
+      transform: scale(1.08);
     }
-    .attr-pedestal-3d:hover .attr-orb-3d,
-    .attr-pedestal-3d.is-gold-glow .attr-orb-3d {
-      box-shadow:
-        0 0 24px rgba(255, 186, 70, 0.78),
-        inset 0 3px 8px rgba(255, 250, 230, 0.8),
-        inset 0 -5px 10px rgba(35, 10, 0, 0.8),
-        0 5px 12px rgba(0, 0, 0, 0.85);
-    }
-    .attr-orb-3d::after {
-      content: "";
+    .attr-frame-card .attr-frame-img {
       position: absolute;
-      top: 5px;
-      left: 11px;
-      width: 18px;
-      height: 9px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), transparent);
-      transform: rotate(-22deg);
-      pointer-events: none;
-    }
-    .attr-orb-3d input {
-      position: relative;
-      z-index: 2;
-      color: #fffaf0 !important;
-      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.92), 0 0 8px rgba(255, 210, 120, 0.45);
-    }
-    /* Embossed modifier badge below orb */
-    .attr-mod-pill-3d {
-      min-width: 38px;
-      padding: 1px 8px;
-      border-radius: 6px;
-      background: linear-gradient(180deg, #2b1509 0%, #140804 100%);
-      border: 1px solid #c59648;
-      box-shadow: inset 0 1px 2px rgba(255, 232, 168, 0.25), 0 2px 5px rgba(0, 0, 0, 0.85);
-      color: #f5d88a;
-      font-weight: 700;
-      font-size: 11px;
-      line-height: 1.35;
-      text-align: center;
-      margin-bottom: 0.35rem;
-    }
-    /* Tactile pushable d20 button at pedestal base */
-    .attr-d20-btn-3d {
+      inset: 0;
       width: 100%;
-      height: 26px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background: linear-gradient(180deg, #3e200f 0%, #241107 58%, #160903 100%);
-      border: 1px solid #966a2c;
-      color: #f5e2ba;
+      height: 100%;
+      z-index: 2;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.72));
+      transition: filter 0.25s ease;
+    }
+    .attr-frame-card.is-gold-glow .attr-frame-img {
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.82)) brightness(1.12);
+    }
+    /* Element 1: Sigla positioned over the top hexagonal plate */
+    .attr-frame-label {
+      position: absolute;
+      top: 12%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      width: 72%;
+      text-align: center;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 0;
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 10px;
-      font-weight: 700;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 235, 180, 0.35),
-        0 3px 0 #0f0502,
-        0 4px 8px rgba(0, 0, 0, 0.72);
-      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease, color 0.15s ease;
+      font-size: clamp(0.62rem, 0.95vw, 0.78rem);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: #f7e3b2;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
+      cursor: pointer;
+      transition: color 0.15s ease, text-shadow 0.15s ease;
     }
-    .attr-d20-btn-3d:hover {
-      background: linear-gradient(180deg, #9b300c 0%, #6b1507 100%);
-      border-color: #f5d88a;
-      color: #fff8e6;
-      box-shadow: inset 0 1px 0 rgba(255, 240, 195, 0.55), 0 3px 0 #260602, 0 0 10px rgba(255, 174, 52, 0.42);
+    .attr-frame-label:hover,
+    .attr-frame-card.is-gold-glow .attr-frame-label {
+      color: #fff3cc;
+      text-shadow: 0 0 10px rgba(255, 200, 92, 0.9), 0 2px 4px rgba(0, 0, 0, 0.95);
     }
-    .attr-d20-btn-3d:active {
-      transform: translateY(2px);
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85), 0 1px 0 #0f0502;
+    /* Element 2: Number centered inside the amber/bronze circle */
+    .attr-frame-score {
+      position: absolute;
+      top: 57%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      width: 62%;
+      text-align: center;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 0;
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: clamp(1.15rem, 2.2vw, 1.8rem);
+      font-weight: 900;
+      line-height: 1;
+      color: #fff8e6 !important;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92), 0 0 10px rgba(255, 196, 86, 0.38);
+      cursor: text;
+    }
+    .attr-frame-card.is-gold-glow .attr-frame-score {
+      color: #fffaf0 !important;
+      text-shadow: 0 0 14px rgba(255, 212, 112, 0.85), 0 2px 6px rgba(0, 0, 0, 0.95);
     }
 
     /* ===================================================================== */
@@ -1427,14 +1398,22 @@
 
       .char-portrait-frame { width: 6.2rem !important; height: 6.2rem !important; }
 
-      /* Smart 3D tactile grid on mobile (comfortable touch size!) */
+      /* Same ./MolduraAtributo3D.png frame on mobile, scaled cleanly */
       #attributesGrid {
         grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-        gap: 0.42rem !important;
+        gap: 0.4rem !important;
       }
-      #attributesGrid .attr-pedestal-3d { padding: 0.42rem 0.25rem 0.35rem !important; }
-      #attributesGrid .attr-orb-3d { width: 42px !important; height: 42px !important; }
-      #attributesGrid .attr-orb-3d input { font-size: 1rem !important; }
+      #attributesGrid .attr-frame-card {
+        max-width: 96px !important;
+        aspect-ratio: 4 / 5 !important;
+      }
+      #attributesGrid .attr-frame-label {
+        font-size: 0.56rem !important;
+        letter-spacing: 0.06em !important;
+      }
+      #attributesGrid .attr-frame-score {
+        font-size: 1.05rem !important;
+      }
 
       /* Horizontal pill tabs on mobile */
       div:has(> #subTab-combat) {
@@ -3054,7 +3033,7 @@
           if (e.target.closest('button, .hero-medallion-3d, .death-gem-socket')) sfx.click();
         }, { passive: true });
         document.addEventListener('pointerover', (e) => {
-          if (e.target.closest('.nav-pill-3d, .attr-d20-btn-3d, .pin-tray-slot-3d')) sfx.hover();
+          if (e.target.closest('.nav-pill-3d, .attr-frame-label, .pin-tray-slot-3d')) sfx.hover();
         }, { passive: true });
       }
       toggleSfx() {
@@ -4523,29 +4502,23 @@
         this.selectedAttributeKey = this.selectedAttributeKey === attrKey ? null : attrKey;
         const grid = document.getElementById('attributesGrid');
         if (!grid) return;
-        grid.querySelectorAll('.attr-pedestal-3d').forEach(card => {
+        grid.querySelectorAll('.attr-frame-card').forEach(card => {
           card.classList.toggle('is-gold-glow', card.dataset.attrKey === this.selectedAttributeKey);
         });
       }
 
-      /* 3D Attribute Pedestal Slots with glowing amber orb, embossed modifier & pushable d20 */
+      /* Minimalist 3D Attribute Cards using ./MolduraAtributo3D.png (only label + score) */
       renderAttributes(c) {
         const grid = document.getElementById('attributesGrid'); if (!grid) return;
-        const miniD20 = `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="currentColor" opacity="0.25" stroke="currentColor" stroke-width="1.6"/><polygon points="12,6 17,15 7,15" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>`;
         grid.innerHTML = ATTRIBUTES_META.map(a => {
           const score = this.getAttrScore(c, a.key);
-          const mod = this.getAttrMod(c, a.key);
           const isSelected = this.selectedAttributeKey === a.key;
           return `
-            <div data-attr-key="${a.key}" onclick="app.selectAttributeCard('${a.key}')" class="attr-pedestal-3d ${isSelected ? 'is-gold-glow' : ''} w-full">
-              <span class="font-heading text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#f5d88a] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">${a.short}</span>
-              <div class="attr-orb-3d">
-                <input type="number" value="${score}" onclick="event.stopPropagation(); app.selectAttributeCard('${a.key}')" oninput="app.updateAttribute('${a.key}', this.value)" class="w-11 text-center bg-transparent font-display text-xl sm:text-2xl font-black outline-none leading-none" />
-              </div>
-              <div id="attrMod-${a.key}" class="attr-mod-pill-3d font-mono-num">${fmtMod(mod)}</div>
-              <button type="button" onclick="event.stopPropagation(); app.selectAttributeCard('${a.key}'); app.rollAttribute('${a.key}', '${a.label}')" class="attr-d20-btn-3d cursor-pointer" title="Rolar ${a.label}">
-                ${miniD20}<span>d20</span>
-              </button>
+            <div data-attr-key="${a.key}" onclick="app.selectAttributeCard('${a.key}')" class="attr-frame-card ${isSelected ? 'is-gold-glow' : ''}">
+              <div class="attr-gold-light" aria-hidden="true"></div>
+              <img src="./MolduraAtributo3D.png" alt="" aria-hidden="true" class="attr-frame-img" />
+              <button type="button" onclick="event.stopPropagation(); app.selectAttributeCard('${a.key}'); app.rollAttribute('${a.key}', '${a.label}')" class="attr-frame-label" title="Rolar ${a.label}">${a.short}</button>
+              <input type="number" value="${score}" onclick="event.stopPropagation(); app.selectAttributeCard('${a.key}')" oninput="app.updateAttribute('${a.key}', this.value)" class="attr-frame-score" aria-label="${a.label}" />
             </div>
           `;
         }).join('');
